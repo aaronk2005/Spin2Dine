@@ -220,6 +220,7 @@ export default function Home() {
             onSpinAgain={handleSpinAgain}
             onEditPreferences={handleEditPreferences}
             onReturnHome={handleStartOver}
+            onSpinComplete={handleSpinComplete}
           />
         </div>
       )}
@@ -247,8 +248,8 @@ export default function Home() {
               </div>
 
               <div className="text-center group">
-                <div className="w-16 h-16 bg-gradient-to-br from-secondary-500 to-primary-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <i className="fas fa-brain text-white text-2xl"></i>
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <i className="fas fa-search-location text-white text-2xl"></i>
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-4">Smart Matching</h3>
                 <p className="text-muted-foreground leading-relaxed">Our algorithm considers your location, cuisine preferences, budget, and dietary restrictions to find perfect matches tailored just for you.</p>

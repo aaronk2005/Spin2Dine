@@ -27,35 +27,80 @@ export class GooglePlacesService {
       }
 
       const { lat, lng } = preferences.coordinates;
+      
+      // Perform multiple search strategies to get more results
+      const allResults: Restaurant[] = [];
+      const baseRadius = preferences.radius * 1609.34; // Convert miles to meters
       const location = `${lat},${lng}`;
-      const radius = (preferences.radius * 1609.34).toString(); // Convert miles to meters
 
-      // Build search keywords based on cuisines and dietary restrictions
-      const keywords = [...preferences.cuisines, ...preferences.dietaryRestrictions]
-        .filter(Boolean)
-        .join(" ");
-
-      const params = new URLSearchParams({
-        location,
-        radius,
-        type: "restaurant",
-      });
-
-      if (keywords) {
-        params.append("keyword", keywords);
+      // Strategy 1: General restaurant search with expanded radius
+      try {
+        const generalParams = new URLSearchParams({
+          location,
+          radius: Math.min(baseRadius * 1.5, 50000).toString(),
+          type: "restaurant",
+        });
+        
+        const generalResponse = await fetch(`${this.baseUrl}/places/search?${generalParams}`);
+        const generalData = await generalResponse.json();
+        if (generalData.results) {
+          allResults.push(...generalData.results);
+        }
+      } catch (error) {
+        console.warn("General search failed:", error);
       }
 
-      const response = await fetch(`${this.baseUrl}/places/search?${params}`);
-      const data = await response.json();
+      // Strategy 2: Search by specific cuisines
+      if (preferences.cuisines.length > 0) {
+        for (const cuisine of preferences.cuisines.slice(0, 3)) {
+          try {
+            const cuisineParams = new URLSearchParams({
+              location,
+              radius: baseRadius.toString(),
+              type: "restaurant",
+              keyword: cuisine,
+            });
+            
+            const cuisineResponse = await fetch(`${this.baseUrl}/places/search?${cuisineParams}`);
+            const cuisineData = await cuisineResponse.json();
+            if (cuisineData.results) {
+              allResults.push(...cuisineData.results);
+            }
+          } catch (error) {
+            console.warn(`Cuisine search for ${cuisine} failed:`, error);
+          }
+        }
+      }
 
-      if (data.results) {
-        // Advanced restaurant filtering and enhancement
-        let restaurants = data.results as Restaurant[];
+      // Strategy 3: Search different food establishment types
+      const establishments = ["meal_takeaway", "meal_delivery", "food"];
+      for (const establishment of establishments) {
+        try {
+          const establishmentParams = new URLSearchParams({
+            location,
+            radius: baseRadius.toString(),
+            type: establishment,
+          });
+          
+          const establishmentResponse = await fetch(`${this.baseUrl}/places/search?${establishmentParams}`);
+          const establishmentData = await establishmentResponse.json();
+          if (establishmentData.results) {
+            allResults.push(...establishmentData.results);
+          }
+        } catch (error) {
+          console.warn(`Establishment search for ${establishment} failed:`, error);
+        }
+      }
+
+      if (allResults.length > 0) {
+        // Remove duplicates based on place_id
+        const uniqueRestaurants = this.removeDuplicateRestaurants(allResults);
         
-        // Filter by price level if specified
+        // Filter by price level if specified (more lenient approach)
+        let restaurants = uniqueRestaurants;
         if (preferences.priceRanges.length > 0) {
           restaurants = restaurants.filter(restaurant => 
-            restaurant.price_level !== undefined && 
+            restaurant.price_level === undefined || 
             preferences.priceRanges.includes(restaurant.price_level)
           );
         }
@@ -63,14 +108,10 @@ export class GooglePlacesService {
         // Enhanced filtering and sorting for better variety
         restaurants = restaurants
           .filter(restaurant => {
-            // Filter out permanently closed restaurants
-            if (restaurant.opening_hours?.open_now === false) return true;
-            
-            // Prefer restaurants with ratings
-            return restaurant.rating !== undefined;
+            // Keep open restaurants and those with unknown status
+            return restaurant.opening_hours?.open_now !== false;
           })
           .sort((a, b) => {
-            // Smart sorting: balance rating, popularity, and variety
             const aScore = this.calculateRestaurantScore(a, preferences);
             const bScore = this.calculateRestaurantScore(b, preferences);
             return bScore - aScore;

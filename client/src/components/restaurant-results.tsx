@@ -14,6 +14,7 @@ interface RestaurantResultsProps {
   onSpinAgain: () => void;
   onEditPreferences: () => void;
   onReturnHome: () => void;
+  onSpinComplete: (restaurant: Restaurant) => void;
 }
 
 export function RestaurantResults({
@@ -23,6 +24,7 @@ export function RestaurantResults({
   onSpinAgain,
   onEditPreferences,
   onReturnHome,
+  onSpinComplete,
 }: RestaurantResultsProps) {
   const [showFullDetails, setShowFullDetails] = useState(false);
   const { saveFavorite, removeFavorite, saveSpinHistory } = useGooglePlaces();
@@ -288,12 +290,19 @@ export function RestaurantResults({
       {/* Alternative Options */}
       {alternativeRestaurants.length > 0 && (
         <div className="mb-12">
-          <h3 className="text-2xl font-display font-bold text-gray-900 mb-6 text-center">
+          <h3 className="text-2xl font-bold text-foreground mb-6 text-center">
             Other Great Options
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {alternativeRestaurants.slice(0, 6).map((restaurant) => (
-              <Card key={restaurant.place_id} className="overflow-hidden hover:shadow-lg transition-shadow">
+              <Card 
+                key={restaurant.place_id} 
+                className="overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer border-border bg-card hover:scale-105"
+                onClick={() => {
+                  soundEffects.playClickSound();
+                  onSpinComplete(restaurant);
+                }}
+              >
                 <div className="relative">
                   <img
                     src={getPhotoUrl(restaurant)}
@@ -301,24 +310,24 @@ export function RestaurantResults({
                     className="w-full h-48 object-cover"
                   />
                   {restaurant.rating && (
-                    <Badge className="absolute top-2 right-2 bg-white text-gray-800">
+                    <Badge className="absolute top-2 right-2 bg-background/90 text-foreground border">
                       ⭐ {restaurant.rating.toFixed(1)}
                     </Badge>
                   )}
                 </div>
                 <CardContent className="p-4">
-                  <h4 className="font-semibold text-gray-900 mb-2 truncate">
+                  <h4 className="font-semibold text-foreground mb-2 truncate">
                     {restaurant.name}
                   </h4>
-                  <p className="text-sm text-gray-600 mb-2 truncate">
+                  <p className="text-sm text-muted-foreground mb-2 truncate">
                     {restaurant.vicinity || restaurant.formatted_address}
                   </p>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-500">
+                    <span className="text-muted-foreground">
                       {getPriceDisplay(restaurant.price_level)}
                     </span>
                     {preferences.coordinates && (
-                      <span className="text-gray-500">
+                      <span className="text-muted-foreground">
                         {formatDistance(restaurant)}
                       </span>
                     )}
