@@ -17,9 +17,12 @@ export function EnhancedSpinningWheel({
 }: EnhancedSpinningWheelProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const animationFrameRef = useRef<number>();
   const [currentRotation, setCurrentRotation] = useState(0);
   const [animationSpeed, setAnimationSpeed] = useState(0);
   const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
+  const [winningSegment, setWinningSegment] = useState<number | null>(null);
+  const [showWinnerName, setShowWinnerName] = useState(false);
 
   const segments = restaurants.slice(0, 12); // Limit to 12 for optimal visibility
   const segmentAngle = segments.length > 0 ? (2 * Math.PI) / segments.length : 0;
@@ -106,43 +109,55 @@ export function EnhancedSpinningWheel({
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Restaurant name with smart positioning
-      ctx.save();
-      ctx.translate(centerX, centerY);
-      const textAngle = startAngle + segmentAngle / 2;
-      
-      // Avoid upside-down text
-      let displayAngle = textAngle;
-      let textRadius = radius * 0.6;
-      const normalizedAngle = textAngle % (2 * Math.PI);
-      
-      if (normalizedAngle > Math.PI / 2 && normalizedAngle < 3 * Math.PI / 2) {
-        displayAngle = textAngle + Math.PI;
-        textRadius = radius * 0.6;
+      // Only show restaurant name in winning segment when animation stops
+      if (showWinnerName && winningSegment === index && !isSpinning) {
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        const textAngle = startAngle + segmentAngle / 2;
+        
+        // Avoid upside-down text
+        let displayAngle = textAngle;
+        let textRadius = radius * 0.6;
+        const normalizedAngle = textAngle % (2 * Math.PI);
+        
+        if (normalizedAngle > Math.PI / 2 && normalizedAngle < 3 * Math.PI / 2) {
+          displayAngle = textAngle + Math.PI;
+          textRadius = radius * 0.6;
+        }
+        
+        ctx.rotate(displayAngle);
+        ctx.fillStyle = "white";
+        ctx.font = `bold ${Math.max(12, Math.min(18, radius / 18))}px Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetX = 2;
+        ctx.shadowOffsetY = 2;
+        
+        const maxLength = Math.floor(radius / 12);
+        const displayName = restaurant.name.length > maxLength 
+          ? restaurant.name.substring(0, maxLength - 3) + "..."
+          : restaurant.name;
+        
+        // Draw with glow effect for winner
+        ctx.strokeStyle = "rgba(255, 215, 0, 0.8)";
+        ctx.lineWidth = 3;
+        ctx.strokeText(displayName, textRadius, 0);
+        ctx.fillText(displayName, textRadius, 0);
+        ctx.restore();
       }
-      
-      ctx.rotate(displayAngle);
-      ctx.fillStyle = "white";
-      ctx.font = `bold ${Math.max(10, Math.min(16, radius / 20))}px Inter, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.shadowColor = "rgba(0, 0, 0, 0.8)";
-      ctx.shadowBlur = 3;
-      ctx.shadowOffsetX = 1;
-      ctx.shadowOffsetY = 1;
-      
-      const maxLength = Math.floor(radius / 15);
-      const displayName = restaurant.name.length > maxLength 
-        ? restaurant.name.substring(0, maxLength - 3) + "..."
-        : restaurant.name;
-      
-      ctx.fillText(displayName, textRadius, 0);
 
-      // Rating indicator
-      if (restaurant.rating) {
+      // Rating indicator only for winning segment
+      if (showWinnerName && winningSegment === index && !isSpinning && restaurant.rating) {
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        const textAngle = startAngle + segmentAngle / 2;
+        ctx.rotate(textAngle);
+        
         ctx.shadowColor = "transparent";
         ctx.beginPath();
-        ctx.arc(textRadius - 40, -15, 5, 0, 2 * Math.PI);
+        ctx.arc(radius * 0.6 - 40, -15, 5, 0, 2 * Math.PI);
         const ratingColor = restaurant.rating >= 4.5 ? "#10B981" : 
                            restaurant.rating >= 4.0 ? "#F59E0B" : "#EF4444";
         ctx.fillStyle = ratingColor;
@@ -150,9 +165,8 @@ export function EnhancedSpinningWheel({
         ctx.strokeStyle = "white";
         ctx.lineWidth = 2;
         ctx.stroke();
+        ctx.restore();
       }
-      
-      ctx.restore();
     });
 
     // Enhanced center circle
@@ -228,30 +242,60 @@ export function EnhancedSpinningWheel({
   const handleSpin = async () => {
     if (isSpinning || segments.length === 0) return;
 
+    // Reset winner display
+    setShowWinnerName(false);
+    setWinningSegment(null);
+    setSelectedRestaurant(null);
+
     onSpinStart();
     soundEffects.enableAudio();
     await soundEffects.playSpinSound();
 
     const selectedIndex = Math.floor(Math.random() * segments.length);
-    const baseSpins = 5 + Math.random() * 3;
+    const baseSpins = 8 + Math.random() * 5; // More spins for dramatic effect
     const targetAngle = (selectedIndex * segmentAngle) + (segmentAngle / 2);
     const totalRotation = baseSpins * (2 * Math.PI) + targetAngle;
 
-    let currentSpeed = 0.3;
+    let currentSpeed = 0.8; // Much faster initial speed
     let rotation = currentRotation;
     const targetRotation = currentRotation + totalRotation;
+    let animationPhase = 'accelerating';
 
     const animate = () => {
-      if (Math.abs(targetRotation - rotation) > 0.01) {
+      const remaining = Math.abs(targetRotation - rotation);
+      
+      if (remaining > 0.05) {
+        // Super fast spinning with different phases
+        if (animationPhase === 'accelerating' && remaining > totalRotation * 0.7) {
+          currentSpeed = Math.min(currentSpeed * 1.05, 1.2); // Accelerate to very fast
+        } else if (remaining < totalRotation * 0.3) {
+          animationPhase = 'decelerating';
+          currentSpeed *= 0.94; // Gradual deceleration
+        } else {
+          currentSpeed = Math.max(currentSpeed, 0.6); // Maintain high speed
+        }
+        
         rotation += currentSpeed;
-        currentSpeed *= 0.98; // Smooth deceleration
         setCurrentRotation(rotation);
-        requestAnimationFrame(animate);
+        setAnimationSpeed(currentSpeed);
+        
+        if (animationFrameRef.current) {
+          cancelAnimationFrame(animationFrameRef.current);
+        }
+        animationFrameRef.current = requestAnimationFrame(animate);
       } else {
+        // Animation complete - show winner
         setCurrentRotation(targetRotation);
+        setAnimationSpeed(0);
+        setWinningSegment(selectedIndex);
         setSelectedRestaurant(segments[selectedIndex]);
-        soundEffects.playSuccessSound();
-        onSpinComplete(segments[selectedIndex]);
+        
+        // Delay showing winner name for dramatic effect
+        setTimeout(() => {
+          setShowWinnerName(true);
+          soundEffects.playSuccessSound();
+          onSpinComplete(segments[selectedIndex]);
+        }, 300);
       }
     };
 
@@ -269,6 +313,15 @@ export function EnhancedSpinningWheel({
       drawWheel();
     }
   }, [canvasSize, drawWheel]);
+
+  // Cleanup animation frame on unmount
+  useEffect(() => {
+    return () => {
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="relative flex flex-col items-center justify-center py-4 sm:py-8">
