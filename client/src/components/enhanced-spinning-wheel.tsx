@@ -257,24 +257,27 @@ export function EnhancedSpinningWheel({
     const targetAngle = (selectedIndex * segmentAngle) + (segmentAngle / 2);
     const totalRotation = baseSpins * (2 * Math.PI) + targetAngle;
 
-    let currentSpeed = 0.3;
-    let rotation = currentRotation;
-    const targetRotation = currentRotation + totalRotation;
+    const finalRotation = currentRotation + totalRotation;
+    const duration = 3000; // 3 seconds
+    const startTime = Date.now();
+    const startRotation = currentRotation;
 
     const animate = () => {
-      const remaining = Math.abs(targetRotation - rotation);
-      console.log("Animation step - remaining:", remaining, "speed:", currentSpeed);
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
       
-      if (remaining > 0.01) {
-        rotation += currentSpeed;
-        currentSpeed *= 0.98; // Smooth deceleration
-        setCurrentRotation(rotation);
-        setAnimationSpeed(currentSpeed);
-        
+      // Easing function for smooth deceleration
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const newRotation = startRotation + (totalRotation * easeOut);
+      
+      setCurrentRotation(newRotation);
+      setAnimationSpeed(0.3 * (1 - progress));
+      
+      if (progress < 1) {
         animationFrameRef.current = requestAnimationFrame(animate);
       } else {
         console.log("Animation complete - selected restaurant:", segments[selectedIndex]);
-        setCurrentRotation(targetRotation);
+        setCurrentRotation(finalRotation);
         setAnimationSpeed(0);
         setWinningSegment(selectedIndex);
         setSelectedRestaurant(segments[selectedIndex]);
