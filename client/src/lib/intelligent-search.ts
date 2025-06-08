@@ -1,6 +1,48 @@
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 
 export class IntelligentSearchEngine {
+  // Advanced AI-powered restaurant analysis engine
+  private advancedCuisineAnalysis = {
+    fusion: ['fusion', 'modern', 'contemporary', 'creative', 'innovative'],
+    comfort: ['comfort', 'homestyle', 'traditional', 'classic', 'hearty'],
+    upscale: ['fine dining', 'upscale', 'elegant', 'sophisticated', 'gourmet'],
+    casual: ['casual', 'relaxed', 'laid-back', 'neighborhood', 'local'],
+    authentic: ['authentic', 'traditional', 'original', 'genuine', 'heritage'],
+    trendy: ['trendy', 'hip', 'modern', 'contemporary', 'popular']
+  };
+
+  private moodMapping = {
+    adventurous: ['exotic', 'unique', 'experimental', 'fusion', 'international'],
+    romantic: ['intimate', 'cozy', 'romantic', 'elegant', 'wine bar'],
+    family: ['family-friendly', 'casual', 'spacious', 'kid-friendly', 'welcoming'],
+    business: ['upscale', 'quiet', 'professional', 'sophisticated', 'private'],
+    celebration: ['festive', 'lively', 'special occasion', 'party', 'energetic'],
+    comfort: ['comfort food', 'homestyle', 'warm', 'familiar', 'satisfying']
+  };
+
+  private dietaryIntelligence = {
+    vegan: {
+      mustHave: ['vegan', 'plant-based', 'dairy-free', 'egg-free'],
+      avoid: ['meat', 'dairy', 'cheese', 'milk', 'eggs', 'butter', 'cream'],
+      cuisines: ['mediterranean', 'indian', 'thai', 'vietnamese', 'middle eastern']
+    },
+    vegetarian: {
+      mustHave: ['vegetarian', 'veggie', 'plant-based'],
+      avoid: ['meat', 'beef', 'pork', 'chicken', 'fish', 'seafood'],
+      cuisines: ['indian', 'mediterranean', 'italian', 'thai', 'mexican']
+    },
+    glutenFree: {
+      mustHave: ['gluten-free', 'gf', 'celiac-friendly'],
+      avoid: ['wheat', 'bread', 'pasta', 'flour', 'gluten'],
+      cuisines: ['mexican', 'thai', 'vietnamese', 'indian', 'mediterranean']
+    },
+    keto: {
+      mustHave: ['keto', 'low-carb', 'high-fat', 'protein'],
+      avoid: ['bread', 'pasta', 'rice', 'potatoes', 'sugar'],
+      cuisines: ['steakhouse', 'mediterranean', 'american', 'seafood']
+    }
+  };
+
   private cuisineKeywords = {
     "Italian": ["pizza", "pasta", "italian", "trattoria", "pizzeria", "ristorante"],
     "Mexican": ["mexican", "taco", "burrito", "cantina", "tortilla", "salsa"],
@@ -34,8 +76,27 @@ export class IntelligentSearchEngine {
   };
 
   enhanceRestaurantSearch(restaurants: Restaurant[], preferences: UserPreferences): Restaurant[] {
-    return restaurants.map(restaurant => this.enhanceRestaurant(restaurant, preferences))
-      .sort((a, b) => (b as any).intelligenceScore - (a as any).intelligenceScore);
+    const enhanced = restaurants.map(restaurant => this.enhanceRestaurant(restaurant, preferences));
+    
+    // Advanced AI-powered analysis
+    const aiAnalyzed = enhanced.map(restaurant => ({
+      ...restaurant,
+      aiPersonalityMatch: this.calculatePersonalityMatch(restaurant, preferences),
+      contextualRelevance: this.analyzeContextualRelevance(restaurant, preferences),
+      experienceScore: this.predictExperienceScore(restaurant, preferences)
+    }));
+    
+    // Multi-factor intelligent scoring
+    const intelligentlyScored = aiAnalyzed.map(restaurant => ({
+      ...restaurant,
+      finalIntelligenceScore: this.calculateAdvancedScore(restaurant, preferences)
+    }));
+    
+    // Sort by advanced intelligence score
+    const sorted = intelligentlyScored.sort((a, b) => b.finalIntelligenceScore - a.finalIntelligenceScore);
+    
+    // Apply smart diversification
+    return this.intelligentDiversification(sorted, preferences);
   }
 
   private enhanceRestaurant(restaurant: Restaurant, preferences: UserPreferences): Restaurant & { intelligenceScore: number; aiReasoning: string } {
@@ -256,6 +317,148 @@ export class IntelligentSearchEngine {
     });
 
     return [...suggestions].slice(0, 3);
+  }
+
+  private calculatePersonalityMatch(restaurant: Restaurant, preferences: UserPreferences): number {
+    let personalityScore = 0;
+    const restaurantText = `${restaurant.name} ${restaurant.types?.join(' ') || ''} ${restaurant.vicinity || ''}`.toLowerCase();
+    
+    const isAdventurous = preferences.cuisines.length > 3 || preferences.cuisines.some(c => 
+      ['thai', 'indian', 'japanese', 'ethiopian', 'moroccan'].includes(c.toLowerCase())
+    );
+    
+    const isPriceConscious = preferences.priceRanges.includes(1) || preferences.priceRanges.includes(2);
+    const seeksFineExperience = preferences.priceRanges.includes(4);
+    
+    if (isAdventurous && this.matchesPattern(restaurantText, this.moodMapping.adventurous)) {
+      personalityScore += 0.3;
+    }
+    
+    if (seeksFineExperience && this.matchesPattern(restaurantText, this.advancedCuisineAnalysis.upscale)) {
+      personalityScore += 0.25;
+    }
+    
+    if (isPriceConscious && this.matchesPattern(restaurantText, this.advancedCuisineAnalysis.casual)) {
+      personalityScore += 0.2;
+    }
+    
+    return personalityScore;
+  }
+
+  private analyzeContextualRelevance(restaurant: Restaurant, preferences: UserPreferences): number {
+    let contextScore = 0;
+    const now = new Date();
+    const hour = now.getHours();
+    const isWeekend = now.getDay() === 0 || now.getDay() === 6;
+    
+    if (hour >= 11 && hour <= 14) {
+      if (restaurant.types?.some(type => ['cafe', 'light_meal'].includes(type))) {
+        contextScore += 0.15;
+      }
+    } else if (hour >= 17) {
+      if (restaurant.types?.some(type => ['restaurant', 'bar'].includes(type))) {
+        contextScore += 0.15;
+      }
+    }
+    
+    if (isWeekend && restaurant.types?.some(type => ['bar', 'night_club'].includes(type))) {
+      contextScore += 0.1;
+    }
+    
+    for (const dietary of preferences.dietaryRestrictions) {
+      const dietaryLower = dietary.toLowerCase();
+      if (this.dietaryIntelligence[dietaryLower as keyof typeof this.dietaryIntelligence]) {
+        const dietInfo = this.dietaryIntelligence[dietaryLower as keyof typeof this.dietaryIntelligence];
+        if (dietInfo.cuisines.some(cuisine => 
+          preferences.cuisines.some(prefCuisine => 
+            prefCuisine.toLowerCase().includes(cuisine)
+          )
+        )) {
+          contextScore += 0.2;
+        }
+      }
+    }
+    
+    return contextScore;
+  }
+
+  private predictExperienceScore(restaurant: Restaurant, preferences: UserPreferences): number {
+    let experienceScore = 0;
+    
+    if (restaurant.rating && restaurant.user_ratings_total) {
+      const ratingWeight = Math.min(restaurant.user_ratings_total / 100, 1);
+      const adjustedRating = restaurant.rating * ratingWeight;
+      experienceScore += adjustedRating / 5 * 0.3;
+    }
+    
+    if (restaurant.price_level && preferences.priceRanges.includes(restaurant.price_level)) {
+      experienceScore += 0.25;
+    }
+    
+    if (restaurant.user_ratings_total && restaurant.rating) {
+      if (restaurant.user_ratings_total < 100 && restaurant.rating >= 4.3) {
+        experienceScore += 0.2;
+      }
+    }
+    
+    const restaurantText = `${restaurant.name} ${restaurant.vicinity || ''}`.toLowerCase();
+    if (this.matchesPattern(restaurantText, this.advancedCuisineAnalysis.authentic)) {
+      experienceScore += 0.15;
+    }
+    
+    return experienceScore;
+  }
+
+  private calculateAdvancedScore(restaurant: any, preferences: UserPreferences): number {
+    const baseScore = restaurant.intelligenceScore || 0;
+    const personalityMatch = restaurant.aiPersonalityMatch || 0;
+    const contextualRelevance = restaurant.contextualRelevance || 0;
+    const experienceScore = restaurant.experienceScore || 0;
+    
+    return (
+      baseScore * 0.4 +
+      personalityMatch * 0.25 +
+      contextualRelevance * 0.2 +
+      experienceScore * 0.15
+    );
+  }
+
+  private intelligentDiversification(restaurants: any[], preferences: UserPreferences): Restaurant[] {
+    const diversified: Restaurant[] = [];
+    const usedCuisines = new Set<string>();
+    const usedPriceRanges = new Set<number>();
+    
+    for (const restaurant of restaurants) {
+      if (diversified.length >= 12) break;
+      
+      const cuisineType = restaurant.types?.[0] || 'restaurant';
+      const priceRange = restaurant.price_level || 2;
+      
+      const shouldInclude = 
+        diversified.length < 8 ||
+        !usedCuisines.has(cuisineType) ||
+        !usedPriceRanges.has(priceRange) ||
+        restaurant.finalIntelligenceScore > 0.7;
+      
+      if (shouldInclude) {
+        diversified.push(restaurant);
+        usedCuisines.add(cuisineType);
+        usedPriceRanges.add(priceRange);
+      }
+    }
+    
+    for (const restaurant of restaurants) {
+      if (diversified.length >= 12) break;
+      if (!diversified.includes(restaurant)) {
+        diversified.push(restaurant);
+      }
+    }
+    
+    return diversified;
+  }
+
+  private matchesPattern(text: string, patterns: string[]): boolean {
+    return patterns.some(pattern => text.includes(pattern.toLowerCase()));
   }
 }
 
