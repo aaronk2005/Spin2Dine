@@ -1,0 +1,207 @@
+import type { Restaurant, UserPreferences } from "@/types/restaurant";
+
+export class AIRestaurantAnalyzer {
+  private baseUrl = "/api";
+
+  async analyzeRestaurants(restaurants: Restaurant[], preferences: UserPreferences): Promise<Restaurant[]> {
+    try {
+      const analysisPrompt = this.buildAnalysisPrompt(restaurants, preferences);
+      
+      const response = await fetch(`${this.baseUrl}/ai/analyze-restaurants`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          restaurants: restaurants.map((r, index) => ({
+            id: index,
+            name: r.name,
+            types: r.types?.join(", ") || "restaurant",
+            rating: r.rating,
+            priceLevel: r.price_level,
+            vicinity: r.vicinity,
+            totalRatings: r.user_ratings_total
+          })),
+          preferences,
+          prompt: analysisPrompt
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`AI analysis failed: ${response.statusText}`);
+      }
+
+      const analysis = await response.json();
+      return this.processAIAnalysis(restaurants, analysis);
+    } catch (error) {
+      console.error("AI analysis failed, falling back to basic matching:", error);
+      return this.fallbackAnalysis(restaurants, preferences);
+    }
+  }
+
+  private buildAnalysisPrompt(restaurants: Restaurant[], preferences: UserPreferences): string {
+    const restaurantData = restaurants.map((r, index) => ({
+      id: index,
+      name: r.name,
+      types: r.types?.join(", ") || "restaurant",
+      rating: r.rating,
+      priceLevel: r.price_level,
+      vicinity: r.vicinity,
+      totalRatings: r.user_ratings_total
+    }));
+
+    return `
+Analyze these restaurants for a user with the following preferences:
+
+USER PROFILE:
+- Location: ${preferences.location}
+- Preferred Cuisines: ${preferences.cuisines.join(", ")}
+- Price Ranges: ${preferences.priceRanges.map(p => this.getPriceLevelDescription(p)).join(", ")}
+- Dietary Restrictions: ${preferences.dietaryRestrictions.join(", ") || "None"}
+
+RESTAURANTS TO ANALYZE:
+${JSON.stringify(restaurantData, null, 2)}
+
+Please analyze each restaurant and provide a ranking with reasoning. Consider:
+1. How well the cuisine matches user preferences
+2. Price appropriateness for user's budget
+3. Quality indicators (rating vs. number of reviews)
+4. Dietary restriction compatibility
+5. Unique appeal or hidden gem potential
+
+Return JSON in this exact format:
+{
+  "rankings": [
+    {
+      "restaurantId": 0,
+      "score": 95,
+      "reasoning": "Perfect match because...",
+      "highlights": ["Authentic Italian", "Great value", "Vegetarian options"],
+      "experience": "romantic" | "casual" | "family" | "upscale" | "adventurous"
+    }
+  ],
+  "insights": {
+    "topRecommendation": "Restaurant name and why it's perfect",
+    "diversityNote": "Explanation of variety in recommendations"
+  }
+}
+    `;
+  }
+
+  private processAIAnalysis(restaurants: Restaurant[], analysis: any): Restaurant[] {
+    if (!analysis.rankings || !Array.isArray(analysis.rankings)) {
+      return this.fallbackAnalysis(restaurants, {} as UserPreferences);
+    }
+
+    // Create a map of AI scores
+    const scoreMap = new Map<number, any>();
+    analysis.rankings.forEach((ranking: any) => {
+      scoreMap.set(ranking.restaurantId, ranking);
+    });
+
+    // Enhance restaurants with AI analysis
+    const enhancedRestaurants = restaurants.map((restaurant, index) => {
+      const aiAnalysis = scoreMap.get(index);
+      return {
+        ...restaurant,
+        aiScore: aiAnalysis?.score || 50,
+        aiReasoning: aiAnalysis?.reasoning || "Standard recommendation",
+        aiHighlights: aiAnalysis?.highlights || [],
+        experienceType: aiAnalysis?.experience || "casual",
+        isAIAnalyzed: !!aiAnalysis
+      };
+    });
+
+    // Sort by AI score and apply intelligent diversification
+    const sorted = enhancedRestaurants.sort((a, b) => (b.aiScore || 0) - (a.aiScore || 0));
+    return this.ensureDiversity(sorted);
+  }
+
+  private ensureDiversity(restaurants: any[]): Restaurant[] {
+    const diverse: Restaurant[] = [];
+    const usedCuisines = new Set<string>();
+    const usedPrices = new Set<number>();
+    const usedExperiences = new Set<string>();
+
+    // First pass: prioritize diversity
+    for (const restaurant of restaurants) {
+      if (diverse.length >= 8) break;
+
+      const cuisine = restaurant.types?.[0] || 'restaurant';
+      const price = restaurant.price_level || 2;
+      const experience = restaurant.experienceType || 'casual';
+
+      const isUniqueCuisine = !usedCuisines.has(cuisine);
+      const isUniquePrice = !usedPrices.has(price);
+      const isUniqueExperience = !usedExperiences.has(experience);
+
+      if (diverse.length < 4 || isUniqueCuisine || isUniquePrice || isUniqueExperience) {
+        diverse.push(restaurant);
+        usedCuisines.add(cuisine);
+        usedPrices.add(price);
+        usedExperiences.add(experience);
+      }
+    }
+
+    // Fill remaining slots with highest-rated options
+    for (const restaurant of restaurants) {
+      if (diverse.length >= 8) break;
+      if (!diverse.includes(restaurant)) {
+        diverse.push(restaurant);
+      }
+    }
+
+    return diverse;
+  }
+
+  private fallbackAnalysis(restaurants: Restaurant[], preferences: UserPreferences): Restaurant[] {
+    return restaurants
+      .map(restaurant => ({
+        ...restaurant,
+        aiScore: this.calculateBasicScore(restaurant, preferences),
+        aiReasoning: "Basic compatibility analysis",
+        aiHighlights: ["Local restaurant"],
+        experienceType: "casual" as const,
+        isAIAnalyzed: false
+      }))
+      .sort((a, b) => (b.aiScore || 0) - (a.aiScore || 0))
+      .slice(0, 8);
+  }
+
+  private calculateBasicScore(restaurant: Restaurant, preferences: UserPreferences): number {
+    let score = 50;
+    
+    // Rating bonus
+    if (restaurant.rating) {
+      score += (restaurant.rating - 3) * 10;
+    }
+    
+    // Price match
+    if (restaurant.price_level && preferences.priceRanges?.includes(restaurant.price_level)) {
+      score += 15;
+    }
+    
+    // Basic cuisine matching
+    const restaurantText = `${restaurant.name} ${restaurant.types?.join(' ') || ''}`.toLowerCase();
+    for (const cuisine of preferences.cuisines || []) {
+      if (restaurantText.includes(cuisine.toLowerCase())) {
+        score += 20;
+        break;
+      }
+    }
+    
+    return Math.min(100, Math.max(0, score));
+  }
+
+  private getPriceLevelDescription(level: number): string {
+    const descriptions = {
+      1: "Budget-friendly ($)",
+      2: "Moderate ($$)", 
+      3: "Upscale ($$$)",
+      4: "Fine dining ($$$$)"
+    };
+    return descriptions[level as keyof typeof descriptions] || "Any price";
+  }
+}
+
+export const aiRestaurantAnalyzer = new AIRestaurantAnalyzer();

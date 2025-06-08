@@ -1,5 +1,6 @@
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 import { intelligentSearch } from "./intelligent-search";
+import { aiRestaurantAnalyzer } from "./ai-restaurant-analyzer";
 
 export class GooglePlacesService {
   private baseUrl = "/api";
@@ -121,13 +122,21 @@ export class GooglePlacesService {
         // Ensure variety by diversifying cuisine types
         const diversifiedRestaurants = this.diversifyRestaurantSelection(restaurants);
         
-        // Enhance with intelligent analysis
-        const intelligentlyEnhanced = intelligentSearch.enhanceRestaurantSearch(
-          diversifiedRestaurants, 
-          preferences
-        );
-        
-        return intelligentlyEnhanced;
+        // Apply AI-powered restaurant analysis with GPT-4
+        try {
+          console.log(`Analyzing ${diversifiedRestaurants.length} restaurants with AI...`);
+          const aiAnalyzedRestaurants = await aiRestaurantAnalyzer.analyzeRestaurants(diversifiedRestaurants, preferences);
+          console.log(`AI analysis complete:`, aiAnalyzedRestaurants.length, aiAnalyzedRestaurants);
+          return aiAnalyzedRestaurants;
+        } catch (error) {
+          console.warn("AI analysis failed, using fallback:", error);
+          // Fallback to local intelligence if AI fails
+          const intelligentlyEnhanced = intelligentSearch.enhanceRestaurantSearch(
+            diversifiedRestaurants, 
+            preferences
+          );
+          return intelligentlyEnhanced;
+        }
       }
 
       return [];

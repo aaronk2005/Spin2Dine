@@ -99,36 +99,43 @@ export function ModernSpinningWheel({
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Add restaurant name with better typography
+      // Add restaurant name with proper centering
       ctx.save();
       ctx.rotate(startAngle + segmentAngle / 2);
-      ctx.textAlign = "left";
+      ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#ffffff";
-      ctx.font = `bold ${Math.max(12, canvasSize / 25)}px Inter, -apple-system, sans-serif`;
-      ctx.shadowColor = 'rgba(0,0,0,0.5)';
-      ctx.shadowBlur = 2;
+      ctx.font = `bold ${Math.max(14, canvasSize / 20)}px Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.shadowColor = 'rgba(0,0,0,0.7)';
+      ctx.shadowBlur = 3;
       ctx.shadowOffsetX = 1;
       ctx.shadowOffsetY = 1;
 
-      const textRadius = radius * 0.7;
-      const maxWidth = radius * 0.4;
+      const textRadius = radius * 0.65;
+      const maxWidth = radius * 0.5;
       let text = restaurant.name;
       
-      // Smart text truncation
-      if (ctx.measureText(text).width > maxWidth) {
-        const words = text.split(' ');
-        if (words.length > 1) {
-          text = words[0];
-          if (ctx.measureText(text).width > maxWidth) {
-            text = text.slice(0, 8) + '...';
+      // Improved text truncation with better readability
+      let fontSize = Math.max(14, canvasSize / 20);
+      ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+      
+      while (ctx.measureText(text).width > maxWidth && text.length > 3) {
+        if (text.includes(' ')) {
+          const words = text.split(' ');
+          if (words.length > 2) {
+            text = words.slice(0, 2).join(' ');
+          } else if (words[0].length > 8) {
+            text = words[0].slice(0, 8) + '...';
+          } else {
+            text = words[0];
           }
         } else {
-          text = text.slice(0, 10) + '...';
+          text = text.slice(0, -1);
         }
       }
 
-      ctx.fillText(text, textRadius * 0.3, 0);
+      // Position text in center of segment
+      ctx.fillText(text, textRadius, 0);
       ctx.restore();
     });
 
