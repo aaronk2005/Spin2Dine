@@ -136,16 +136,16 @@ export default function Home() {
               <div className="mb-12">
                 <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl mb-8 shadow-2xl">
                   <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    {/* Left spoon (upside down) */}
-                    <ellipse cx="8" cy="8" rx="2.5" ry="4" transform="rotate(180 8 8)"/>
-                    <rect x="7.25" y="8" width="1.5" height="8" rx="0.75"/>
+                    {/* Left spoon (right-side up) */}
+                    <ellipse cx="8" cy="7" rx="2.5" ry="4"/>
+                    <rect x="7.25" y="11" width="1.5" height="9" rx="0.75"/>
                     
-                    {/* Right spoon (upside down) */}
-                    <ellipse cx="16" cy="8" rx="2.5" ry="4" transform="rotate(180 16 8)"/>
-                    <rect x="15.25" y="8" width="1.5" height="8" rx="0.75"/>
+                    {/* Right spoon (right-side up) */}
+                    <ellipse cx="16" cy="7" rx="2.5" ry="4"/>
+                    <rect x="15.25" y="11" width="1.5" height="9" rx="0.75"/>
                     
-                    {/* Smiley curve */}
-                    <path d="M8 17 Q12 22 16 17" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/>
+                    {/* Bigger smiley curve */}
+                    <path d="M6 16 Q12 23 18 16" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
                   </svg>
                 </div>
                 <h1 className="text-7xl lg:text-9xl font-black bg-gradient-to-r from-gray-800 to-gray-900 bg-clip-text text-transparent leading-tight mb-6">
