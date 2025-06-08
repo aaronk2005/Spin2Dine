@@ -221,12 +221,12 @@ export default function Home() {
 
       {/* Spinning Section */}
       {currentState === "spinning" && (
-        <div className="py-16 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white min-h-screen flex items-center">
+        <div className="py-16 bg-gradient-to-br from-orange-50 via-white to-red-50 min-h-screen flex items-center">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-4xl sm:text-5xl font-display font-bold mb-6">
-              Ready to <span className="text-orange-400">Spin</span>?
+            <h2 className="text-4xl sm:text-5xl font-black mb-6 bg-gradient-to-r from-gray-800 to-gray-900 bg-clip-text text-transparent">
+              Ready to <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Spin</span>?
             </h2>
-            <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
               Based on your preferences, we've found some amazing restaurants. Let the wheel decide your next culinary adventure!
             </p>
             
@@ -241,17 +241,21 @@ export default function Home() {
               <Button
                 variant="outline"
                 onClick={handleEditPreferences}
-                className="border-white text-white hover:bg-white hover:text-gray-900 px-6 py-3 text-base font-medium"
+                className="border-orange-500 text-orange-600 hover:bg-orange-500 hover:text-white px-6 py-3 text-base font-medium"
               >
-                <i className="fas fa-sliders-h mr-2"></i>
+                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
+                </svg>
                 Change Preferences
               </Button>
               <Button
                 variant="ghost"
                 onClick={handleStartOver}
-                className="text-gray-300 hover:text-white hover:bg-white/10 px-6 py-3 text-base font-medium"
+                className="text-gray-600 hover:bg-gray-100 px-6 py-3 text-base font-medium"
               >
-                <i className="fas fa-home mr-2"></i>
+                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
                 Start Over
               </Button>
             </div>
