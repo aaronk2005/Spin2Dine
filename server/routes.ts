@@ -22,8 +22,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (keyword) url.searchParams.append("keyword", keyword as string);
       url.searchParams.append("key", apiKey);
 
+      console.log(`Requesting Places API: ${url.toString().replace(apiKey, '[API_KEY]')}`);
+
       const response = await fetch(url.toString());
       const data = await response.json();
+      
+      console.log(`Places API response status: ${data.status}, results: ${data.results?.length || 0}`);
+      if (data.status !== 'OK' && data.status !== 'ZERO_RESULTS') {
+        console.error('Places API error:', data.error_message || data.status);
+      }
       
       res.json(data);
     } catch (error) {
