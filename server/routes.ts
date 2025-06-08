@@ -353,6 +353,41 @@ Suggest new cuisines to try and search keywords. Return ONLY valid JSON:
       // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
       const openai = new OpenAI({ apiKey: openaiKey });
 
+      const analysisPrompt = `Analyze these restaurants for a user with the following preferences:
+
+USER PROFILE:
+- Location: ${preferences?.location || "User location"}
+- Preferred Cuisines: ${preferences?.cuisines?.join(", ") || "Any"}
+- Price Ranges: ${preferences?.priceRanges?.map((p: number) => "$".repeat(p)).join(", ") || "Any"}
+- Dietary Restrictions: ${preferences?.dietaryRestrictions?.join(", ") || "None"}
+
+RESTAURANTS TO ANALYZE:
+${JSON.stringify(restaurants, null, 2)}
+
+Please analyze each restaurant and provide a ranking with reasoning. Consider:
+1. How well the cuisine matches user preferences
+2. Price appropriateness for user's budget
+3. Quality indicators (rating vs. number of reviews)
+4. Dietary restriction compatibility
+5. Unique appeal or hidden gem potential
+
+Return JSON in this exact format:
+{
+  "rankings": [
+    {
+      "restaurantId": 0,
+      "score": 95,
+      "reasoning": "Perfect match because...",
+      "highlights": ["Authentic cuisine", "Great value", "Popular choice"],
+      "experience": "casual"
+    }
+  ],
+  "insights": {
+    "topRecommendation": "Restaurant name and why it's perfect",
+    "diversityNote": "Explanation of variety in recommendations"
+  }
+}`;
+
       const response = await openai.chat.completions.create({
         model: "gpt-4o",
         messages: [
@@ -362,7 +397,7 @@ Suggest new cuisines to try and search keywords. Return ONLY valid JSON:
           },
           {
             role: "user",
-            content: prompt
+            content: analysisPrompt
           }
         ],
         response_format: { type: "json_object" },
@@ -376,7 +411,7 @@ Suggest new cuisines to try and search keywords. Return ONLY valid JSON:
       console.error("OpenAI analysis error:", error);
       
       // Fallback to intelligent local analysis
-      const fallbackRankings = restaurants.map((restaurant: any, index: number) => ({
+      const fallbackRankings = req.body.restaurants.map((restaurant: any, index: number) => ({
         restaurantId: index,
         score: Math.max(50, 95 - (index * 3)),
         reasoning: `Quality match based on ${restaurant.rating || 'N/A'} rating and ${restaurant.types || 'general'} cuisine type`,
@@ -391,7 +426,7 @@ Suggest new cuisines to try and search keywords. Return ONLY valid JSON:
       res.json({
         rankings: fallbackRankings,
         insights: {
-          topRecommendation: `${restaurants[0]?.name || 'Top restaurant'} - excellent choice based on ratings and location`,
+          topRecommendation: `${req.body.restaurants[0]?.name || 'Top restaurant'} - excellent choice based on ratings and location`,
           diversityNote: "Selected variety of dining experiences to match different moods"
         }
       });
