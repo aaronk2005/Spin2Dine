@@ -15,8 +15,7 @@ export class AIRestaurantAnalyzer {
             id: index,
             name: r.name,
             types: r.types?.join(", ") || "",
-            vicinity: r.vicinity || "",
-            business_status: r.business_status
+            vicinity: r.vicinity || ""
           }))
         })
       });
