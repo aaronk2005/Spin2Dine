@@ -409,7 +409,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
               variant="ghost"
               onClick={prevStep}
               disabled={currentStep === 1}
-              className={currentStep === 1 ? "invisible" : ""}
+              className={`${currentStep === 1 ? "invisible" : ""} text-smoke-gray hover:text-saffron hover:bg-cream-white px-6 py-3`}
             >
               <i className="fas fa-arrow-left mr-2"></i>
               Back
@@ -420,7 +420,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                 <Button
                   onClick={nextStep}
                   disabled={!canProceed()}
-                  className="bg-primary-500 hover:bg-primary-600"
+                  className="bg-sunset-gradient hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300 px-8 py-3 text-lg font-semibold"
                 >
                   Continue
                   <i className="fas fa-arrow-right ml-2"></i>
@@ -429,10 +429,10 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                 <Button
                   onClick={handleComplete}
                   disabled={!canProceed()}
-                  className="bg-gradient-to-r from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600"
+                  className="bg-spice-gradient hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 px-8 py-3 text-lg font-semibold"
                 >
                   <i className="fas fa-magic mr-2"></i>
-                  Let's Spin!
+                  Find My Restaurants
                 </Button>
               )}
             </div>

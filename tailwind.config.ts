@@ -61,6 +61,18 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+        // Custom Spin2Dine colors
+        'saffron': 'var(--saffron-gold)',
+        'paprika': 'var(--paprika-red)',
+        'basil': 'var(--basil-green)',
+        'chili': 'var(--chili-red)',
+        'honey-amber': 'var(--honey-amber)',
+        'cocoa': 'var(--cocoa-brown)',
+        'mint': 'var(--mint-green)',
+        'eggplant-purple': 'var(--eggplant-purple)',
+        'charcoal-black': 'var(--charcoal-black)',
+        'smoke-gray': 'var(--smoke-gray)',
+        'cream-white': 'var(--cream-white)',
       },
       keyframes: {
         "accordion-down": {
@@ -84,6 +96,17 @@ export default {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+      fontFamily: {
+        'display': ['Playfair Display', 'serif'],
+        'script': ['Dancing Script', 'cursive'],
+        'body': ['Inter', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': 'clamp(2.5rem, 5vw, 4rem)',
+        'h1': 'clamp(2rem, 4vw, 3rem)',
+        'h2': 'clamp(1.5rem, 3vw, 2.25rem)',
+        'h3': 'clamp(1.25rem, 2.5vw, 1.875rem)',
+      }
     },
   },
   plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
