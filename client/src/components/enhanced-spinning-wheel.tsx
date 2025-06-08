@@ -337,12 +337,15 @@ export function EnhancedSpinningWheel({
         <canvas
           ref={canvasRef}
           className={`
-            relative z-10 drop-shadow-2xl transition-all duration-500
-            ${isSpinning ? 'brightness-110 contrast-105' : 'hover:scale-105'}
+            relative z-10 drop-shadow-2xl transition-all duration-300
+            ${isSpinning ? 'brightness-115 contrast-110' : 'hover:scale-105'}
           `}
           style={{ 
             width: canvasSize,
             height: canvasSize,
+            filter: isSpinning && animationSpeed > 0.5 ? 'blur(1px) brightness(1.2)' : 
+                    isSpinning ? 'blur(0.3px) brightness(1.1)' : 'none',
+            transform: isSpinning && animationSpeed > 0.8 ? 'scale(1.02)' : 'scale(1)',
             imageRendering: 'crisp-edges'
           }}
         />
