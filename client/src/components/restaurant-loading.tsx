@@ -1,6 +1,6 @@
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Utensils, MapPin, Search, Sparkles } from "lucide-react";
-import { useState, useEffect } from "react";
 
 interface RestaurantLoadingProps {
   onComplete: () => void;
@@ -118,9 +118,12 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
             animate={{ scale: [1, 1.1, 1] }}
             transition={{ duration: 1.5, repeat: Infinity }}
           >
-{steps[currentStep] && React.createElement(steps[currentStep].icon, { 
-              className: "w-6 h-6 text-orange-600 dark:text-orange-400" 
-            })}
+{(() => {
+              const step = steps[currentStep];
+              if (!step) return null;
+              const Icon = step.icon;
+              return <Icon className="w-6 h-6 text-orange-600 dark:text-orange-400" />;
+            })()}
           </motion.div>
           <p className="text-lg font-medium text-gray-700 dark:text-gray-200">
             {steps[currentStep]?.text}

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { PreferencesForm } from "@/components/preferences-form";
 import { ModernSpinningWheel } from "@/components/modern-spinning-wheel";
 import { RestaurantResults } from "@/components/restaurant-results";
+import { RestaurantLoading } from "@/components/restaurant-loading";
 import { useGooglePlaces } from "@/hooks/use-google-places";
 import { soundEffects } from "@/lib/sound-effects";
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
@@ -36,6 +37,7 @@ export default function Home() {
 
   const handlePreferencesComplete = async (userPreferences: UserPreferences) => {
     setPreferences(userPreferences);
+    setCurrentState("loading");
     
     try {
       // Search for restaurants based on preferences
@@ -50,11 +52,15 @@ export default function Home() {
       }
       
       setRestaurants(foundRestaurants);
-      setCurrentState("spinning");
     } catch (error) {
       console.error("Error searching restaurants:", error);
+      setCurrentState("preferences");
       alert("Failed to search for restaurants. Please check your internet connection and try again.");
     }
+  };
+
+  const handleLoadingComplete = () => {
+    setCurrentState("spinning");
   };
 
   const handleSpinStart = () => {
@@ -171,6 +177,11 @@ export default function Home() {
         <div className="py-12">
           <PreferencesForm onComplete={handlePreferencesComplete} />
         </div>
+      )}
+
+      {/* Loading Screen */}
+      {currentState === "loading" && (
+        <RestaurantLoading onComplete={handleLoadingComplete} />
       )}
 
       {/* Spinning Section */}
