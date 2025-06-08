@@ -29,6 +29,10 @@ export function RestaurantSpinningWheel({
   const wheelRestaurants = restaurants.slice(0, 8);
   const segmentAngle = wheelRestaurants.length > 0 ? (2 * Math.PI) / wheelRestaurants.length : 0;
 
+  // Debug logging
+  console.log("Spinning wheel - restaurants:", restaurants.length, restaurants);
+  console.log("Spinning wheel - wheelRestaurants:", wheelRestaurants.length, wheelRestaurants);
+
   // Vibrant restaurant-themed colors
   const restaurantColors = [
     { bg: '#FF6B6B', text: '#FFFFFF', shadow: '#E55555' }, // Red
@@ -61,7 +65,7 @@ export function RestaurantSpinningWheel({
 
   const drawWheel = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || wheelRestaurants.length === 0) return;
+    if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -69,6 +73,17 @@ export function RestaurantSpinningWheel({
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
     const radius = Math.min(centerX, centerY) - 30;
+
+    // Show message if no restaurants
+    if (wheelRestaurants.length === 0) {
+      ctx.fillStyle = '#F8F9FA';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#6B7280';
+      ctx.font = '16px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('No restaurants available', centerX, centerY);
+      return;
+    }
 
     // Clear canvas with subtle background
     ctx.fillStyle = '#F8F9FA';
