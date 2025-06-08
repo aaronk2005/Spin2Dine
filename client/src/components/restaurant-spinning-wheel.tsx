@@ -288,7 +288,7 @@ export function RestaurantSpinningWheel({
     return Math.min(segmentIndex, wheelRestaurants.length - 1);
   };
 
-  const handleSpin = async () => {
+  const handleSpin = () => {
     if (isSpinning || wheelRestaurants.length === 0) return;
     
     onSpinStart();
@@ -297,7 +297,7 @@ export function RestaurantSpinningWheel({
     setShowConfetti(false);
     
     // Play spin sound
-    await soundEffects.playSpinSound();
+    soundEffects.playSpinSound();
     
     // Random spin parameters for natural feel
     const baseSpins = 3 + Math.random() * 2; // 3-5 full rotations
@@ -339,8 +339,8 @@ export function RestaurantSpinningWheel({
         setShowConfetti(true);
         
         // Play success sound and complete callback
-        setTimeout(async () => {
-          await soundEffects.playSuccessSound();
+        setTimeout(() => {
+          soundEffects.playSuccessSound();
           onSpinComplete(wheelRestaurants[winner]);
         }, 500);
       }
