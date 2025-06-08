@@ -225,30 +225,30 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
     <div className="max-w-4xl mx-auto p-6">
       {/* Header */}
       <div className="text-center mb-8">
-        <h2 className="text-h1 font-display font-bold text-charcoal-black mb-4">
-          Tell Us Your <span className="text-saffron">Preferences</span>
+        <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
+          Tell Us Your <span className="text-orange-600">Preferences</span>
         </h2>
-        <p className="text-lg text-smoke-gray">
+        <p className="text-lg text-gray-600">
           Help us find the perfect restaurant for your taste and budget
         </p>
       </div>
 
       {/* Progress Bar */}
       <div className="mb-8">
-        <div className="flex items-center justify-between text-sm text-smoke-gray mb-2">
+        <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
           <span>Step {currentStep} of {totalSteps}</span>
           <span>{Math.round(progress)}% Complete</span>
         </div>
-        <Progress value={progress} className="h-3 bg-cream-white" />
+        <Progress value={progress} className="h-2" />
       </div>
 
       {/* Form Steps */}
-      <Card className="preferences-form shadow-xl border-0">
+      <Card className="shadow-lg">
         <CardHeader className="text-center">
-          <div className="w-20 h-20 bg-sunset-gradient rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
-            <i className={`${getStepIcon(currentStep)} text-white text-3xl`}></i>
+          <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i className={`${getStepIcon(currentStep)} text-white text-2xl`}></i>
           </div>
-          <CardTitle className="text-h2 font-display text-charcoal-black">{getStepTitle()}</CardTitle>
+          <CardTitle className="text-2xl">{getStepTitle()}</CardTitle>
         </CardHeader>
 
         <CardContent>
@@ -313,15 +313,21 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
               <p className="text-gray-600 text-center">
                 Select all the cuisines you'd like to explore (or skip for all options)
               </p>
-              <div className="cuisine-grid">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {cuisineOptions.map((cuisine) => (
                   <div
                     key={cuisine.id}
                     onClick={() => handleCuisineToggle(cuisine.id)}
-                    className={`cuisine-card ${preferences.cuisines.includes(cuisine.id) ? 'selected' : ''}`}
+                    className={`
+                      border-2 rounded-xl p-4 text-center cursor-pointer transition-all duration-200 hover:shadow-md
+                      ${preferences.cuisines.includes(cuisine.id)
+                        ? "border-orange-500 bg-orange-50"
+                        : "border-gray-200 hover:border-orange-300"
+                      }
+                    `}
                   >
-                    <div className="cuisine-icon">{cuisine.emoji}</div>
-                    <div className="cuisine-name">{cuisine.name}</div>
+                    <div className="text-3xl mb-2">{cuisine.emoji}</div>
+                    <div className="font-medium text-gray-900">{cuisine.name}</div>
                   </div>
                 ))}
               </div>
@@ -353,28 +359,28 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                   key={price.level}
                   onClick={() => handlePriceToggle(price.level)}
                   className={`
-                    border-2 rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:shadow-lg hover:transform hover:-translate-y-1
+                    border-2 rounded-xl p-6 cursor-pointer transition-all duration-200 hover:shadow-md
                     ${preferences.priceRanges.includes(price.level)
-                      ? "border-saffron bg-sunset-gradient text-white shadow-lg"
-                      : "border-gray-200 hover:border-saffron bg-white"
+                      ? "border-orange-500 bg-orange-50"
+                      : "border-gray-200 hover:border-orange-300"
                     }
                   `}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-4">
-                      <div className={`text-3xl font-bold ${preferences.priceRanges.includes(price.level) ? 'text-white' : 'text-saffron'}`}>
+                      <div className="text-2xl font-bold text-green-500">
                         {price.symbol}
                       </div>
                       <div>
-                        <div className={`font-semibold text-lg font-display ${preferences.priceRanges.includes(price.level) ? 'text-white' : 'text-charcoal-black'}`}>
+                        <div className="font-semibold text-gray-900 text-lg">
                           {price.label}
                         </div>
-                        <div className={`${preferences.priceRanges.includes(price.level) ? 'text-white/90' : 'text-smoke-gray'}`}>{price.range}</div>
-                        <div className={`text-sm ${preferences.priceRanges.includes(price.level) ? 'text-white/80' : 'text-smoke-gray'}`}>{price.description}</div>
+                        <div className="text-gray-600">{price.range}</div>
+                        <div className="text-sm text-gray-500">{price.description}</div>
                       </div>
                     </div>
                     {preferences.priceRanges.includes(price.level) && (
-                      <i className="fas fa-check-circle text-white text-2xl"></i>
+                      <i className="fas fa-check-circle text-orange-500 text-xl"></i>
                     )}
                   </div>
                 </div>
@@ -388,15 +394,23 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
               <p className="text-gray-600 text-center">
                 Select any dietary preferences or restrictions (optional)
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {dietaryOptions.map((dietary) => (
                   <div
                     key={dietary.id}
                     onClick={() => handleDietaryToggle(dietary.id)}
-                    className={`cuisine-card ${preferences.dietaryRestrictions.includes(dietary.id) ? 'selected' : ''}`}
+                    className={`
+                      border-2 rounded-xl p-4 text-center cursor-pointer transition-all duration-200 hover:shadow-md
+                      ${preferences.dietaryRestrictions.includes(dietary.id)
+                        ? "border-orange-500 bg-orange-50"
+                        : "border-gray-200 hover:border-orange-300"
+                      }
+                    `}
                   >
-                    <div className="cuisine-icon text-2xl">{dietary.emoji}</div>
-                    <div className="cuisine-name text-sm">{dietary.name}</div>
+                    <div className="text-2xl mb-2">{dietary.emoji}</div>
+                    <div className="font-medium text-gray-900 text-sm">
+                      {dietary.name}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -409,7 +423,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
               variant="ghost"
               onClick={prevStep}
               disabled={currentStep === 1}
-              className={`${currentStep === 1 ? "invisible" : ""} text-smoke-gray hover:text-saffron hover:bg-cream-white px-6 py-3`}
+              className={currentStep === 1 ? "invisible" : ""}
             >
               <i className="fas fa-arrow-left mr-2"></i>
               Back
@@ -420,7 +434,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                 <Button
                   onClick={nextStep}
                   disabled={!canProceed()}
-                  className="bg-sunset-gradient hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300 px-8 py-3 text-lg font-semibold"
+                  className="bg-orange-500 hover:bg-orange-600"
                 >
                   Continue
                   <i className="fas fa-arrow-right ml-2"></i>
@@ -429,7 +443,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                 <Button
                   onClick={handleComplete}
                   disabled={!canProceed()}
-                  className="bg-spice-gradient hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 px-8 py-3 text-lg font-semibold"
+                  className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600"
                 >
                   <i className="fas fa-magic mr-2"></i>
                   Find My Restaurants

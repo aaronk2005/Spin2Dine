@@ -108,7 +108,7 @@ export default function Home() {
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       {currentState === "hero" && (
-        <div className="relative bg-sunset-gradient text-white overflow-hidden">
+        <div className="relative bg-gradient-to-br from-orange-500 via-orange-400 to-red-500 text-white overflow-hidden">
           {/* Background Image */}
           <div 
             className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
@@ -126,9 +126,9 @@ export default function Home() {
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
             <div className="text-center">
-              <h1 className="text-hero font-display font-bold leading-tight mb-6">
+              <h1 className="text-5xl lg:text-7xl font-display font-bold leading-tight mb-6">
                 Spin Your Way to 
-                <span className="text-honey-amber block font-script">Delicious</span>
+                <span className="text-yellow-300 block">Delicious</span>
               </h1>
               <p className="text-xl sm:text-2xl mb-8 text-white text-opacity-90 leading-relaxed max-w-3xl mx-auto">
                 Eliminate decision fatigue and discover amazing restaurants through our gamified spinning wheel experience.
@@ -137,18 +137,18 @@ export default function Home() {
                 <Button 
                   onClick={handleStartExperience}
                   size="lg"
-                  className="bg-white text-paprika hover:bg-cream-white font-display font-semibold text-xl px-10 py-5 rounded-full shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+                  className="bg-white text-orange-500 hover:bg-gray-100 font-display font-semibold text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
                 >
-                  <i className="fas fa-magic mr-3"></i>
-                  Start Your Adventure
+                  <i className="fas fa-play mr-2"></i>
+                  Start Spinning
                 </Button>
                 <Button 
                   variant="outline"
                   size="lg"
-                  className="border-2 border-white text-white hover:bg-white hover:text-paprika font-display font-semibold text-xl px-10 py-5 rounded-full transition-all duration-300"
+                  className="border-2 border-white text-white hover:bg-white hover:text-orange-500 font-display font-semibold text-lg px-8 py-4 rounded-full transition-all duration-300"
                 >
-                  <i className="fas fa-play-circle mr-3"></i>
-                  How It Works
+                  <i className="fas fa-play-circle mr-2"></i>
+                  Watch Demo
                 </Button>
               </div>
               <div className="flex items-center justify-center space-x-6 text-white text-opacity-80">
@@ -181,8 +181,8 @@ export default function Home() {
       {currentState === "spinning" && (
         <div className="py-16 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white min-h-screen flex items-center">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-h1 font-display font-bold mb-6">
-              Ready to <span className="text-saffron">Spin</span>?
+            <h2 className="text-4xl sm:text-5xl font-display font-bold mb-6">
+              Ready to <span className="text-orange-400">Spin</span>?
             </h2>
             <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
               Based on your preferences, we've found some amazing restaurants. Let the wheel decide your next culinary adventure!
@@ -199,7 +199,7 @@ export default function Home() {
               <Button
                 variant="outline"
                 onClick={handleEditPreferences}
-                className="border-white text-white hover:bg-white hover:text-eggplant-purple px-6 py-3"
+                className="border-white text-white hover:bg-white hover:text-gray-900"
               >
                 <i className="fas fa-sliders-h mr-2"></i>
                 Change Preferences
@@ -207,7 +207,7 @@ export default function Home() {
               <Button
                 variant="ghost"
                 onClick={handleStartOver}
-                className="text-white/80 hover:text-white hover:bg-white/10 px-6 py-3"
+                className="text-gray-300 hover:text-white"
               >
                 <i className="fas fa-home mr-2"></i>
                 Start Over
@@ -235,8 +235,8 @@ export default function Home() {
         <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-h1 font-display font-bold text-charcoal-black mb-6">
-                Why Choose <span className="bg-sunset-gradient bg-clip-text text-transparent">Spin2Dine</span>?
+              <h2 className="text-h1 font-display font-bold text-gray-900 mb-6">
+                Why Choose <span className="text-orange-600">Spin2Dine</span>?
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 We combine the thrill of discovery with smart recommendations to make restaurant selection fun and effortless.
@@ -245,7 +245,7 @@ export default function Home() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="text-center group">
-                <div className="w-16 h-16 bg-sunset-gradient rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-magic text-white text-2xl"></i>
                 </div>
                 <h3 className="text-xl font-display font-bold text-gray-900 mb-4">Gamified Discovery</h3>
