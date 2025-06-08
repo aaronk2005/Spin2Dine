@@ -13,6 +13,7 @@ interface RestaurantResultsProps {
   preferences: UserPreferences;
   onSpinAgain: () => void;
   onEditPreferences: () => void;
+  onReturnHome: () => void;
 }
 
 export function RestaurantResults({

@@ -126,7 +126,7 @@ export default function Home() {
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
             <div className="text-center">
-              <h1 className="text-5xl lg:text-7xl font-display font-bold leading-tight mb-6">
+              <h1 className="text-5xl lg:text-7xl font-bold leading-tight mb-6">
                 Spin Your Way to 
                 <span className="text-yellow-300 block">Delicious</span>
               </h1>
@@ -137,7 +137,7 @@ export default function Home() {
                 <Button 
                   onClick={handleStartExperience}
                   size="lg"
-                  className="bg-white text-orange-500 hover:bg-gray-100 font-display font-semibold text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                  className="bg-white text-orange-500 hover:bg-gray-100 font-semibold text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
                 >
                   <i className="fas fa-play mr-2"></i>
                   Start Spinning
@@ -225,13 +225,13 @@ export default function Home() {
 
       {/* Features Section (shown on hero) */}
       {currentState === "hero" && (
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-background">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-h1 font-display font-bold text-gray-900 mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
                 Why Choose <span className="text-orange-600">Spin2Dine</span>?
               </h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
                 We combine the thrill of discovery with smart recommendations to make restaurant selection fun and effortless.
               </p>
             </div>
@@ -241,8 +241,8 @@ export default function Home() {
                 <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-magic text-white text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-display font-bold text-gray-900 mb-4">Gamified Discovery</h3>
-                <p className="text-gray-600 leading-relaxed">Turn the stress of choosing into an exciting game. Our spinning wheel makes restaurant selection fun and eliminates decision fatigue.</p>
+                <h3 className="text-xl font-bold text-foreground mb-4">Gamified Discovery</h3>
+                <p className="text-muted-foreground leading-relaxed">Turn the stress of choosing into an exciting game. Our spinning wheel makes restaurant selection fun and eliminates decision fatigue.</p>
               </div>
 
               <div className="text-center group">

@@ -108,20 +108,24 @@ export function AdvancedSpinningWheel({
       ctx.fillText(displayName, radius * 0.65, 0);
       ctx.restore();
 
-      // Draw cuisine emoji/icon
+      // Draw rating indicator dot instead of emoji
       ctx.save();
       ctx.translate(centerX, centerY);
       ctx.rotate(startAngle + segmentAngle / 2);
-      ctx.font = '20px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-      ctx.shadowBlur = 2;
       
-      // Get cuisine emoji based on restaurant type
-      const emoji = getCuisineEmoji(segment.types?.[0] || 'restaurant');
-      ctx.fillText(emoji, radius * 0.4, 0);
+      // Draw a small rating dot
+      if (segment.rating) {
+        ctx.beginPath();
+        ctx.arc(radius * 0.3, 0, 6, 0, 2 * Math.PI);
+        const ratingColor = segment.rating >= 4.5 ? '#10B981' : 
+                           segment.rating >= 4.0 ? '#F59E0B' : '#EF4444';
+        ctx.fillStyle = ratingColor;
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      
       ctx.restore();
     });
 
