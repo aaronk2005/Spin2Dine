@@ -39,25 +39,7 @@ export function useGooglePlaces() {
     },
   });
 
-  const saveFavorite = useMutation({
-    mutationFn: async (data: { userId: number; restaurantData: Restaurant }) => {
-      const response = await apiRequest("POST", "/api/favorites", data);
-      return response.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['favorites'] });
-    },
-  });
 
-  const removeFavorite = useMutation({
-    mutationFn: async (data: { userId: number; restaurantId: string }) => {
-      const response = await apiRequest("DELETE", `/api/favorites/${data.userId}/${data.restaurantId}`);
-      return response.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['favorites'] });
-    },
-  });
 
   const savePreferences = useMutation({
     mutationFn: async (preferences: UserPreferences & { userId: number }) => {
@@ -71,8 +53,6 @@ export function useGooglePlaces() {
     getRestaurantDetails,
     geocodeAddress,
     saveSpinHistory,
-    saveFavorite,
-    removeFavorite,
     savePreferences,
   };
 }

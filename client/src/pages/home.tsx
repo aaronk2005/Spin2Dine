@@ -134,18 +134,18 @@ export default function Home() {
               
               {/* Logo/Brand */}
               <div className="mb-12">
-                <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl mb-8 shadow-2xl">
-                  <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <div className="inline-flex items-center justify-center w-32 h-32 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl mb-8 shadow-2xl">
+                  <svg className="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 30 30">
                     {/* Left spoon (upside down - circular part at bottom) */}
-                    <rect x="7.25" y="3" width="1.5" height="8" rx="0.75"/>
-                    <ellipse cx="8" cy="15" rx="2.5" ry="4"/>
+                    <rect x="9" y="4" width="2" height="10" rx="1"/>
+                    <ellipse cx="10" cy="18" rx="3" ry="5"/>
                     
                     {/* Right spoon (upside down - circular part at bottom) */}
-                    <rect x="15.25" y="3" width="1.5" height="8" rx="0.75"/>
-                    <ellipse cx="16" cy="15" rx="2.5" ry="4"/>
+                    <rect x="19" y="4" width="2" height="10" rx="1"/>
+                    <ellipse cx="20" cy="18" rx="3" ry="5"/>
                     
-                    {/* Smiley curve with more separation */}
-                    <path d="M6 21 Q12 27 18 21" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+                    {/* Smiley curve - positioned to not get cut off */}
+                    <path d="M8 25 Q15 29 22 25" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round"/>
                   </svg>
                 </div>
                 <h1 className="text-7xl lg:text-9xl font-black bg-gradient-to-r from-gray-800 to-gray-900 bg-clip-text text-transparent leading-tight mb-6">

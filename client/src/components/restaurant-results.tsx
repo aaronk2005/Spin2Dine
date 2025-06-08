@@ -27,7 +27,7 @@ export function RestaurantResults({
   onSpinComplete,
 }: RestaurantResultsProps) {
   const [showFullDetails, setShowFullDetails] = useState(false);
-  const { saveFavorite, removeFavorite, saveSpinHistory } = useGooglePlaces();
+  const { saveSpinHistory } = useGooglePlaces();
 
   const handleGetDirections = () => {
     soundEffects.playClickSound();
@@ -51,13 +51,7 @@ export function RestaurantResults({
     }
   };
 
-  const handleSaveToFavorites = () => {
-    soundEffects.playClickSound();
-    saveFavorite.mutate({
-      userId: 1,
-      restaurantData: selectedRestaurant,
-    });
-  };
+
 
   const handleShare = () => {
     soundEffects.playClickSound();
@@ -215,14 +209,7 @@ export function RestaurantResults({
                   </div>
                   {renderStars(selectedRestaurant.rating)}
                 </div>
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  onClick={handleSaveToFavorites}
-                  className="text-red-500 hover:text-red-600 hover:bg-red-50"
-                >
-                  ❤️
-                </Button>
+
               </div>
 
               <h3 className="text-3xl md:text-4xl font-black text-gray-800 mb-6">
