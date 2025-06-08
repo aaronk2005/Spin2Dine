@@ -54,7 +54,10 @@ export function EnhancedSpinningWheel({
 
   const drawWheel = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || segments.length === 0) return;
+    if (!canvas || segments.length === 0) {
+      console.log("Cannot draw wheel - canvas:", !!canvas, "segments:", segments.length);
+      return;
+    }
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -234,7 +237,11 @@ export function EnhancedSpinningWheel({
   };
 
   const handleSpin = async () => {
-    if (isSpinning || segments.length === 0) return;
+    console.log("Spin button clicked, segments:", segments.length, segments);
+    if (isSpinning || segments.length === 0) {
+      console.log("Cannot spin - isSpinning:", isSpinning, "segments length:", segments.length);
+      return;
+    }
 
     // Reset winner display
     setShowWinnerName(false);
@@ -255,17 +262,18 @@ export function EnhancedSpinningWheel({
     const targetRotation = currentRotation + totalRotation;
 
     const animate = () => {
-      if (Math.abs(targetRotation - rotation) > 0.01) {
+      const remaining = Math.abs(targetRotation - rotation);
+      console.log("Animation step - remaining:", remaining, "speed:", currentSpeed);
+      
+      if (remaining > 0.01) {
         rotation += currentSpeed;
         currentSpeed *= 0.98; // Smooth deceleration
         setCurrentRotation(rotation);
         setAnimationSpeed(currentSpeed);
         
-        if (animationFrameRef.current) {
-          cancelAnimationFrame(animationFrameRef.current);
-        }
         animationFrameRef.current = requestAnimationFrame(animate);
       } else {
+        console.log("Animation complete - selected restaurant:", segments[selectedIndex]);
         setCurrentRotation(targetRotation);
         setAnimationSpeed(0);
         setWinningSegment(selectedIndex);

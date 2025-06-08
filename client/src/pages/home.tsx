@@ -62,6 +62,7 @@ export default function Home() {
   };
 
   const handleSpinComplete = async (restaurant: Restaurant) => {
+    console.log("Spin completed with restaurant:", restaurant);
     setSelectedRestaurant(restaurant);
     setIsSpinning(false);
     
