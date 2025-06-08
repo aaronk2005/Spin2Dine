@@ -25,18 +25,18 @@ function App() {
             <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex justify-between items-center h-16">
                 <a href="/" className="flex items-center space-x-2 cursor-pointer">
-                  <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-full flex items-center justify-center">
+                  <div className="w-10 h-10 bg-sunset-gradient rounded-full flex items-center justify-center">
                     <i className="fas fa-utensils text-white text-lg"></i>
                   </div>
-                  <h1 className="text-2xl font-display font-bold bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent">
+                  <h1 className="text-2xl font-display font-bold bg-sunset-gradient bg-clip-text text-transparent">
                     Spin2Dine
                   </h1>
                 </a>
                 <div className="flex items-center space-x-4">
-                  <button className="text-gray-600 hover:text-primary-500 transition-colors">
+                  <button className="text-smoke-gray hover:text-saffron transition-colors p-2 rounded-lg hover:bg-cream-white">
                     <i className="fas fa-moon text-lg"></i>
                   </button>
-                  <button className="text-gray-600 hover:text-primary-500 transition-colors">
+                  <button className="text-smoke-gray hover:text-saffron transition-colors p-2 rounded-lg hover:bg-cream-white">
                     <i className="fas fa-history text-lg"></i>
                   </button>
                 </div>
@@ -52,7 +52,7 @@ function App() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center">
                 <div className="flex items-center justify-center space-x-3 mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-sunset-gradient rounded-full flex items-center justify-center">
                     <i className="fas fa-utensils text-white text-xl"></i>
                   </div>
                   <h3 className="text-2xl font-display font-bold">Spin2Dine</h3>
