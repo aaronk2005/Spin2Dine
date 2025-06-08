@@ -22,11 +22,12 @@ export function AdvancedSpinningWheel({
   const [spinSpeed, setSpinSpeed] = useState(0);
   const [animationId, setAnimationId] = useState<number | null>(null);
 
-  // Limit to 8 segments for optimal display
-  const segments = restaurants.slice(0, 8);
+  // Use up to 12 segments for more variety, with intelligent grouping
+  const maxSegments = restaurants.length >= 12 ? 12 : Math.max(6, restaurants.length);
+  const segments = restaurants.slice(0, maxSegments);
   const segmentAngle = (2 * Math.PI) / segments.length;
 
-  // Enhanced color palette for wheel segments
+  // Enhanced color palette for wheel segments (supports up to 12 segments)
   const segmentColors = [
     "#F4A261", // Saffron Gold
     "#E76F51", // Paprika Red
@@ -36,6 +37,10 @@ export function AdvancedSpinningWheel({
     "#8B4513", // Cocoa Brown
     "#A8DADC", // Mint Green
     "#264653", // Eggplant Purple
+    "#F72585", // Hot Pink
+    "#4361EE", // Royal Blue
+    "#F77F00", // Orange
+    "#06FFA5", // Aqua Green
   ];
 
   useEffect(() => {
@@ -82,30 +87,46 @@ export function AdvancedSpinningWheel({
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Draw restaurant name with proper rotation and alignment
+      // Draw restaurant name with improved alignment
       ctx.save();
       ctx.translate(centerX, centerY);
-      ctx.rotate(startAngle + segmentAngle / 2);
+      
+      // Calculate text position angle
+      const textAngle = startAngle + segmentAngle / 2;
+      
+      // Determine if text should be upside down and adjust
+      let displayAngle = textAngle;
+      let textRadius = radius * 0.7;
+      let isUpsideDown = false;
+      
+      // Check if text would be upside down (between π/2 and 3π/2)
+      const normalizedAngle = textAngle % (2 * Math.PI);
+      if (normalizedAngle > Math.PI / 2 && normalizedAngle < 3 * Math.PI / 2) {
+        displayAngle = textAngle + Math.PI;
+        isUpsideDown = true;
+      }
+      
+      ctx.rotate(displayAngle);
       
       // Text styling
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 14px Inter';
+      ctx.font = 'bold 12px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       
       // Add text shadow for better readability
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-      ctx.shadowBlur = 3;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+      ctx.shadowBlur = 2;
       ctx.shadowOffsetX = 1;
       ctx.shadowOffsetY = 1;
       
-      // Truncate long names
-      const maxLength = 15;
+      // Smart text truncation based on segment width
+      const maxLength = segments.length > 6 ? 12 : 16;
       const displayName = segment.name.length > maxLength 
-        ? segment.name.substring(0, maxLength) + '...'
+        ? segment.name.substring(0, maxLength - 3) + '...'
         : segment.name;
       
-      ctx.fillText(displayName, radius * 0.65, 0);
+      ctx.fillText(displayName, textRadius, 0);
       ctx.restore();
 
       // Draw rating indicator dot instead of emoji

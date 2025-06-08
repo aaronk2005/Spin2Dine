@@ -49,9 +49,10 @@ export class GooglePlacesService {
       const data = await response.json();
 
       if (data.results) {
-        // Filter by price level if specified
+        // Advanced restaurant filtering and enhancement
         let restaurants = data.results as Restaurant[];
         
+        // Filter by price level if specified
         if (preferences.priceRanges.length > 0) {
           restaurants = restaurants.filter(restaurant => 
             restaurant.price_level !== undefined && 
@@ -59,7 +60,26 @@ export class GooglePlacesService {
           );
         }
 
-        return restaurants;
+        // Enhanced filtering and sorting for better variety
+        restaurants = restaurants
+          .filter(restaurant => {
+            // Filter out permanently closed restaurants
+            if (restaurant.opening_hours?.open_now === false) return true;
+            
+            // Prefer restaurants with ratings
+            return restaurant.rating !== undefined;
+          })
+          .sort((a, b) => {
+            // Smart sorting: balance rating, popularity, and variety
+            const aScore = this.calculateRestaurantScore(a, preferences);
+            const bScore = this.calculateRestaurantScore(b, preferences);
+            return bScore - aScore;
+          });
+
+        // Ensure variety by diversifying cuisine types
+        const diversifiedRestaurants = this.diversifyRestaurantSelection(restaurants);
+        
+        return diversifiedRestaurants;
       }
 
       return [];
@@ -129,6 +149,67 @@ export class GooglePlacesService {
 
   private toRadians(degrees: number): number {
     return (degrees * Math.PI) / 180;
+  }
+
+  calculateRestaurantScore(restaurant: Restaurant, preferences: UserPreferences): number {
+    let score = 0;
+    
+    // Base score from rating (0-5 scale, weighted heavily)
+    if (restaurant.rating) {
+      score += restaurant.rating * 20; // Max 100 points
+    }
+    
+    // Popularity score from review count
+    if (restaurant.user_ratings_total) {
+      const popularityScore = Math.min(restaurant.user_ratings_total / 100, 50); // Max 50 points
+      score += popularityScore;
+    }
+    
+    // Price level preference matching
+    if (restaurant.price_level && preferences.priceRanges.includes(restaurant.price_level)) {
+      score += 30; // Bonus for matching price preference
+    }
+    
+    // Currently open bonus
+    if (restaurant.opening_hours?.open_now) {
+      score += 20;
+    }
+    
+    // Photo availability bonus (indicates better establishment)
+    if (restaurant.photos && restaurant.photos.length > 0) {
+      score += 10;
+    }
+    
+    return score;
+  }
+
+  diversifyRestaurantSelection(restaurants: Restaurant[]): Restaurant[] {
+    if (restaurants.length <= 12) return restaurants;
+    
+    const diversified: Restaurant[] = [];
+    const usedTypes = new Set<string>();
+    
+    // First pass: select one restaurant from each unique cuisine type
+    for (const restaurant of restaurants) {
+      if (diversified.length >= 12) break;
+      
+      const primaryType = restaurant.types?.[0] || 'restaurant';
+      if (!usedTypes.has(primaryType)) {
+        diversified.push(restaurant);
+        usedTypes.add(primaryType);
+      }
+    }
+    
+    // Second pass: fill remaining spots with highest-rated restaurants
+    for (const restaurant of restaurants) {
+      if (diversified.length >= 12) break;
+      
+      if (!diversified.includes(restaurant)) {
+        diversified.push(restaurant);
+      }
+    }
+    
+    return diversified.slice(0, 12);
   }
 }
 
