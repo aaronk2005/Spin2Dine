@@ -18,37 +18,25 @@ function Router() {
 }
 
 function AppContent() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
 
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="flex flex-col min-h-screen">
         {/* Header */}
-        <header className="bg-background/80 backdrop-blur-md border-b border-border sticky top-0 z-50">
+        <header className="bg-white/90 backdrop-blur-md border-b border-orange-100 sticky top-0 z-50 shadow-sm">
           <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-center h-16">
               <a href="/" className="flex items-center space-x-3 cursor-pointer group">
-                <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <i className="fas fa-utensils text-white text-lg"></i>
+                <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg">
+                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  </svg>
                 </div>
-                <h1 className="text-2xl font-semibold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+                <h1 className="text-2xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
                   Spin2Dine
                 </h1>
               </a>
-              <div className="flex items-center space-x-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={toggleTheme}
-                  className="p-2 hover:bg-accent"
-                >
-                  {theme === 'dark' ? (
-                    <i className="fas fa-sun text-lg"></i>
-                  ) : (
-                    <i className="fas fa-moon text-lg"></i>
-                  )}
-                </Button>
-              </div>
             </div>
           </nav>
         </header>
@@ -59,19 +47,21 @@ function AppContent() {
         </main>
 
         {/* Footer */}
-        <footer className="bg-muted/30 border-t border-border py-8">
+        <footer className="bg-orange-50 border-t border-orange-100 py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <div className="flex items-center justify-center space-x-3 mb-4">
-                <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
-                  <i className="fas fa-utensils text-white text-sm"></i>
+              <div className="flex items-center justify-center space-x-3 mb-6">
+                <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  </svg>
                 </div>
-                <h3 className="text-lg font-semibold">Spin2Dine</h3>
+                <h3 className="text-xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Spin2Dine</h3>
               </div>
-              <p className="text-muted-foreground text-sm mb-4 max-w-md mx-auto">
+              <p className="text-gray-600 text-lg mb-6 max-w-md mx-auto">
                 Making restaurant discovery fun and effortless through gamified experiences and smart recommendations.
               </p>
-              <div className="border-t border-border pt-4 text-muted-foreground text-sm">
+              <div className="border-t border-orange-200 pt-6 text-gray-500">
                 <p>&copy; 2025 Spin2Dine. All rights reserved.</p>
               </div>
             </div>
