@@ -1,4 +1,5 @@
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
+import { deepSeekAI } from "./deepseek-ai";
 
 export class GooglePlacesService {
   private baseUrl = "/api";
@@ -120,7 +121,13 @@ export class GooglePlacesService {
         // Ensure variety by diversifying cuisine types
         const diversifiedRestaurants = this.diversifyRestaurantSelection(restaurants);
         
-        return diversifiedRestaurants;
+        // Enhance with AI analysis
+        const aiEnhancedRestaurants = await deepSeekAI.enhanceRestaurantSearch(
+          diversifiedRestaurants, 
+          preferences
+        );
+        
+        return aiEnhancedRestaurants;
       }
 
       return [];

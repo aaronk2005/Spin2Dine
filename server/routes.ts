@@ -193,6 +193,140 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // DeepSeek AI Enhancement Routes
+  app.post("/api/ai/enhance-search", async (req, res) => {
+    try {
+      const { restaurants, preferences } = req.body;
+      const deepseekKey = process.env.DEEPSEEK_API_KEY;
+      
+      if (!deepseekKey) {
+        return res.json({ enhancedRestaurants: restaurants });
+      }
+
+      const prompt = `Analyze these restaurants and user preferences to provide enhanced search results.
+
+User Preferences:
+- Location: ${preferences.location}
+- Cuisines: ${preferences.cuisines.join(", ")}
+- Price Ranges: ${preferences.priceRanges.map((p: number) => "$".repeat(p)).join(", ")}
+- Dietary Restrictions: ${preferences.dietaryRestrictions.join(", ")}
+
+Restaurants: ${JSON.stringify(restaurants.slice(0, 15))}
+
+Score each restaurant (0-100) based on preference matching and return ONLY valid JSON:
+{
+  "enhancedRestaurants": [
+    {
+      ...restaurant_data,
+      "aiScore": number,
+      "aiReasoning": "brief explanation"
+    }
+  ]
+}`;
+
+      const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${deepseekKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "deepseek-chat",
+          messages: [{ role: "user", content: prompt }],
+          temperature: 0.3,
+          max_tokens: 2000
+        })
+      });
+
+      const aiData = await response.json();
+      
+      if (aiData.choices?.[0]) {
+        try {
+          const aiResult = JSON.parse(aiData.choices[0].message.content);
+          res.json(aiResult);
+        } catch (parseError) {
+          res.json({ enhancedRestaurants: restaurants });
+        }
+      } else {
+        res.json({ enhancedRestaurants: restaurants });
+      }
+    } catch (error) {
+      console.error("AI enhancement error:", error);
+      res.json({ enhancedRestaurants: req.body.restaurants });
+    }
+  });
+
+  app.post("/api/ai/recommendations", async (req, res) => {
+    try {
+      const { preferences, userHistory } = req.body;
+      const deepseekKey = process.env.DEEPSEEK_API_KEY;
+      
+      if (!deepseekKey) {
+        return res.json({
+          suggestedCuisines: [],
+          preferenceInsights: "",
+          searchKeywords: []
+        });
+      }
+
+      const prompt = `Based on user preferences, provide personalized restaurant recommendations.
+
+Current Preferences:
+- Cuisines: ${preferences.cuisines.join(", ")}
+- Price: ${preferences.priceRanges.map((p: number) => "$".repeat(p)).join(", ")}
+- Dietary: ${preferences.dietaryRestrictions.join(", ")}
+
+Suggest new cuisines to try and search keywords. Return ONLY valid JSON:
+{
+  "suggestedCuisines": ["cuisine1", "cuisine2"],
+  "preferenceInsights": "brief insight",
+  "searchKeywords": ["keyword1", "keyword2"]
+}`;
+
+      const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${deepseekKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "deepseek-chat",
+          messages: [{ role: "user", content: prompt }],
+          temperature: 0.7,
+          max_tokens: 500
+        })
+      });
+
+      const aiData = await response.json();
+      
+      if (aiData.choices?.[0]) {
+        try {
+          const aiResult = JSON.parse(aiData.choices[0].message.content);
+          res.json(aiResult);
+        } catch (parseError) {
+          res.json({
+            suggestedCuisines: [],
+            preferenceInsights: "",
+            searchKeywords: []
+          });
+        }
+      } else {
+        res.json({
+          suggestedCuisines: [],
+          preferenceInsights: "",
+          searchKeywords: []
+        });
+      }
+    } catch (error) {
+      console.error("AI recommendations error:", error);
+      res.json({
+        suggestedCuisines: [],
+        preferenceInsights: "",
+        searchKeywords: []
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
