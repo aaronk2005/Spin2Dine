@@ -105,10 +105,10 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Hero Section */}
       {currentState === "hero" && (
-        <div className="relative bg-gradient-to-br from-orange-500 via-orange-400 to-red-500 text-white overflow-hidden">
+        <div className="relative bg-gradient-to-br from-orange-500 via-orange-400 to-red-500 text-white overflow-hidden dark:from-orange-600 dark:to-red-600">
           {/* Background Image */}
           <div 
             className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
@@ -142,14 +142,7 @@ export default function Home() {
                   <i className="fas fa-play mr-2"></i>
                   Start Spinning
                 </Button>
-                <Button 
-                  variant="outline"
-                  size="lg"
-                  className="border-2 border-white text-white hover:bg-white hover:text-orange-500 font-display font-semibold text-lg px-8 py-4 rounded-full transition-all duration-300"
-                >
-                  <i className="fas fa-play-circle mr-2"></i>
-                  Watch Demo
-                </Button>
+
               </div>
               <div className="flex items-center justify-center space-x-6 text-white text-opacity-80">
                 <div className="flex items-center space-x-2">
