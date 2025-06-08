@@ -31,15 +31,15 @@ function AppContent() {
                 <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg">
                   <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                     {/* Left spoon (right-side up) */}
-                    <ellipse cx="8" cy="6" rx="2" ry="3"/>
-                    <rect x="7.5" y="9" width="1" height="7" rx="0.5"/>
+                    <ellipse cx="8" cy="4" rx="2" ry="3"/>
+                    <rect x="7.5" y="7" width="1" height="6" rx="0.5"/>
                     
                     {/* Right spoon (right-side up) */}
-                    <ellipse cx="16" cy="6" rx="2" ry="3"/>
-                    <rect x="15.5" y="9" width="1" height="7" rx="0.5"/>
+                    <ellipse cx="16" cy="4" rx="2" ry="3"/>
+                    <rect x="15.5" y="7" width="1" height="6" rx="0.5"/>
                     
-                    {/* Bigger smiley curve */}
-                    <path d="M6 15 Q12 21 18 15" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+                    {/* Smiley curve with more separation */}
+                    <path d="M6 18 Q12 23 18 18" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
                   </svg>
                 </div>
                 <h1 className="text-2xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
@@ -63,15 +63,15 @@ function AppContent() {
                 <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
                   <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                     {/* Left spoon (right-side up) */}
-                    <ellipse cx="8" cy="6" rx="2" ry="3"/>
-                    <rect x="7.5" y="9" width="1" height="7" rx="0.5"/>
+                    <ellipse cx="8" cy="4" rx="2" ry="3"/>
+                    <rect x="7.5" y="7" width="1" height="6" rx="0.5"/>
                     
                     {/* Right spoon (right-side up) */}
-                    <ellipse cx="16" cy="6" rx="2" ry="3"/>
-                    <rect x="15.5" y="9" width="1" height="7" rx="0.5"/>
+                    <ellipse cx="16" cy="4" rx="2" ry="3"/>
+                    <rect x="15.5" y="7" width="1" height="6" rx="0.5"/>
                     
-                    {/* Bigger smiley curve */}
-                    <path d="M6 15 Q12 21 18 15" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+                    {/* Smiley curve with more separation */}
+                    <path d="M6 18 Q12 23 18 18" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
                   </svg>
                 </div>
                 <h3 className="text-xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Spin2Dine</h3>

@@ -126,36 +126,43 @@ export function RestaurantSpinningWheel({
       ctx.rotate(startAngle + segmentAngle / 2);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = colors.text;
       
-      const fontSize = Math.max(12, canvasSize / 25);
-      ctx.font = `bold ${fontSize}px -apple-system, BlinkMacSystemFont, Inter, sans-serif`;
+      const fontSize = Math.max(14, canvasSize / 20);
+      ctx.font = `bold ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
       
-      // Add text shadow for better readability
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
-      ctx.shadowBlur = 2;
-      ctx.shadowOffsetX = 1;
-      ctx.shadowOffsetY = 1;
+      // Enhanced text shadow for better readability
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetX = 2;
+      ctx.shadowOffsetY = 2;
+      
+      // White text with strong contrast
+      ctx.fillStyle = '#FFFFFF';
 
-      const textRadius = radius * 0.7;
-      const maxWidth = radius * 0.6;
+      const textRadius = radius * 0.65;
+      const maxWidth = radius * 0.55;
       let displayName = restaurant.name;
       
-      // Smart text truncation
-      ctx.font = `bold ${fontSize}px -apple-system, BlinkMacSystemFont, Inter, sans-serif`;
+      // Smart text truncation with better logic
       while (ctx.measureText(displayName).width > maxWidth && displayName.length > 3) {
         if (displayName.includes(' ')) {
           const words = displayName.split(' ');
-          if (words.length > 1) {
-            displayName = words[0] + (words[1] ? ' ' + words[1].charAt(0) + '.' : '');
+          if (words.length > 2) {
+            displayName = words.slice(0, 2).join(' ');
+          } else if (words.length > 1) {
+            displayName = words[0] + ' ' + words[1].charAt(0) + '.';
           } else {
-            displayName = words[0].slice(0, 8) + '...';
+            displayName = words[0].slice(0, 10) + '...';
           }
         } else {
           displayName = displayName.slice(0, -1);
         }
       }
 
+      // Draw text with outline for extra visibility
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
+      ctx.lineWidth = 3;
+      ctx.strokeText(displayName, textRadius, 0);
       ctx.fillText(displayName, textRadius, 0);
       ctx.restore();
 
