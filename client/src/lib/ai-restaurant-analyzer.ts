@@ -3,6 +3,72 @@ import type { Restaurant, UserPreferences } from "@/types/restaurant";
 export class AIRestaurantAnalyzer {
   private baseUrl = "/api";
 
+  async validateRestaurants(restaurants: Restaurant[]): Promise<Restaurant[]> {
+    try {
+      const response = await fetch(`${this.baseUrl}/ai/validate-restaurants`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          restaurants: restaurants.map((r, index) => ({
+            id: index,
+            name: r.name,
+            types: r.types?.join(", ") || "",
+            vicinity: r.vicinity || "",
+            business_status: r.business_status
+          }))
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Restaurant validation failed: ${response.statusText}`);
+      }
+
+      const validation = await response.json();
+      
+      if (validation.validRestaurants && Array.isArray(validation.validRestaurants)) {
+        const validIds = new Set(validation.validRestaurants.map((v: any) => v.restaurantId));
+        return restaurants.filter((_, index) => validIds.has(index));
+      }
+      
+      return restaurants;
+    } catch (error) {
+      console.warn("AI validation failed, using local filtering:", error);
+      return this.localRestaurantFilter(restaurants);
+    }
+  }
+
+  private localRestaurantFilter(restaurants: Restaurant[]): Restaurant[] {
+    return restaurants.filter(restaurant => {
+      const name = restaurant.name.toLowerCase();
+      const types = restaurant.types?.join(" ").toLowerCase() || "";
+      
+      // Exclude obvious non-restaurants
+      const excludeKeywords = [
+        'theater', 'theatre', 'cinema', 'movie', 'amc', 'regal', 'cineplex',
+        'mall', 'hospital', 'bank', 'pharmacy', 'gas station', 'hotel', 'motel',
+        'casino', 'spa', 'gym', 'school', 'university', 'library'
+      ];
+      
+      const isExcluded = excludeKeywords.some(keyword => 
+        name.includes(keyword) || types.includes(keyword)
+      );
+      
+      // Include clear restaurant indicators
+      const includeKeywords = [
+        'restaurant', 'cafe', 'bistro', 'grill', 'kitchen', 'eatery', 'diner',
+        'pizzeria', 'steakhouse', 'tavern', 'food', 'dining', 'pizza', 'burger'
+      ];
+      
+      const hasRestaurantIndicator = includeKeywords.some(keyword => 
+        name.includes(keyword) || types.includes(keyword)
+      );
+      
+      return !isExcluded && hasRestaurantIndicator;
+    });
+  }
+
   async analyzeRestaurants(restaurants: Restaurant[], preferences: UserPreferences): Promise<Restaurant[]> {
     try {
       const analysisPrompt = this.buildAnalysisPrompt(restaurants, preferences);

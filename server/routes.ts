@@ -433,6 +433,84 @@ Return JSON in this exact format:
     }
   });
 
+  // LLM-powered restaurant validation endpoint
+  app.post("/api/ai/validate-restaurants", async (req, res) => {
+    try {
+      const { restaurants } = req.body;
+      const openaiKey = process.env.OPENAI_API_KEY;
+      
+      if (!openaiKey) {
+        throw new Error("OpenAI API key not configured");
+      }
+
+      const openai = new OpenAI({ apiKey: openaiKey });
+
+      const validationPrompt = `Analyze these establishments and determine which ones are authentic restaurants or food establishments. Exclude movie theaters, entertainment venues, hotels, banks, or any non-food businesses.
+
+ESTABLISHMENTS TO VALIDATE:
+${JSON.stringify(restaurants, null, 2)}
+
+Return JSON with only the valid restaurants:
+{
+  "validRestaurants": [
+    {
+      "restaurantId": 0,
+      "isValid": true,
+      "reason": "Authentic restaurant serving food"
+    }
+  ]
+}
+
+Only include establishments that clearly serve food or beverages. Exclude any entertainment venues, hotels, or non-food businesses.`;
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o",
+        messages: [
+          {
+            role: "system",
+            content: "You are an expert at identifying authentic restaurants and food establishments. Always respond with valid JSON only."
+          },
+          {
+            role: "user",
+            content: validationPrompt
+          }
+        ],
+        response_format: { type: "json_object" },
+        max_tokens: 1500,
+        temperature: 0.3
+      });
+
+      const validation = JSON.parse(response.choices[0].message.content || "{}");
+      res.json(validation);
+    } catch (error) {
+      console.error("Restaurant validation error:", error);
+      
+      // Fallback validation using local logic
+      const validRestaurants = req.body.restaurants
+        .map((restaurant: any, index: number) => {
+          const name = restaurant.name.toLowerCase();
+          const types = restaurant.types?.toLowerCase() || "";
+          
+          // Exclude obvious non-restaurants
+          const excludeKeywords = ['theater', 'theatre', 'cinema', 'movie', 'amc', 'regal', 'mall', 'hotel', 'bank'];
+          const isExcluded = excludeKeywords.some(keyword => name.includes(keyword) || types.includes(keyword));
+          
+          // Include clear restaurant indicators
+          const includeKeywords = ['restaurant', 'cafe', 'food', 'dining', 'pizza', 'burger', 'grill', 'kitchen'];
+          const hasRestaurantIndicator = includeKeywords.some(keyword => name.includes(keyword) || types.includes(keyword));
+          
+          return {
+            restaurantId: index,
+            isValid: !isExcluded && hasRestaurantIndicator,
+            reason: !isExcluded && hasRestaurantIndicator ? "Food establishment" : "Non-restaurant venue"
+          };
+        })
+        .filter((r: any) => r.isValid);
+
+      res.json({ validRestaurants });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

@@ -98,8 +98,10 @@ export class GooglePlacesService {
         // Remove duplicates based on place_id
         const uniqueRestaurants = this.removeDuplicateRestaurants(allResults);
         
-        // Filter by price level if specified (more lenient approach)
-        let restaurants = uniqueRestaurants;
+        // Apply intelligent restaurant filtering to exclude non-food venues
+        let restaurants = this.intelligentRestaurantFilter(uniqueRestaurants);
+        
+        // Filter by price level if specified
         if (preferences.priceRanges.length > 0) {
           restaurants = restaurants.filter((restaurant: Restaurant) => 
             restaurant.price_level === undefined || 
@@ -107,11 +109,22 @@ export class GooglePlacesService {
           );
         }
 
-        // Enhanced filtering and sorting for better variety
+        // Enhanced filtering and sorting for authentic restaurants only
         restaurants = restaurants
           .filter((restaurant: Restaurant) => {
+            // Strict restaurant filtering - exclude entertainment venues
+            const validTypes = ['restaurant', 'food', 'meal_takeaway', 'meal_delivery', 'establishment', 'cafe', 'bakery', 'bar'];
+            const invalidTypes = ['movie_theater', 'amusement_park', 'tourist_attraction', 'night_club', 'casino', 'shopping_mall'];
+            
+            // Must have valid restaurant indicators in name or types
+            const hasValidType = restaurant.types?.some(type => validTypes.includes(type));
+            const hasInvalidType = restaurant.types?.some(type => invalidTypes.includes(type));
+            const hasRestaurantName = /restaurant|cafe|bistro|grill|kitchen|eatery|diner|pizzeria|steakhouse|tavern|bar/i.test(restaurant.name);
+            
             // Keep open restaurants and those with unknown status
-            return restaurant.opening_hours?.open_now !== false;
+            const isOpen = restaurant.opening_hours?.open_now !== false;
+            
+            return (hasValidType || hasRestaurantName) && !hasInvalidType && isOpen;
           })
           .sort((a: Restaurant, b: Restaurant) => {
             const aScore = this.calculateRestaurantScore(a, preferences);
@@ -122,17 +135,27 @@ export class GooglePlacesService {
         // Ensure variety by diversifying cuisine types
         const diversifiedRestaurants = this.diversifyRestaurantSelection(restaurants);
         
+        // Apply LLM-powered restaurant validation first
+        let validatedRestaurants = diversifiedRestaurants;
+        try {
+          console.log(`Validating ${diversifiedRestaurants.length} establishments with AI...`);
+          validatedRestaurants = await aiRestaurantAnalyzer.validateRestaurants(diversifiedRestaurants);
+          console.log(`AI validation complete: ${validatedRestaurants.length} authentic restaurants found`);
+        } catch (error) {
+          console.warn("AI validation failed, using local filtering:", error);
+        }
+
         // Apply AI-powered restaurant analysis with GPT-4
         try {
-          console.log(`Analyzing ${diversifiedRestaurants.length} restaurants with AI...`);
-          const aiAnalyzedRestaurants = await aiRestaurantAnalyzer.analyzeRestaurants(diversifiedRestaurants, preferences);
+          console.log(`Analyzing ${validatedRestaurants.length} validated restaurants with AI...`);
+          const aiAnalyzedRestaurants = await aiRestaurantAnalyzer.analyzeRestaurants(validatedRestaurants, preferences);
           console.log(`AI analysis complete:`, aiAnalyzedRestaurants.length, aiAnalyzedRestaurants);
           return aiAnalyzedRestaurants;
         } catch (error) {
           console.warn("AI analysis failed, using fallback:", error);
           // Fallback to local intelligence if AI fails
           const intelligentlyEnhanced = intelligentSearch.enhanceRestaurantSearch(
-            diversifiedRestaurants, 
+            validatedRestaurants, 
             preferences
           );
           return intelligentlyEnhanced;
@@ -277,6 +300,59 @@ export class GooglePlacesService {
       }
       seen.add(restaurant.place_id);
       return true;
+    });
+  }
+
+  intelligentRestaurantFilter(restaurants: Restaurant[]): Restaurant[] {
+    return restaurants.filter(restaurant => {
+      // Exclude entertainment venues that are not restaurants
+      const entertainmentTypes = [
+        'movie_theater', 'movie_theatre', 'cinema', 'theater', 'theatre',
+        'amusement_park', 'casino', 'night_club', 'spa', 'gym', 'bank',
+        'gas_station', 'hospital', 'pharmacy', 'school', 'university',
+        'shopping_mall', 'department_store', 'clothing_store', 'electronics_store'
+      ];
+      
+      // Restaurant-specific indicators
+      const restaurantTypes = [
+        'restaurant', 'food', 'meal_takeaway', 'meal_delivery', 'establishment',
+        'cafe', 'bakery', 'bar', 'meal_preparation', 'store'
+      ];
+      
+      // Check if it's an entertainment venue
+      const isEntertainment = restaurant.types?.some(type => 
+        entertainmentTypes.includes(type.toLowerCase())
+      );
+      
+      // Check if it has restaurant indicators
+      const hasRestaurantType = restaurant.types?.some(type => 
+        restaurantTypes.includes(type.toLowerCase())
+      );
+      
+      // Check name for restaurant keywords
+      const restaurantKeywords = [
+        'restaurant', 'cafe', 'bistro', 'grill', 'kitchen', 'eatery', 'diner',
+        'pizzeria', 'steakhouse', 'tavern', 'bar', 'food', 'dining', 'pizza',
+        'burger', 'taco', 'sushi', 'noodle', 'thai', 'chinese', 'italian',
+        'mexican', 'indian', 'japanese', 'american', 'mediterranean'
+      ];
+      
+      const hasRestaurantName = restaurantKeywords.some(keyword => 
+        restaurant.name.toLowerCase().includes(keyword)
+      );
+      
+      // Exclude obvious non-restaurants
+      const nonRestaurantKeywords = [
+        'theater', 'theatre', 'cinema', 'movie', 'amc', 'regal', 'cineplex',
+        'mall', 'hospital', 'bank', 'pharmacy', 'gas', 'hotel', 'motel'
+      ];
+      
+      const isNonRestaurant = nonRestaurantKeywords.some(keyword => 
+        restaurant.name.toLowerCase().includes(keyword)
+      );
+      
+      // Return true only if it's clearly a food establishment
+      return !isEntertainment && !isNonRestaurant && (hasRestaurantType || hasRestaurantName);
     });
   }
 }
