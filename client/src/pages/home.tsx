@@ -7,7 +7,7 @@ import { useGooglePlaces } from "@/hooks/use-google-places";
 import { soundEffects } from "@/lib/sound-effects";
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 
-type AppState = "hero" | "preferences" | "spinning" | "results";
+type AppState = "hero" | "preferences" | "loading" | "spinning" | "results";
 
 export default function Home() {
   const [currentState, setCurrentState] = useState<AppState>("hero");
