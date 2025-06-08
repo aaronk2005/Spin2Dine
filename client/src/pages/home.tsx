@@ -70,7 +70,7 @@ export default function Home() {
   const handleSpinComplete = async (restaurant: Restaurant) => {
     setIsSpinning(false);
     setSelectedRestaurant(restaurant);
-    soundEffects.playWinSound();
+    soundEffects.playClickSound();
     setCurrentState("results");
 
     // Save spin history
@@ -387,29 +387,7 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Stats Section */}
-          <section className="py-20 bg-gradient-to-r from-orange-500 to-red-600 text-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid md:grid-cols-4 gap-8 text-center">
-                <div>
-                  <div className="text-4xl font-bold mb-2">50K+</div>
-                  <div className="text-orange-100">Restaurants</div>
-                </div>
-                <div>
-                  <div className="text-4xl font-bold mb-2">100+</div>
-                  <div className="text-orange-100">Cities</div>
-                </div>
-                <div>
-                  <div className="text-4xl font-bold mb-2">25+</div>
-                  <div className="text-orange-100">Cuisine Types</div>
-                </div>
-                <div>
-                  <div className="text-4xl font-bold mb-2">1M+</div>
-                  <div className="text-orange-100">Happy Diners</div>
-                </div>
-              </div>
-            </div>
-          </section>
+
 
           {/* CTA Section */}
           <section className="py-20 bg-gray-50">
@@ -435,20 +413,25 @@ export default function Home() {
       {/* No Matches Found Section */}
       {currentState === "no-matches" && (
         <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 flex items-center justify-center p-4">
-          <div className="max-w-md mx-auto text-center">
-            <div className="w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl">
-              <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.562M15 6.306a7.962 7.962 0 00-6 0m6 0V3a1 1 0 00-1-1H10a1 1 0 00-1 1v3.306" />
+          <div className="max-w-lg mx-auto text-center">
+            <div className="w-32 h-32 bg-gradient-to-br from-red-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-2xl">
+              <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.464-.833-2.464 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
               </svg>
             </div>
             
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">
-              No Matches Found
+            <h2 className="text-4xl font-bold text-gray-800 mb-6">
+              No Restaurants Found
             </h2>
             
-            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-              We couldn't find any restaurants matching your current preferences. Try adjusting your requirements to discover more dining options.
-            </p>
+            <div className="bg-red-50 border border-red-200 rounded-xl p-6 mb-8">
+              <p className="text-lg text-red-700 mb-4 font-medium">
+                Error: No restaurants match your search criteria
+              </p>
+              <p className="text-red-600 leading-relaxed">
+                Our search couldn't find any restaurants in your area that meet your specified preferences. This might be due to very specific requirements or limited restaurant availability in your location.
+              </p>
+            </div>
             
             <div className="space-y-4">
               <Button 
