@@ -117,73 +117,152 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       {currentState === "hero" && (
-        <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-          {/* Animated Background Grid */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
-          
-          {/* Floating Elements */}
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute -top-40 -right-32 w-80 h-80 bg-gradient-to-br from-orange-400/20 to-red-400/20 rounded-full blur-3xl animate-pulse" />
-            <div className="absolute -bottom-40 -left-32 w-80 h-80 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-blue-400/10 to-cyan-400/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+        <>
+          <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+            {/* Animated Background Grid */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
+            
+            {/* Floating Elements */}
+            <div className="absolute inset-0 overflow-hidden">
+              <div className="absolute -top-40 -right-32 w-80 h-80 bg-gradient-to-br from-orange-400/20 to-red-400/20 rounded-full blur-3xl animate-pulse" />
+              <div className="absolute -bottom-40 -left-32 w-80 h-80 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-blue-400/10 to-cyan-400/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+            </div>
+
+            {/* Main Content */}
+            <div className="relative z-10 flex items-center justify-center min-h-screen">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                
+                {/* Logo/Brand */}
+                <div className="mb-8">
+                  <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl mb-6 shadow-2xl">
+                    <svg className="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                  </div>
+                  <h1 className="text-6xl lg:text-8xl font-black bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent leading-tight">
+                    Spin2Dine
+                  </h1>
+                </div>
+
+                {/* Tagline */}
+                <div className="mb-12">
+                  <h2 className="text-2xl lg:text-4xl font-light text-gray-300 mb-4 leading-relaxed">
+                    Where Every Meal is an
+                    <span className="bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent font-semibold"> Adventure</span>
+                  </h2>
+                  <p className="text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                    Transform restaurant selection into an exciting game. Set your preferences, spin the wheel, and discover your next culinary destination.
+                  </p>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+                  <Button 
+                    onClick={handleStartExperience}
+                    size="lg"
+                    className="group relative bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-semibold text-lg px-12 py-6 rounded-2xl shadow-2xl hover:shadow-orange-500/25 transform hover:scale-105 transition-all duration-300 border-0"
+                  >
+                    <span className="relative z-10 flex items-center justify-center">
+                      🎯 Start Your Adventure
+                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-red-500 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    size="lg"
+                    className="group bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20 font-medium text-lg px-12 py-6 rounded-2xl shadow-xl transition-all duration-300"
+                  >
+                    <span className="flex items-center justify-center">
+                      🎲 How It Works
+                    </span>
+                  </Button>
+                </div>
+
+                {/* Features Preview */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                  <div className="group bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:bg-white/10 transition-all duration-300 hover:scale-105">
+                    <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                      <span className="text-2xl">🎯</span>
+                    </div>
+                    <h3 className="text-xl font-semibold text-white mb-4">Smart Preferences</h3>
+                    <p className="text-gray-400 leading-relaxed">
+                      AI-powered matching based on your cuisine preferences, dietary needs, and location.
+                    </p>
+                  </div>
+                  
+                  <div className="group bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:bg-white/10 transition-all duration-300 hover:scale-105">
+                    <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                      <span className="text-2xl">🎪</span>
+                    </div>
+                    <h3 className="text-xl font-semibold text-white mb-4">Interactive Spinning</h3>
+                    <p className="text-gray-400 leading-relaxed">
+                      Gamified restaurant selection with beautiful animations and sound effects.
+                    </p>
+                  </div>
+                  
+                  <div className="group bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:bg-white/10 transition-all duration-300 hover:scale-105">
+                    <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                      <span className="text-2xl">🗺️</span>
+                    </div>
+                    <h3 className="text-xl font-semibold text-white mb-4">Real Restaurants</h3>
+                    <p className="text-gray-400 leading-relaxed">
+                      Authentic venues from Google Places with photos, ratings, and directions.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Scroll Indicator */}
+            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+              <div className="w-8 h-12 border-2 border-white/30 rounded-full flex justify-center">
+                <div className="w-1 h-3 bg-white/50 rounded-full mt-2 animate-pulse" />
+              </div>
+            </div>
           </div>
 
-          {/* Main Content */}
-          <div className="relative z-10 flex items-center justify-center min-h-screen">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-              
-              {/* Logo/Brand */}
-              <div className="mb-8">
-                <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl mb-6 shadow-2xl">
-                  <svg className="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                  </svg>
-                </div>
-                <h1 className="text-6xl lg:text-8xl font-black bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent leading-tight">
-                  Spin2Dine
-                </h1>
-              </div>
-
-              {/* Tagline */}
-              <div className="mb-12">
-                <h2 className="text-2xl lg:text-4xl font-light text-gray-300 mb-4 leading-relaxed">
-                  Where Every Meal is an
-                  <span className="bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent font-semibold"> Adventure</span>
+          {/* Stats Section */}
+          <div className="bg-slate-900 py-20">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl font-bold text-white mb-4">
+                  Trusted by Food Explorers
                 </h2>
-                <p className="text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
-                  Transform restaurant selection into an exciting game. Set your preferences, spin the wheel, and discover your next culinary destination.
+                <p className="text-xl text-gray-400">
+                  Join thousands who've discovered their new favorite restaurants
                 </p>
               </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
-                <Button 
-                  onClick={handleStartExperience}
-                  size="lg"
-                  className="group relative bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-semibold text-lg px-12 py-6 rounded-2xl shadow-2xl hover:shadow-orange-500/25 transform hover:scale-105 transition-all duration-300 border-0"
-                >
-                  <i className="fas fa-play mr-2"></i>
-                  Start Spinning
-                </Button>
-
-              </div>
-              <div className="flex items-center justify-center space-x-6 text-white text-opacity-80">
-                <div className="flex items-center space-x-2">
-                  <i className="fas fa-map-marker-alt"></i>
-                  <span>Location-based</span>
+              
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div className="text-center">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent mb-2">
+                    50K+
+                  </div>
+                  <div className="text-gray-400">Restaurants Discovered</div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <i className="fas fa-filter"></i>
-                  <span>Smart Filtering</span>
+                <div className="text-center">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-500 bg-clip-text text-transparent mb-2">
+                    25K+
+                  </div>
+                  <div className="text-gray-400">Happy Diners</div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <i className="fas fa-star"></i>
-                  <span>Personalized</span>
+                <div className="text-center">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent mb-2">
+                    100+
+                  </div>
+                  <div className="text-gray-400">Cities Covered</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent mb-2">
+                    4.9★
+                  </div>
+                  <div className="text-gray-400">User Rating</div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </>
       )}
 
       {/* Preferences Form */}
