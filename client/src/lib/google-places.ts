@@ -99,7 +99,7 @@ export class GooglePlacesService {
         // Filter by price level if specified (more lenient approach)
         let restaurants = uniqueRestaurants;
         if (preferences.priceRanges.length > 0) {
-          restaurants = restaurants.filter(restaurant => 
+          restaurants = restaurants.filter((restaurant: Restaurant) => 
             restaurant.price_level === undefined || 
             preferences.priceRanges.includes(restaurant.price_level)
           );
@@ -107,11 +107,11 @@ export class GooglePlacesService {
 
         // Enhanced filtering and sorting for better variety
         restaurants = restaurants
-          .filter(restaurant => {
+          .filter((restaurant: Restaurant) => {
             // Keep open restaurants and those with unknown status
             return restaurant.opening_hours?.open_now !== false;
           })
-          .sort((a, b) => {
+          .sort((a: Restaurant, b: Restaurant) => {
             const aScore = this.calculateRestaurantScore(a, preferences);
             const bScore = this.calculateRestaurantScore(b, preferences);
             return bScore - aScore;
@@ -251,6 +251,17 @@ export class GooglePlacesService {
     }
     
     return diversified.slice(0, 12);
+  }
+
+  removeDuplicateRestaurants(restaurants: Restaurant[]): Restaurant[] {
+    const seen = new Set<string>();
+    return restaurants.filter(restaurant => {
+      if (seen.has(restaurant.place_id)) {
+        return false;
+      }
+      seen.add(restaurant.place_id);
+      return true;
+    });
   }
 }
 
