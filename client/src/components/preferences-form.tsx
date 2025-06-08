@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import { useGeolocation } from "@/hooks/use-geolocation";
@@ -114,7 +113,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
     location: "",
     radius: 5,
     cuisines: [],
-    priceRanges: [2], // Default to moderate
+    priceRanges: [2],
     dietaryRestrictions: [],
   });
 
@@ -176,12 +175,10 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
   const handleComplete = async () => {
     let finalPreferences = { ...preferences };
 
-    // If user used current location, use those coordinates
     if (coordinates && !preferences.location) {
       finalPreferences.coordinates = coordinates;
       finalPreferences.location = "Current Location";
     } else if (preferences.location && !finalPreferences.coordinates) {
-      // Geocode the entered address
       const coords = await geocodeAddress.mutateAsync(preferences.location);
       if (coords) {
         finalPreferences.coordinates = coords;
@@ -189,16 +186,6 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
     }
 
     onComplete(finalPreferences);
-  };
-
-  const getStepIcon = (step: number) => {
-    switch (step) {
-      case 1: return "fas fa-map-marker-alt";
-      case 2: return "fas fa-utensils";
-      case 3: return "fas fa-dollar-sign";
-      case 4: return "fas fa-leaf";
-      default: return "fas fa-circle";
-    }
   };
 
   const getStepTitle = () => {
@@ -214,245 +201,254 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
   const canProceed = () => {
     switch (currentStep) {
       case 1: return preferences.location.trim() || coordinates;
-      case 2: return true; // No cuisines selected means "any"
+      case 2: return true;
       case 3: return preferences.priceRanges.length > 0;
-      case 4: return true; // Optional step
+      case 4: return true;
       default: return true;
     }
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      {/* Header */}
-      <div className="text-center mb-8">
-        <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
-          Tell Us Your <span className="text-orange-600">Preferences</span>
-        </h2>
-        <p className="text-lg text-gray-600">
-          Help us find the perfect restaurant for your taste and budget
-        </p>
-      </div>
-
-      {/* Progress Bar */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
-          <span>Step {currentStep} of {totalSteps}</span>
-          <span>{Math.round(progress)}% Complete</span>
-        </div>
-        <Progress value={progress} className="h-2" />
-      </div>
-
-      {/* Form Steps */}
-      <Card className="shadow-lg">
-        <CardHeader className="text-center">
-          <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
-            <i className={`${getStepIcon(currentStep)} text-white text-2xl`}></i>
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
+      <div className="max-w-4xl mx-auto p-6 pt-12">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl mb-6 shadow-2xl">
+            <svg className="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
           </div>
-          <CardTitle className="text-2xl">{getStepTitle()}</CardTitle>
-        </CardHeader>
+          <h2 className="text-4xl md:text-5xl font-black text-gray-800 mb-4 leading-tight">
+            Tell Us Your <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Preferences</span>
+          </h2>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            Help us find the perfect restaurant for your taste and budget
+          </p>
+        </div>
 
-        <CardContent>
-          {/* Step 1: Location */}
-          {currentStep === 1 && (
-            <div className="space-y-6">
-              <div>
-                <Label htmlFor="location" className="text-base font-medium">
-                  Your Location
-                </Label>
-                <div className="mt-2 space-y-3">
-                  <Input
-                    id="location"
-                    value={preferences.location}
-                    onChange={(e) => handleLocationChange(e.target.value)}
-                    placeholder="Enter your address, city, or zip code"
-                    className="text-base py-3"
-                  />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handleUseCurrentLocation}
-                    disabled={geoLoading}
-                    className="w-full"
-                  >
-                    <i className="fas fa-crosshairs mr-2"></i>
-                    {geoLoading ? "Getting location..." : "Use my current location"}
-                  </Button>
-                  {coordinates && (
-                    <Badge variant="secondary" className="text-sm">
-                      ✓ Location detected
-                    </Badge>
-                  )}
-                </div>
-              </div>
+        {/* Progress Bar */}
+        <div className="mb-10">
+          <div className="flex items-center justify-between text-sm text-gray-600 mb-3">
+            <span className="font-medium">Step {currentStep} of {totalSteps}</span>
+            <span className="font-medium">{Math.round(progress)}% Complete</span>
+          </div>
+          <div className="w-full bg-gray-200 rounded-full h-3">
+            <div 
+              className="bg-gradient-to-r from-orange-500 to-red-600 h-3 rounded-full transition-all duration-500 ease-out"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
 
-              <div>
-                <Label className="text-base font-medium mb-4 block">
-                  Search Radius: {preferences.radius} miles
-                </Label>
-                <Slider
-                  value={[preferences.radius]}
-                  onValueChange={(value) =>
-                    setPreferences(prev => ({ ...prev, radius: value[0] }))
-                  }
-                  max={25}
-                  min={1}
-                  step={1}
-                  className="w-full"
-                />
-                <div className="flex justify-between text-sm text-gray-500 mt-2">
-                  <span>1 mile</span>
-                  <span>25 miles</span>
-                </div>
-              </div>
+        {/* Form Steps */}
+        <Card className="shadow-2xl bg-white/90 backdrop-blur-sm border border-orange-100">
+          <CardHeader className="text-center bg-gradient-to-r from-orange-50 to-red-50 rounded-t-lg">
+            <div className="w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <span className="text-3xl">{currentStep === 1 ? '📍' : currentStep === 2 ? '🍽️' : currentStep === 3 ? '💰' : '🥗'}</span>
             </div>
-          )}
+            <CardTitle className="text-3xl font-bold text-gray-800">{getStepTitle()}</CardTitle>
+          </CardHeader>
 
-          {/* Step 2: Cuisines */}
-          {currentStep === 2 && (
-            <div className="space-y-6">
-              <p className="text-gray-600 text-center">
-                Select all the cuisines you'd like to explore (or skip for all options)
-              </p>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {cuisineOptions.map((cuisine) => (
-                  <div
-                    key={cuisine.id}
-                    onClick={() => handleCuisineToggle(cuisine.id)}
-                    className={`
-                      border-2 rounded-xl p-4 text-center cursor-pointer transition-all duration-200 hover:shadow-md
-                      ${preferences.cuisines.includes(cuisine.id)
-                        ? "border-orange-500 bg-orange-50"
-                        : "border-gray-200 hover:border-orange-300"
-                      }
-                    `}
-                  >
-                    <div className="text-3xl mb-2">{cuisine.emoji}</div>
-                    <div className="font-medium text-gray-900">{cuisine.name}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="text-center">
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    const allSelected = preferences.cuisines.length === cuisineOptions.length;
-                    setPreferences(prev => ({
-                      ...prev,
-                      cuisines: allSelected ? [] : cuisineOptions.map(c => c.id),
-                    }));
-                  }}
-                >
-                  {preferences.cuisines.length === cuisineOptions.length ? "Clear All" : "Select All"}
-                </Button>
-              </div>
-            </div>
-          )}
-
-          {/* Step 3: Price Range */}
-          {currentStep === 3 && (
-            <div className="space-y-4">
-              <p className="text-gray-600 text-center mb-6">
-                Select all price ranges you're comfortable with
-              </p>
-              {priceOptions.map((price) => (
-                <div
-                  key={price.level}
-                  onClick={() => handlePriceToggle(price.level)}
-                  className={`
-                    border-2 rounded-xl p-6 cursor-pointer transition-all duration-200 hover:shadow-md
-                    ${preferences.priceRanges.includes(price.level)
-                      ? "border-orange-500 bg-orange-50"
-                      : "border-gray-200 hover:border-orange-300"
-                    }
-                  `}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4">
-                      <div className="text-2xl font-bold text-green-500">
-                        {price.symbol}
-                      </div>
-                      <div>
-                        <div className="font-semibold text-gray-900 text-lg">
-                          {price.label}
-                        </div>
-                        <div className="text-gray-600">{price.range}</div>
-                        <div className="text-sm text-gray-500">{price.description}</div>
-                      </div>
-                    </div>
-                    {preferences.priceRanges.includes(price.level) && (
-                      <i className="fas fa-check-circle text-orange-500 text-xl"></i>
+          <CardContent className="p-8">
+            {/* Step 1: Location */}
+            {currentStep === 1 && (
+              <div className="space-y-8">
+                <div>
+                  <Label htmlFor="location" className="text-lg font-semibold text-gray-700 mb-4 block">
+                    Your Location
+                  </Label>
+                  <div className="space-y-4">
+                    <Input
+                      id="location"
+                      value={preferences.location}
+                      onChange={(e) => handleLocationChange(e.target.value)}
+                      placeholder="Enter your address, city, or zip code"
+                      className="text-lg py-4 px-6 border-2 border-orange-200 focus:border-orange-500 rounded-xl"
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleUseCurrentLocation}
+                      disabled={geoLoading}
+                      className="w-full py-4 text-lg border-2 border-orange-200 hover:border-orange-500 hover:bg-orange-50"
+                    >
+                      📍 {geoLoading ? "Getting location..." : "Use my current location"}
+                    </Button>
+                    {coordinates && (
+                      <Badge variant="secondary" className="text-sm bg-green-100 text-green-800">
+                        ✓ Location detected
+                      </Badge>
                     )}
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
 
-          {/* Step 4: Dietary Restrictions */}
-          {currentStep === 4 && (
-            <div className="space-y-6">
-              <p className="text-gray-600 text-center">
-                Select any dietary preferences or restrictions (optional)
-              </p>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {dietaryOptions.map((dietary) => (
+                <div>
+                  <Label className="text-lg font-semibold text-gray-700 mb-4 block">
+                    Search Radius: {preferences.radius} miles
+                  </Label>
+                  <Slider
+                    value={[preferences.radius]}
+                    onValueChange={(value) =>
+                      setPreferences(prev => ({ ...prev, radius: value[0] }))
+                    }
+                    max={25}
+                    min={1}
+                    step={1}
+                    className="w-full"
+                  />
+                  <div className="flex justify-between text-sm text-gray-500 mt-2">
+                    <span>1 mile</span>
+                    <span>25 miles</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Cuisines */}
+            {currentStep === 2 && (
+              <div className="space-y-8">
+                <p className="text-lg text-gray-600 text-center">
+                  Select all the cuisines you'd like to explore (or skip for all options)
+                </p>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                  {cuisineOptions.map((cuisine) => (
+                    <div
+                      key={cuisine.id}
+                      onClick={() => handleCuisineToggle(cuisine.id)}
+                      className={`
+                        border-3 rounded-2xl p-6 text-center cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-105
+                        ${preferences.cuisines.includes(cuisine.id)
+                          ? "border-orange-500 bg-orange-50 shadow-md"
+                          : "border-gray-200 hover:border-orange-300 bg-white"
+                        }
+                      `}
+                    >
+                      <div className="text-4xl mb-3">{cuisine.emoji}</div>
+                      <div className="font-semibold text-gray-900 text-lg">{cuisine.name}</div>
+                    </div>
+                  ))}
+                </div>
+                <div className="text-center">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      const allSelected = preferences.cuisines.length === cuisineOptions.length;
+                      setPreferences(prev => ({
+                        ...prev,
+                        cuisines: allSelected ? [] : cuisineOptions.map(c => c.id),
+                      }));
+                    }}
+                    className="border-2 border-orange-200 hover:border-orange-500 hover:bg-orange-50"
+                  >
+                    {preferences.cuisines.length === cuisineOptions.length ? "Clear All" : "Select All"}
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Price Range */}
+            {currentStep === 3 && (
+              <div className="space-y-6">
+                <p className="text-lg text-gray-600 text-center mb-8">
+                  Select all price ranges you're comfortable with
+                </p>
+                {priceOptions.map((price) => (
                   <div
-                    key={dietary.id}
-                    onClick={() => handleDietaryToggle(dietary.id)}
+                    key={price.level}
+                    onClick={() => handlePriceToggle(price.level)}
                     className={`
-                      border-2 rounded-xl p-4 text-center cursor-pointer transition-all duration-200 hover:shadow-md
-                      ${preferences.dietaryRestrictions.includes(dietary.id)
-                        ? "border-orange-500 bg-orange-50"
-                        : "border-gray-200 hover:border-orange-300"
+                      border-3 rounded-2xl p-8 cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-102
+                      ${preferences.priceRanges.includes(price.level)
+                        ? "border-orange-500 bg-orange-50 shadow-md"
+                        : "border-gray-200 hover:border-orange-300 bg-white"
                       }
                     `}
                   >
-                    <div className="text-2xl mb-2">{dietary.emoji}</div>
-                    <div className="font-medium text-gray-900 text-sm">
-                      {dietary.name}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-6">
+                        <div className="text-3xl font-bold text-green-600">
+                          {price.symbol}
+                        </div>
+                        <div>
+                          <div className="font-bold text-gray-900 text-xl">
+                            {price.label}
+                          </div>
+                          <div className="text-gray-600 text-lg">{price.range}</div>
+                          <div className="text-sm text-gray-500">{price.description}</div>
+                        </div>
+                      </div>
+                      {preferences.priceRanges.includes(price.level) && (
+                        <div className="text-orange-500 text-2xl">✓</div>
+                      )}
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
-          )}
+            )}
 
-          {/* Navigation */}
-          <div className="flex justify-between mt-8 pt-6 border-t">
-            <Button
-              variant="ghost"
-              onClick={prevStep}
-              disabled={currentStep === 1}
-              className={currentStep === 1 ? "invisible" : ""}
-            >
-              <i className="fas fa-arrow-left mr-2"></i>
-              Back
-            </Button>
+            {/* Step 4: Dietary Restrictions */}
+            {currentStep === 4 && (
+              <div className="space-y-8">
+                <p className="text-lg text-gray-600 text-center">
+                  Select any dietary preferences or restrictions (optional)
+                </p>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                  {dietaryOptions.map((dietary) => (
+                    <div
+                      key={dietary.id}
+                      onClick={() => handleDietaryToggle(dietary.id)}
+                      className={`
+                        border-3 rounded-2xl p-6 text-center cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-105
+                        ${preferences.dietaryRestrictions.includes(dietary.id)
+                          ? "border-orange-500 bg-orange-50 shadow-md"
+                          : "border-gray-200 hover:border-orange-300 bg-white"
+                        }
+                      `}
+                    >
+                      <div className="text-3xl mb-3">{dietary.emoji}</div>
+                      <div className="font-semibold text-gray-900 text-sm">
+                        {dietary.name}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
-            <div className="flex gap-3">
-              {currentStep < totalSteps ? (
-                <Button
-                  onClick={nextStep}
-                  disabled={!canProceed()}
-                  className="bg-orange-500 hover:bg-orange-600"
-                >
-                  Continue
-                  <i className="fas fa-arrow-right ml-2"></i>
-                </Button>
-              ) : (
-                <Button
-                  onClick={handleComplete}
-                  disabled={!canProceed()}
-                  className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600"
-                >
-                  <i className="fas fa-magic mr-2"></i>
-                  Find My Restaurants
-                </Button>
-              )}
+            {/* Navigation */}
+            <div className="flex justify-between mt-12 pt-8 border-t-2 border-gray-100">
+              <Button
+                variant="ghost"
+                onClick={prevStep}
+                disabled={currentStep === 1}
+                className={`text-lg py-4 px-8 ${currentStep === 1 ? "invisible" : ""}`}
+              >
+                ← Back
+              </Button>
+
+              <div className="flex gap-4">
+                {currentStep < totalSteps ? (
+                  <Button
+                    onClick={nextStep}
+                    disabled={!canProceed()}
+                    className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-lg py-4 px-12 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                  >
+                    Continue →
+                  </Button>
+                ) : (
+                  <Button
+                    onClick={handleComplete}
+                    disabled={!canProceed()}
+                    className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-lg py-4 px-12 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                  >
+                    🎯 Find My Restaurants
+                  </Button>
+                )}
+              </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
