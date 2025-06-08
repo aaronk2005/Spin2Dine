@@ -1,0 +1,262 @@
+import type { Restaurant, UserPreferences } from "@/types/restaurant";
+
+export class IntelligentSearchEngine {
+  private cuisineKeywords = {
+    "Italian": ["pizza", "pasta", "italian", "trattoria", "pizzeria", "ristorante"],
+    "Mexican": ["mexican", "taco", "burrito", "cantina", "tortilla", "salsa"],
+    "Chinese": ["chinese", "dim sum", "noodle", "wok", "szechuan", "cantonese"],
+    "Japanese": ["japanese", "sushi", "ramen", "hibachi", "tempura", "sashimi"],
+    "Indian": ["indian", "curry", "tandoor", "biryani", "masala", "naan"],
+    "Thai": ["thai", "pad", "curry", "tom", "basil", "coconut"],
+    "French": ["french", "bistro", "brasserie", "cafe", "croissant", "baguette"],
+    "American": ["american", "burger", "bbq", "grill", "steakhouse", "diner"],
+    "Mediterranean": ["mediterranean", "greek", "falafel", "hummus", "olive", "pita"],
+    "Korean": ["korean", "bbq", "kimchi", "bulgogi", "bibimbap", "korean"],
+    "Vietnamese": ["vietnamese", "pho", "banh", "spring roll", "vietnam"],
+    "Turkish": ["turkish", "kebab", "doner", "turkish", "mediterranean"],
+    "Lebanese": ["lebanese", "shawarma", "tabbouleh", "lebanese", "middle eastern"],
+    "Brazilian": ["brazilian", "churrasco", "brazilian", "south american"],
+    "Ethiopian": ["ethiopian", "injera", "ethiopian", "african"],
+    "Moroccan": ["moroccan", "tagine", "couscous", "moroccan", "north african"]
+  };
+
+  private dietaryKeywords = {
+    "vegetarian": ["vegetarian", "veggie", "plant", "meat-free"],
+    "vegan": ["vegan", "plant-based", "dairy-free", "no animal"],
+    "gluten-free": ["gluten-free", "celiac", "wheat-free"],
+    "halal": ["halal", "islamic", "muslim"],
+    "kosher": ["kosher", "jewish", "rabbi"],
+    "keto": ["keto", "low-carb", "ketogenic"],
+    "paleo": ["paleo", "primal", "grain-free"],
+    "organic": ["organic", "farm-to-table", "sustainable"],
+    "dairy-free": ["dairy-free", "lactose-free", "no dairy"],
+    "nut-free": ["nut-free", "allergy-friendly", "no nuts"]
+  };
+
+  enhanceRestaurantSearch(restaurants: Restaurant[], preferences: UserPreferences): Restaurant[] {
+    return restaurants.map(restaurant => this.enhanceRestaurant(restaurant, preferences))
+      .sort((a, b) => (b as any).intelligenceScore - (a as any).intelligenceScore);
+  }
+
+  private enhanceRestaurant(restaurant: Restaurant, preferences: UserPreferences): Restaurant & { intelligenceScore: number; aiReasoning: string } {
+    let score = 50; // Base score
+    let reasoningParts: string[] = [];
+
+    // Cuisine matching with semantic analysis
+    const cuisineScore = this.calculateCuisineMatch(restaurant, preferences);
+    score += cuisineScore * 0.3;
+    if (cuisineScore > 20) {
+      reasoningParts.push(`Strong cuisine match (${cuisineScore}/30)`);
+    }
+
+    // Dietary restriction compliance
+    const dietaryScore = this.calculateDietaryMatch(restaurant, preferences);
+    score += dietaryScore * 0.25;
+    if (dietaryScore > 15) {
+      reasoningParts.push(`Dietary preferences supported (${dietaryScore}/25)`);
+    }
+
+    // Price range alignment
+    const priceScore = this.calculatePriceMatch(restaurant, preferences);
+    score += priceScore * 0.2;
+    if (priceScore > 15) {
+      reasoningParts.push(`Price range matches (${priceScore}/20)`);
+    }
+
+    // Rating and popularity boost
+    const qualityScore = this.calculateQualityScore(restaurant);
+    score += qualityScore * 0.15;
+    if (qualityScore > 10) {
+      reasoningParts.push(`High quality rating (${qualityScore}/15)`);
+    }
+
+    // Hidden gem detection
+    const hiddenGemScore = this.detectHiddenGem(restaurant);
+    score += hiddenGemScore * 0.1;
+    if (hiddenGemScore > 5) {
+      reasoningParts.push(`Hidden gem potential (${hiddenGemScore}/10)`);
+    }
+
+    const reasoning = reasoningParts.length > 0 
+      ? reasoningParts.join(", ") 
+      : "Standard restaurant match";
+
+    return {
+      ...restaurant,
+      intelligenceScore: Math.min(100, Math.max(0, score)),
+      aiReasoning: reasoning
+    };
+  }
+
+  private calculateCuisineMatch(restaurant: Restaurant, preferences: UserPreferences): number {
+    if (preferences.cuisines.length === 0) return 20;
+
+    const restaurantText = `${restaurant.name} ${restaurant.types?.join(" ") || ""}`.toLowerCase();
+    let maxScore = 0;
+
+    for (const preferredCuisine of preferences.cuisines) {
+      const keywords = this.cuisineKeywords[preferredCuisine as keyof typeof this.cuisineKeywords] || [];
+      let cuisineScore = 0;
+
+      // Direct name matching
+      if (restaurantText.includes(preferredCuisine.toLowerCase())) {
+        cuisineScore += 25;
+      }
+
+      // Keyword matching
+      for (const keyword of keywords) {
+        if (restaurantText.includes(keyword)) {
+          cuisineScore += 15;
+        }
+      }
+
+      // Type matching
+      if (restaurant.types?.some(type => type.toLowerCase().includes(preferredCuisine.toLowerCase()))) {
+        cuisineScore += 20;
+      }
+
+      maxScore = Math.max(maxScore, cuisineScore);
+    }
+
+    return Math.min(30, maxScore);
+  }
+
+  private calculateDietaryMatch(restaurant: Restaurant, preferences: UserPreferences): number {
+    if (preferences.dietaryRestrictions.length === 0) return 20;
+
+    const restaurantText = `${restaurant.name} ${restaurant.types?.join(" ") || ""}`.toLowerCase();
+    let totalScore = 0;
+
+    for (const dietary of preferences.dietaryRestrictions) {
+      const keywords = this.dietaryKeywords[dietary as keyof typeof this.dietaryKeywords] || [];
+      
+      for (const keyword of keywords) {
+        if (restaurantText.includes(keyword)) {
+          totalScore += 15;
+        }
+      }
+
+      // Check if restaurant type suggests dietary compliance
+      if (restaurant.types?.some(type => {
+        const typeText = type.toLowerCase();
+        return keywords.some(keyword => typeText.includes(keyword));
+      })) {
+        totalScore += 10;
+      }
+    }
+
+    return Math.min(25, totalScore);
+  }
+
+  private calculatePriceMatch(restaurant: Restaurant, preferences: UserPreferences): number {
+    if (preferences.priceRanges.length === 0 || !restaurant.price_level) return 15;
+
+    if (preferences.priceRanges.includes(restaurant.price_level)) {
+      return 20;
+    }
+
+    // Partial credit for nearby price ranges
+    const closest = preferences.priceRanges.reduce((prev, curr) => 
+      Math.abs(curr - restaurant.price_level!) < Math.abs(prev - restaurant.price_level!) ? curr : prev
+    );
+
+    const difference = Math.abs(closest - restaurant.price_level);
+    return Math.max(0, 20 - (difference * 5));
+  }
+
+  private calculateQualityScore(restaurant: Restaurant): number {
+    let score = 0;
+
+    if (restaurant.rating) {
+      // Rating score (0-10 points)
+      score += (restaurant.rating - 3) * 2.5; // 4.0 rating = 2.5 points, 5.0 = 5 points
+    }
+
+    if (restaurant.user_ratings_total) {
+      // Popularity score (0-5 points)
+      const reviewCount = restaurant.user_ratings_total;
+      if (reviewCount > 100) score += 5;
+      else if (reviewCount > 50) score += 3;
+      else if (reviewCount > 20) score += 2;
+      else if (reviewCount > 10) score += 1;
+    }
+
+    return Math.min(15, Math.max(0, score));
+  }
+
+  private detectHiddenGem(restaurant: Restaurant): number {
+    let score = 0;
+
+    // High rating with moderate review count suggests hidden gem
+    if (restaurant.rating && restaurant.user_ratings_total) {
+      if (restaurant.rating >= 4.3 && restaurant.user_ratings_total < 100 && restaurant.user_ratings_total > 20) {
+        score += 8;
+      }
+    }
+
+    // Unique or interesting name patterns
+    const name = restaurant.name.toLowerCase();
+    const uniquePatterns = ["family", "mom", "authentic", "traditional", "homemade", "artisan", "craft"];
+    if (uniquePatterns.some(pattern => name.includes(pattern))) {
+      score += 3;
+    }
+
+    return Math.min(10, score);
+  }
+
+  generateSmartSearchKeywords(preferences: UserPreferences): string[] {
+    const keywords: string[] = [];
+
+    // Add cuisine-specific keywords
+    preferences.cuisines.forEach(cuisine => {
+      const cuisineKeys = this.cuisineKeywords[cuisine as keyof typeof this.cuisineKeywords] || [];
+      keywords.push(...cuisineKeys.slice(0, 2)); // Top 2 keywords per cuisine
+    });
+
+    // Add dietary keywords
+    preferences.dietaryRestrictions.forEach(dietary => {
+      const dietaryKeys = this.dietaryKeywords[dietary as keyof typeof this.dietaryKeywords] || [];
+      keywords.push(...dietaryKeys.slice(0, 2));
+    });
+
+    // Add contextual keywords based on preferences
+    if (preferences.priceRanges.includes(1)) {
+      keywords.push("casual", "affordable", "quick");
+    }
+    if (preferences.priceRanges.includes(4)) {
+      keywords.push("fine dining", "upscale", "gourmet");
+    }
+
+    return [...new Set(keywords)]; // Remove duplicates
+  }
+
+  suggestComplementaryCuisines(currentCuisines: string[]): string[] {
+    const complementaryMap: Record<string, string[]> = {
+      "Italian": ["Mediterranean", "French", "American"],
+      "Mexican": ["Spanish", "Latin American", "Southwestern"],
+      "Chinese": ["Japanese", "Thai", "Vietnamese"],
+      "Japanese": ["Korean", "Chinese", "Thai"],
+      "Indian": ["Thai", "Nepalese", "Pakistani"],
+      "Thai": ["Vietnamese", "Chinese", "Indian"],
+      "French": ["Italian", "Mediterranean", "European"],
+      "American": ["Mexican", "Italian", "Mediterranean"],
+      "Mediterranean": ["Greek", "Turkish", "Lebanese"],
+      "Korean": ["Japanese", "Chinese", "Vietnamese"]
+    };
+
+    const suggestions = new Set<string>();
+    
+    currentCuisines.forEach(cuisine => {
+      const complementary = complementaryMap[cuisine] || [];
+      complementary.forEach(comp => {
+        if (!currentCuisines.includes(comp)) {
+          suggestions.add(comp);
+        }
+      });
+    });
+
+    return Array.from(suggestions).slice(0, 3);
+  }
+}
+
+export const intelligentSearch = new IntelligentSearchEngine();
