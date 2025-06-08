@@ -8,7 +8,7 @@ import { useGooglePlaces } from "@/hooks/use-google-places";
 import { soundEffects } from "@/lib/sound-effects";
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 
-type AppState = "hero" | "preferences" | "loading" | "spinning" | "results";
+type AppState = "hero" | "preferences" | "loading" | "spinning" | "results" | "no-matches";
 
 export default function Home() {
   const [currentState, setCurrentState] = useState<AppState>("hero");
@@ -46,8 +46,7 @@ export default function Home() {
       console.log("Found restaurants:", foundRestaurants.length, foundRestaurants);
       
       if (foundRestaurants.length === 0) {
-        setCurrentState("hero");
-        alert("No restaurants found with your current preferences. Please try different criteria.");
+        setCurrentState("no-matches");
         return;
       }
       
@@ -106,6 +105,11 @@ export default function Home() {
     setRestaurants([]);
     setSelectedRestaurant(null);
     setIsSpinning(false);
+  };
+
+  const handleAdjustRequirements = () => {
+    soundEffects.playClickSound();
+    setCurrentState("preferences");
   };
 
   const getAlternativeRestaurants = (): Restaurant[] => {
@@ -336,16 +340,60 @@ export default function Home() {
                 <p className="text-muted-foreground leading-relaxed">Fully responsive design that works perfectly on all devices. Spin the wheel, get directions, and make reservations on the go.</p>
               </div>
 
-              <div className="text-center group">
-                <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <i className="fas fa-history text-white text-2xl"></i>
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-4">Memory & Favorites</h3>
-                <p className="text-muted-foreground leading-relaxed">Keep track of your dining history, save favorite restaurants, and never forget where you had that amazing meal.</p>
-              </div>
+
             </div>
           </div>
         </section>
+      )}
+
+      {/* No Matches Found Section */}
+      {currentState === "no-matches" && (
+        <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 flex items-center justify-center p-4">
+          <div className="max-w-md mx-auto text-center">
+            <div className="w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl">
+              <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.562M15 6.306a7.962 7.962 0 00-6 0m6 0V3a1 1 0 00-1-1H10a1 1 0 00-1 1v3.306" />
+              </svg>
+            </div>
+            
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">
+              No Matches Found
+            </h2>
+            
+            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+              We couldn't find any restaurants matching your current preferences. Try adjusting your requirements to discover more dining options.
+            </p>
+            
+            <div className="space-y-4">
+              <Button 
+                onClick={handleAdjustRequirements}
+                size="lg"
+                className="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-lg px-8 py-6 rounded-xl shadow-xl hover:shadow-orange-500/30 transform hover:scale-105 transition-all duration-300"
+              >
+                Adjust Requirements
+              </Button>
+              
+              <Button 
+                onClick={handleStartOver}
+                variant="outline"
+                size="lg"
+                className="w-full border-2 border-orange-200 text-orange-600 hover:bg-orange-50 font-semibold text-lg px-8 py-6 rounded-xl transition-all duration-300"
+              >
+                Start Over
+              </Button>
+            </div>
+            
+            <div className="mt-8 p-6 bg-orange-50 rounded-xl border border-orange-100">
+              <h3 className="font-semibold text-orange-800 mb-2">Try expanding your search by:</h3>
+              <ul className="text-sm text-orange-700 space-y-1">
+                <li>• Increasing your distance radius</li>
+                <li>• Selecting additional cuisine types</li>
+                <li>• Adjusting your price range</li>
+                <li>• Reducing dietary restrictions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
