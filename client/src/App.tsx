@@ -30,12 +30,16 @@ function AppContent() {
               <a href="/" className="flex items-center space-x-3 cursor-pointer group">
                 <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg">
                   <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    {/* Fork */}
-                    <path d="M3 2v2h2v16h2V4h2V2H3z" opacity="0.8"/>
-                    {/* Knife */}
-                    <path d="M15 2v20h2V12l4-4-2-2-4 4V2h-2z"/>
-                    {/* Plate circle */}
-                    <circle cx="12" cy="16" r="6" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.3"/>
+                    {/* Left spoon (upside down) */}
+                    <ellipse cx="8" cy="7" rx="2" ry="3" transform="rotate(180 8 7)"/>
+                    <rect x="7.5" y="7" width="1" height="6" rx="0.5"/>
+                    
+                    {/* Right spoon (upside down) */}
+                    <ellipse cx="16" cy="7" rx="2" ry="3" transform="rotate(180 16 7)"/>
+                    <rect x="15.5" y="7" width="1" height="6" rx="0.5"/>
+                    
+                    {/* Smiley curve */}
+                    <path d="M8 16 Q12 20 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
                   </svg>
                 </div>
                 <h1 className="text-2xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
@@ -58,12 +62,16 @@ function AppContent() {
               <div className="flex items-center justify-center space-x-3 mb-6">
                 <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
                   <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    {/* Fork */}
-                    <path d="M3 2v2h2v16h2V4h2V2H3z" opacity="0.8"/>
-                    {/* Knife */}
-                    <path d="M15 2v20h2V12l4-4-2-2-4 4V2h-2z"/>
-                    {/* Plate circle */}
-                    <circle cx="12" cy="16" r="6" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.3"/>
+                    {/* Left spoon (upside down) */}
+                    <ellipse cx="8" cy="7" rx="2" ry="3" transform="rotate(180 8 7)"/>
+                    <rect x="7.5" y="7" width="1" height="6" rx="0.5"/>
+                    
+                    {/* Right spoon (upside down) */}
+                    <ellipse cx="16" cy="7" rx="2" ry="3" transform="rotate(180 16 7)"/>
+                    <rect x="15.5" y="7" width="1" height="6" rx="0.5"/>
+                    
+                    {/* Smiley curve */}
+                    <path d="M8 16 Q12 20 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
                   </svg>
                 </div>
                 <h3 className="text-xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Spin2Dine</h3>
