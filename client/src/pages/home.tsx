@@ -117,36 +117,50 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       {currentState === "hero" && (
-        <div className="relative bg-gradient-to-br from-orange-500 via-orange-400 to-red-500 text-white overflow-hidden dark:from-orange-600 dark:to-red-600">
-          {/* Background Image */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
-            style={{
-              backgroundImage: "url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&h=1380')",
-            }}
-          />
+        <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+          {/* Animated Background Grid */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
           
-          {/* Background decorative elements */}
-          <div className="absolute inset-0">
-            <div className="absolute top-20 left-10 w-32 h-32 bg-white bg-opacity-10 rounded-full animate-bounce" style={{ animationDelay: "0s" }}></div>
-            <div className="absolute bottom-20 right-20 w-24 h-24 bg-white bg-opacity-10 rounded-full animate-bounce" style={{ animationDelay: "1s" }}></div>
-            <div className="absolute top-1/2 right-10 w-16 h-16 bg-white bg-opacity-10 rounded-full animate-bounce" style={{ animationDelay: "2s" }}></div>
+          {/* Floating Elements */}
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute -top-40 -right-32 w-80 h-80 bg-gradient-to-br from-orange-400/20 to-red-400/20 rounded-full blur-3xl animate-pulse" />
+            <div className="absolute -bottom-40 -left-32 w-80 h-80 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-blue-400/10 to-cyan-400/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
           </div>
-          
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
-            <div className="text-center">
-              <h1 className="text-5xl lg:text-7xl font-bold leading-tight mb-6">
-                Spin Your Way to 
-                <span className="text-yellow-300 block">Delicious</span>
-              </h1>
-              <p className="text-xl sm:text-2xl mb-8 text-white text-opacity-90 leading-relaxed max-w-3xl mx-auto">
-                Eliminate decision fatigue and discover amazing restaurants through our gamified spinning wheel experience.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+
+          {/* Main Content */}
+          <div className="relative z-10 flex items-center justify-center min-h-screen">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              
+              {/* Logo/Brand */}
+              <div className="mb-8">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl mb-6 shadow-2xl">
+                  <svg className="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  </svg>
+                </div>
+                <h1 className="text-6xl lg:text-8xl font-black bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent leading-tight">
+                  Spin2Dine
+                </h1>
+              </div>
+
+              {/* Tagline */}
+              <div className="mb-12">
+                <h2 className="text-2xl lg:text-4xl font-light text-gray-300 mb-4 leading-relaxed">
+                  Where Every Meal is an
+                  <span className="bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent font-semibold"> Adventure</span>
+                </h2>
+                <p className="text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                  Transform restaurant selection into an exciting game. Set your preferences, spin the wheel, and discover your next culinary destination.
+                </p>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
                 <Button 
                   onClick={handleStartExperience}
                   size="lg"
-                  className="bg-white text-orange-500 hover:bg-gray-100 font-semibold text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                  className="group relative bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-semibold text-lg px-12 py-6 rounded-2xl shadow-2xl hover:shadow-orange-500/25 transform hover:scale-105 transition-all duration-300 border-0"
                 >
                   <i className="fas fa-play mr-2"></i>
                   Start Spinning
