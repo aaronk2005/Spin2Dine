@@ -134,19 +134,31 @@ export class GooglePlacesService {
         // Enhanced filtering and sorting for authentic restaurants only
         restaurants = restaurants
           .filter((restaurant: Restaurant) => {
-            // Strict restaurant filtering - exclude entertainment venues
-            const validTypes = ['restaurant', 'food', 'meal_takeaway', 'meal_delivery', 'establishment', 'cafe', 'bakery', 'bar'];
-            const invalidTypes = ['movie_theater', 'amusement_park', 'tourist_attraction', 'night_club', 'casino', 'shopping_mall'];
+            // Enhanced restaurant filtering for better accuracy
+            const validTypes = ['restaurant', 'food', 'meal_takeaway', 'meal_delivery', 'establishment', 'cafe', 'bakery'];
+            const invalidTypes = ['movie_theater', 'amusement_park', 'tourist_attraction', 'night_club', 'casino', 'shopping_mall', 'gas_station', 'convenience_store', 'grocery_or_supermarket'];
             
-            // Must have valid restaurant indicators in name or types
+            // Must have valid restaurant indicators
             const hasValidType = restaurant.types?.some(type => validTypes.includes(type));
             const hasInvalidType = restaurant.types?.some(type => invalidTypes.includes(type));
-            const hasRestaurantName = /restaurant|cafe|bistro|grill|kitchen|eatery|diner|pizzeria|steakhouse|tavern|bar/i.test(restaurant.name);
+            const hasRestaurantName = /restaurant|cafe|bistro|grill|kitchen|eatery|diner|pizzeria|steakhouse|tavern|sushi|ramen|curry|taco|burger|pizza|noodle|bbq/i.test(restaurant.name);
             
-            // Keep open restaurants and those with unknown status
-            const isOpen = restaurant.opening_hours?.open_now !== false;
+            // Must have minimum rating and be operational
+            const hasGoodRating = restaurant.rating && restaurant.rating >= 3.5;
+            const isOperational = !(restaurant as any).business_status || (restaurant as any).business_status === 'OPERATIONAL';
             
-            return (hasValidType || hasRestaurantName) && !hasInvalidType && isOpen;
+            // Cuisine matching if specified
+            let matchesCuisine = true;
+            if (preferences.cuisines && preferences.cuisines.length > 0) {
+              const restaurantText = (restaurant.name + ' ' + (restaurant.types?.join(' ') || '')).toLowerCase();
+              matchesCuisine = preferences.cuisines.some(cuisine => {
+                const cuisineLower = cuisine.toLowerCase();
+                return restaurantText.includes(cuisineLower) || 
+                       this.checkCuisineKeywords(restaurantText, cuisineLower);
+              });
+            }
+            
+            return (hasValidType || hasRestaurantName) && !hasInvalidType && hasGoodRating && isOperational && matchesCuisine;
           })
           .sort((a: Restaurant, b: Restaurant) => {
             const aScore = this.calculateRestaurantScore(a, preferences);
@@ -323,6 +335,28 @@ export class GooglePlacesService {
       seen.add(restaurant.place_id);
       return true;
     });
+  }
+
+  checkCuisineKeywords(restaurantText: string, cuisine: string): boolean {
+    const cuisineKeywords = {
+      'italian': ['pizza', 'pasta', 'trattoria', 'pizzeria', 'italian'],
+      'chinese': ['chinese', 'dim sum', 'noodles', 'wonton', 'congee'],
+      'mexican': ['taco', 'burrito', 'mexican', 'quesadilla', 'nachos'],
+      'japanese': ['sushi', 'ramen', 'japanese', 'tempura', 'yakitori'],
+      'indian': ['curry', 'indian', 'tandoori', 'biryani', 'naan'],
+      'thai': ['thai', 'pad thai', 'curry', 'tom yum'],
+      'french': ['bistro', 'french', 'croissant', 'baguette'],
+      'american': ['burger', 'steakhouse', 'diner', 'bbq', 'grill'],
+      'korean': ['korean', 'bbq', 'kimchi', 'bulgogi'],
+      'vietnamese': ['pho', 'vietnamese', 'banh mi'],
+      'greek': ['greek', 'gyro', 'souvlaki', 'mediterranean'],
+      'spanish': ['tapas', 'paella', 'spanish'],
+      'lebanese': ['lebanese', 'shawarma', 'hummus', 'falafel'],
+      'turkish': ['turkish', 'kebab', 'doner']
+    };
+
+    const keywords = cuisineKeywords[cuisine as keyof typeof cuisineKeywords] || [cuisine];
+    return keywords.some(keyword => restaurantText.includes(keyword));
   }
 
   intelligentRestaurantFilter(restaurants: Restaurant[]): Restaurant[] {

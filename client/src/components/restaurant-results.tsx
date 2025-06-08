@@ -168,10 +168,13 @@ export function RestaurantResults({
       <div className="max-w-7xl mx-auto p-6 pt-12">
         {/* Header with Logo */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl mb-6 shadow-2xl">
-            <svg className="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mb-6 shadow-2xl">
+            <div className="text-white text-4xl transform rotate-12">
+              🥄
+            </div>
+            <div className="text-white text-4xl -ml-3 transform -rotate-12">
+              🥄
+            </div>
           </div>
           <div className="inline-flex items-center bg-green-100 text-green-800 px-8 py-4 rounded-full font-bold text-lg mb-6 shadow-lg">
             ✓ Perfect Match Found!
