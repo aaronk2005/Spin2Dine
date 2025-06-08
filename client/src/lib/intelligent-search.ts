@@ -255,7 +255,7 @@ export class IntelligentSearchEngine {
       });
     });
 
-    return Array.from(suggestions).slice(0, 3);
+    return [...suggestions].slice(0, 3);
   }
 }
 
