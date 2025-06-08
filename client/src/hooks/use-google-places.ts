@@ -68,13 +68,4 @@ export function useSpinHistory(userId: number) {
   });
 }
 
-export function useFavoriteRestaurants(userId: number) {
-  return useQuery({
-    queryKey: ['favorites', userId],
-    queryFn: async () => {
-      const response = await fetch(`/api/favorites/${userId}`);
-      return response.json();
-    },
-    enabled: !!userId,
-  });
-}
+
