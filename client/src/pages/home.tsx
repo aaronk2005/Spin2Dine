@@ -250,40 +250,40 @@ export default function Home() {
                 <div className="w-16 h-16 bg-gradient-to-br from-secondary-500 to-primary-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-brain text-white text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-display font-bold text-gray-900 mb-4">Smart Matching</h3>
-                <p className="text-gray-600 leading-relaxed">Our algorithm considers your location, cuisine preferences, budget, and dietary restrictions to find perfect matches tailored just for you.</p>
+                <h3 className="text-xl font-bold text-foreground mb-4">Smart Matching</h3>
+                <p className="text-muted-foreground leading-relaxed">Our algorithm considers your location, cuisine preferences, budget, and dietary restrictions to find perfect matches tailored just for you.</p>
               </div>
 
               <div className="text-center group">
                 <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-map-marked-alt text-white text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-display font-bold text-gray-900 mb-4">Local Focus</h3>
-                <p className="text-gray-600 leading-relaxed">Discover hidden gems and popular spots in your area. We prioritize quality local restaurants with real reviews and ratings.</p>
+                <h3 className="text-xl font-bold text-foreground mb-4">Local Focus</h3>
+                <p className="text-muted-foreground leading-relaxed">Discover hidden gems and popular spots in your area. We prioritize quality local restaurants with real reviews and ratings.</p>
               </div>
 
               <div className="text-center group">
                 <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-filter text-white text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-display font-bold text-gray-900 mb-4">Dietary Friendly</h3>
-                <p className="text-gray-600 leading-relaxed">Filter by vegetarian, vegan, gluten-free, kosher, halal, and other dietary needs. Find restaurants that cater to your specific requirements.</p>
+                <h3 className="text-xl font-bold text-foreground mb-4">Dietary Friendly</h3>
+                <p className="text-muted-foreground leading-relaxed">Filter by vegetarian, vegan, gluten-free, kosher, halal, and other dietary needs. Find restaurants that cater to your specific requirements.</p>
               </div>
 
               <div className="text-center group">
                 <div className="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-mobile-alt text-white text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-display font-bold text-gray-900 mb-4">Mobile Optimized</h3>
-                <p className="text-gray-600 leading-relaxed">Fully responsive design that works perfectly on all devices. Spin the wheel, get directions, and make reservations on the go.</p>
+                <h3 className="text-xl font-bold text-foreground mb-4">Mobile Optimized</h3>
+                <p className="text-muted-foreground leading-relaxed">Fully responsive design that works perfectly on all devices. Spin the wheel, get directions, and make reservations on the go.</p>
               </div>
 
               <div className="text-center group">
                 <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-history text-white text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-display font-bold text-gray-900 mb-4">Memory & Favorites</h3>
-                <p className="text-gray-600 leading-relaxed">Keep track of your dining history, save favorite restaurants, and never forget where you had that amazing meal.</p>
+                <h3 className="text-xl font-bold text-foreground mb-4">Memory & Favorites</h3>
+                <p className="text-muted-foreground leading-relaxed">Keep track of your dining history, save favorite restaurants, and never forget where you had that amazing meal.</p>
               </div>
             </div>
           </div>
