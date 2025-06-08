@@ -92,8 +92,37 @@ export function RestaurantResults({
     if (restaurant.photos && restaurant.photos.length > 0) {
       return googlePlacesService.getPhotoUrl(restaurant.photos[0].photo_reference, 600);
     }
-    // Fallback to a restaurant placeholder
     return "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400";
+  };
+
+  const getGoogleMapsUrl = (restaurant: Restaurant): string => {
+    if (restaurant.geometry?.location) {
+      const { lat, lng } = restaurant.geometry.location;
+      return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}&query_place_id=${restaurant.place_id}`;
+    }
+    if (restaurant.formatted_address || restaurant.vicinity) {
+      const address = restaurant.formatted_address || restaurant.vicinity;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+    }
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(restaurant.name)}`;
+  };
+
+  const handleAlternativeClick = async (restaurant: Restaurant) => {
+    await soundEffects.playClickSound();
+    onSpinComplete(restaurant);
+  };
+
+  const handleWebsiteClick = (e: React.MouseEvent, url: string) => {
+    e.stopPropagation();
+    soundEffects.playClickSound();
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleLocationClick = (e: React.MouseEvent, restaurant: Restaurant) => {
+    e.stopPropagation();
+    soundEffects.playClickSound();
+    const mapsUrl = getGoogleMapsUrl(restaurant);
+    window.open(mapsUrl, '_blank', 'noopener,noreferrer');
   };
 
   const formatDistance = (restaurant: Restaurant): string => {
@@ -237,11 +266,30 @@ export function RestaurantResults({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <Button onClick={handleGetDirections} className="bg-primary-500 hover:bg-primary-600">
                 <i className="fas fa-directions mr-2"></i>
                 Get Directions
               </Button>
+              
+              {selectedRestaurant.website && (
+                <Button
+                  onClick={(e) => handleWebsiteClick(e, selectedRestaurant.website!)}
+                  className="bg-green-600 hover:bg-green-700 text-white"
+                >
+                  <i className="fas fa-globe mr-2"></i>
+                  Visit Website
+                </Button>
+              )}
+              
+              <Button
+                onClick={(e) => handleLocationClick(e, selectedRestaurant)}
+                className="bg-red-600 hover:bg-red-700 text-white"
+              >
+                <i className="fas fa-map-marker-alt mr-2"></i>
+                View on Maps
+              </Button>
+              
               <Button
                 variant="outline"
                 onClick={handleCallRestaurant}
@@ -297,40 +345,97 @@ export function RestaurantResults({
             {alternativeRestaurants.slice(0, 6).map((restaurant) => (
               <Card 
                 key={restaurant.place_id} 
-                className="overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer border-border bg-card hover:scale-105"
-                onClick={() => {
-                  soundEffects.playClickSound();
-                  onSpinComplete(restaurant);
-                }}
+                className="group overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer border-border bg-card hover:scale-105 hover:border-orange-300"
+                onClick={() => handleAlternativeClick(restaurant)}
               >
                 <div className="relative">
                   <img
                     src={getPhotoUrl(restaurant)}
                     alt={restaurant.name}
-                    className="w-full h-48 object-cover"
+                    className="w-full h-48 object-cover group-hover:brightness-110 transition-all duration-300"
                   />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300"></div>
+                  
+                  {/* Rating Badge */}
                   {restaurant.rating && (
                     <Badge className="absolute top-2 right-2 bg-background/90 text-foreground border">
                       ⭐ {restaurant.rating.toFixed(1)}
                     </Badge>
                   )}
-                </div>
-                <CardContent className="p-4">
-                  <h4 className="font-semibold text-foreground mb-2 truncate">
-                    {restaurant.name}
-                  </h4>
-                  <p className="text-sm text-muted-foreground mb-2 truncate">
-                    {restaurant.vicinity || restaurant.formatted_address}
-                  </p>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">
-                      {getPriceDisplay(restaurant.price_level)}
-                    </span>
-                    {preferences.coordinates && (
-                      <span className="text-muted-foreground">
-                        {formatDistance(restaurant)}
-                      </span>
+                  
+                  {/* Status Badge */}
+                  <div className="absolute top-2 left-2">
+                    <Badge className={`${getOpenStatus(restaurant).className} text-xs font-medium`}>
+                      {getOpenStatus(restaurant).text}
+                    </Badge>
+                  </div>
+
+                  {/* Quick Action Buttons */}
+                  <div className="absolute bottom-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    {restaurant.website && (
+                      <button
+                        onClick={(e) => handleWebsiteClick(e, restaurant.website!)}
+                        className="bg-green-600 hover:bg-green-700 text-white p-2 rounded-full shadow-lg transition-colors duration-200"
+                        title="Visit Website"
+                      >
+                        <i className="fas fa-globe text-sm"></i>
+                      </button>
                     )}
+                    <button
+                      onClick={(e) => handleLocationClick(e, restaurant)}
+                      className="bg-red-600 hover:bg-red-700 text-white p-2 rounded-full shadow-lg transition-colors duration-200"
+                      title="View on Google Maps"
+                    >
+                      <i className="fas fa-map-marker-alt text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+                
+                <CardContent className="p-4">
+                  <div className="flex items-start justify-between mb-2">
+                    <h4 className="font-semibold text-foreground truncate flex-1 mr-2">
+                      {restaurant.name}
+                    </h4>
+                    <div className="flex items-center space-x-1 text-xs text-muted-foreground">
+                      {renderStars(restaurant.rating)}
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <div className="flex items-center text-sm text-muted-foreground">
+                      <i className="fas fa-map-marker-alt text-xs mr-2"></i>
+                      <span className="truncate">
+                        {restaurant.formatted_address || restaurant.vicinity}
+                      </span>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm">
+                      <div className="flex items-center text-muted-foreground">
+                        <i className="fas fa-dollar-sign text-xs mr-2"></i>
+                        <span>{getPriceDisplay(restaurant.price_level)}</span>
+                      </div>
+                      
+                      {preferences.coordinates && (
+                        <div className="flex items-center text-muted-foreground">
+                          <i className="fas fa-route text-xs mr-2"></i>
+                          <span>{formatDistance(restaurant)}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {restaurant.formatted_phone_number && (
+                      <div className="flex items-center text-sm text-muted-foreground">
+                        <i className="fas fa-phone text-xs mr-2"></i>
+                        <span className="truncate">{restaurant.formatted_phone_number}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Click to select indicator */}
+                  <div className="mt-3 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="text-xs text-orange-600 font-medium">
+                      Click to select this restaurant
+                    </span>
                   </div>
                 </CardContent>
               </Card>
