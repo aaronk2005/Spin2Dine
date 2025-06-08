@@ -41,6 +41,8 @@ export default function Home() {
       // Search for restaurants based on preferences
       const foundRestaurants = await searchRestaurants.mutateAsync(userPreferences);
       
+      console.log("Found restaurants:", foundRestaurants.length, foundRestaurants);
+      
       if (foundRestaurants.length === 0) {
         setCurrentState("hero");
         alert("No restaurants found with your current preferences. Please try different criteria.");
@@ -192,7 +194,7 @@ export default function Home() {
               <Button
                 variant="outline"
                 onClick={handleEditPreferences}
-                className="border-white text-white hover:bg-white hover:text-gray-900"
+                className="border-white text-white hover:bg-white hover:text-gray-900 px-6 py-3 text-base font-medium"
               >
                 <i className="fas fa-sliders-h mr-2"></i>
                 Change Preferences
@@ -200,7 +202,7 @@ export default function Home() {
               <Button
                 variant="ghost"
                 onClick={handleStartOver}
-                className="text-gray-300 hover:text-white"
+                className="text-gray-300 hover:text-white hover:bg-white/10 px-6 py-3 text-base font-medium"
               >
                 <i className="fas fa-home mr-2"></i>
                 Start Over
