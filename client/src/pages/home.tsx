@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { PreferencesForm } from "@/components/preferences-form";
-import { ModernSpinningWheel } from "@/components/modern-spinning-wheel";
+import { RestaurantSpinningWheel } from "@/components/restaurant-spinning-wheel";
 import { RestaurantResults } from "@/components/restaurant-results";
 import { RestaurantLoading } from "@/components/restaurant-loading";
 import { useGooglePlaces } from "@/hooks/use-google-places";
@@ -136,7 +136,12 @@ export default function Home() {
               <div className="mb-12">
                 <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl mb-8 shadow-2xl">
                   <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    {/* Fork */}
+                    <path d="M3 2v2h2v16h2V4h2V2H3z" opacity="0.8"/>
+                    {/* Knife */}
+                    <path d="M15 2v20h2V12l4-4-2-2-4 4V2h-2z"/>
+                    {/* Plate circle */}
+                    <circle cx="12" cy="16" r="6" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.3"/>
                   </svg>
                 </div>
                 <h1 className="text-7xl lg:text-9xl font-black bg-gradient-to-r from-gray-800 to-gray-900 bg-clip-text text-transparent leading-tight mb-6">
@@ -225,7 +230,7 @@ export default function Home() {
               Based on your preferences, we've found some amazing restaurants. Let the wheel decide your next culinary adventure!
             </p>
             
-            <ModernSpinningWheel
+            <RestaurantSpinningWheel
               restaurants={restaurants}
               onSpinComplete={handleSpinComplete}
               isSpinning={isSpinning}

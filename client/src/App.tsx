@@ -29,8 +29,13 @@ function AppContent() {
             <div className="flex justify-between items-center h-16">
               <a href="/" className="flex items-center space-x-3 cursor-pointer group">
                 <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg">
-                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    {/* Fork */}
+                    <path d="M3 2v2h2v16h2V4h2V2H3z" opacity="0.8"/>
+                    {/* Knife */}
+                    <path d="M15 2v20h2V12l4-4-2-2-4 4V2h-2z"/>
+                    {/* Plate circle */}
+                    <circle cx="12" cy="16" r="6" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.3"/>
                   </svg>
                 </div>
                 <h1 className="text-2xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
@@ -52,8 +57,13 @@ function AppContent() {
             <div className="text-center">
               <div className="flex items-center justify-center space-x-3 mb-6">
                 <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
-                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    {/* Fork */}
+                    <path d="M3 2v2h2v16h2V4h2V2H3z" opacity="0.8"/>
+                    {/* Knife */}
+                    <path d="M15 2v20h2V12l4-4-2-2-4 4V2h-2z"/>
+                    {/* Plate circle */}
+                    <circle cx="12" cy="16" r="6" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.3"/>
                   </svg>
                 </div>
                 <h3 className="text-xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Spin2Dine</h3>
