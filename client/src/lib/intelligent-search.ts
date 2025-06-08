@@ -78,25 +78,24 @@ export class IntelligentSearchEngine {
   enhanceRestaurantSearch(restaurants: Restaurant[], preferences: UserPreferences): Restaurant[] {
     const enhanced = restaurants.map(restaurant => this.enhanceRestaurant(restaurant, preferences));
     
-    // Advanced AI-powered analysis
+    // Advanced AI-powered analysis with personality matching
     const aiAnalyzed = enhanced.map(restaurant => ({
       ...restaurant,
-      aiPersonalityMatch: this.calculatePersonalityMatch(restaurant, preferences),
-      contextualRelevance: this.analyzeContextualRelevance(restaurant, preferences),
-      experienceScore: this.predictExperienceScore(restaurant, preferences)
+      personalityScore: this.calculateAdvancedPersonalityMatch(restaurant, preferences),
+      contextualScore: this.calculateContextualRelevance(restaurant, preferences),
+      experienceScore: this.predictUserExperience(restaurant, preferences),
+      smartScore: this.calculateSmartScore(restaurant, preferences)
     }));
     
-    // Multi-factor intelligent scoring
+    // Comprehensive scoring with multiple AI factors
     const intelligentlyScored = aiAnalyzed.map(restaurant => ({
       ...restaurant,
-      finalIntelligenceScore: this.calculateAdvancedScore(restaurant, preferences)
+      finalAIScore: this.combineAllScores(restaurant, preferences)
     }));
     
-    // Sort by advanced intelligence score
-    const sorted = intelligentlyScored.sort((a, b) => b.finalIntelligenceScore - a.finalIntelligenceScore);
-    
-    // Apply smart diversification
-    return this.intelligentDiversification(sorted, preferences);
+    // Sort by comprehensive AI score and apply intelligent diversification
+    const sorted = intelligentlyScored.sort((a, b) => b.finalAIScore - a.finalAIScore);
+    return this.applySmartDiversification(sorted, preferences);
   }
 
   private enhanceRestaurant(restaurant: Restaurant, preferences: UserPreferences): Restaurant & { intelligenceScore: number; aiReasoning: string } {
@@ -317,6 +316,87 @@ export class IntelligentSearchEngine {
     });
 
     return [...suggestions].slice(0, 3);
+  }
+
+  private calculateAdvancedPersonalityMatch(restaurant: Restaurant, preferences: UserPreferences): number {
+    let score = 0;
+    const text = `${restaurant.name} ${restaurant.types?.join(' ') || ''}`.toLowerCase();
+    
+    const isAdventurous = preferences.cuisines.length > 3;
+    const seeksPremium = preferences.priceRanges.includes(4);
+    const prefersCasual = preferences.priceRanges.includes(1) || preferences.priceRanges.includes(2);
+    
+    if (isAdventurous && text.includes('fusion')) score += 0.3;
+    if (seeksPremium && text.includes('fine')) score += 0.25;
+    if (prefersCasual && text.includes('casual')) score += 0.2;
+    
+    return score;
+  }
+
+  private calculateContextualRelevance(restaurant: Restaurant, preferences: UserPreferences): number {
+    let score = 0;
+    const hour = new Date().getHours();
+    
+    if (hour >= 17 && restaurant.types?.includes('restaurant')) score += 0.15;
+    if (hour >= 11 && hour <= 14 && restaurant.types?.includes('cafe')) score += 0.15;
+    
+    return score;
+  }
+
+  private predictUserExperience(restaurant: Restaurant, preferences: UserPreferences): number {
+    let score = 0;
+    
+    if (restaurant.rating && restaurant.user_ratings_total) {
+      const confidence = Math.min(restaurant.user_ratings_total / 100, 1);
+      score += (restaurant.rating / 5) * confidence * 0.3;
+    }
+    
+    if (restaurant.price_level && preferences.priceRanges.includes(restaurant.price_level)) {
+      score += 0.25;
+    }
+    
+    return score;
+  }
+
+  private calculateSmartScore(restaurant: Restaurant, preferences: UserPreferences): number {
+    let score = 0;
+    const text = `${restaurant.name} ${restaurant.vicinity || ''}`.toLowerCase();
+    
+    for (const cuisine of preferences.cuisines) {
+      if (text.includes(cuisine.toLowerCase())) {
+        score += 0.2;
+        break;
+      }
+    }
+    
+    return score;
+  }
+
+  private combineAllScores(restaurant: any, preferences: UserPreferences): number {
+    const base = restaurant.intelligenceScore || 0;
+    const personality = restaurant.personalityScore || 0;
+    const contextual = restaurant.contextualScore || 0;
+    const experience = restaurant.experienceScore || 0;
+    const smart = restaurant.smartScore || 0;
+    
+    return base * 0.3 + personality * 0.25 + contextual * 0.2 + experience * 0.15 + smart * 0.1;
+  }
+
+  private applySmartDiversification(restaurants: any[], preferences: UserPreferences): Restaurant[] {
+    const result: Restaurant[] = [];
+    const usedTypes = new Set<string>();
+    
+    for (const restaurant of restaurants) {
+      if (result.length >= 12) break;
+      
+      const type = restaurant.types?.[0] || 'restaurant';
+      if (result.length < 8 || !usedTypes.has(type)) {
+        result.push(restaurant);
+        usedTypes.add(type);
+      }
+    }
+    
+    return result;
   }
 
   private calculatePersonalityMatch(restaurant: Restaurant, preferences: UserPreferences): number {

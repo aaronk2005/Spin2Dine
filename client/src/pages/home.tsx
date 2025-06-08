@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { PreferencesForm } from "@/components/preferences-form";
-import { EnhancedSpinningWheel } from "@/components/enhanced-spinning-wheel";
+import { ModernSpinningWheel } from "@/components/modern-spinning-wheel";
 import { RestaurantResults } from "@/components/restaurant-results";
 import { useGooglePlaces } from "@/hooks/use-google-places";
 import { soundEffects } from "@/lib/sound-effects";
@@ -184,7 +184,7 @@ export default function Home() {
               Based on your preferences, we've found some amazing restaurants. Let the wheel decide your next culinary adventure!
             </p>
             
-            <EnhancedSpinningWheel
+            <ModernSpinningWheel
               restaurants={restaurants}
               onSpinComplete={handleSpinComplete}
               isSpinning={isSpinning}
