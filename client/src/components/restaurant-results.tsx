@@ -22,6 +22,7 @@ export function RestaurantResults({
   preferences,
   onSpinAgain,
   onEditPreferences,
+  onReturnHome,
 }: RestaurantResultsProps) {
   const [showFullDetails, setShowFullDetails] = useState(false);
   const { saveFavorite, removeFavorite, saveSpinHistory } = useGooglePlaces();
@@ -331,26 +332,30 @@ export function RestaurantResults({
 
       {/* Action Buttons */}
       <div className="text-center space-y-4">
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-lg mx-auto">
           <Button
             onClick={onSpinAgain}
-            className="bg-secondary-500 hover:bg-secondary-600 px-8 py-3 text-lg"
+            className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 text-base font-medium"
           >
-            <i className="fas fa-redo mr-2"></i>
             Spin Again
           </Button>
           <Button
             variant="outline"
             onClick={onEditPreferences}
-            className="px-8 py-3 text-lg"
+            className="border-orange-600 text-orange-600 hover:bg-orange-50 px-6 py-3 text-base font-medium"
           >
-            <i className="fas fa-sliders-h mr-2"></i>
             Change Preferences
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={onReturnHome}
+            className="text-muted-foreground hover:text-foreground px-6 py-3 text-base font-medium"
+          >
+            Return to Home
           </Button>
         </div>
         
-        <Button variant="ghost" onClick={handleShare} className="text-gray-600">
-          <i className="fas fa-share-alt mr-2"></i>
+        <Button variant="ghost" onClick={handleShare} className="text-muted-foreground hover:text-foreground">
           Share this result
         </Button>
       </div>

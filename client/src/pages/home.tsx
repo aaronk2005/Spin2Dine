@@ -219,6 +219,7 @@ export default function Home() {
             preferences={preferences}
             onSpinAgain={handleSpinAgain}
             onEditPreferences={handleEditPreferences}
+            onReturnHome={handleStartOver}
           />
         </div>
       )}
