@@ -1,0 +1,872 @@
+# Spin2Dine - Comprehensive Restaurant Discovery Web App
+
+Build a modern, interactive web application called "Spin2Dine" that revolutionizes restaurant discovery through gamification and personalized recommendations using an engaging spinning wheel interface.
+
+## 🎯 Project Overview
+
+### Vision Statement
+Create an exciting, user-friendly platform that eliminates decision fatigue when choosing where to eat by combining user preferences with an entertaining spinning wheel mechanism that delivers personalized restaurant recommendations.
+
+### Target Users
+- Food enthusiasts looking for new dining experiences
+- Indecisive diners who struggle with restaurant selection
+- People exploring new cuisines and cultures through food
+- Users with specific dietary restrictions seeking suitable options
+- Couples/groups needing a fun way to decide on dining choices
+
+## 🏗️ Detailed Technical Architecture
+
+### Frontend Framework Options
+```javascript
+// Preferred Tech Stack Priority:
+1. React.js with Vite (recommended for component reusability)
+2. Vanilla JavaScript with modern ES6+ features
+3. Vue.js (alternative if preferred)
+
+// CSS Framework Options:
+1. Tailwind CSS (rapid development, utility-first)
+2. Custom CSS with CSS Grid/Flexbox
+3. Styled Components (if using React)
+```
+
+### File Structure (Detailed)
+```
+spin2dine/
+├── public/
+│   ├── index.html
+│   ├── manifest.json
+│   ├── favicon.ico
+│   └── robots.txt
+├── src/
+│   ├── components/
+│   │   ├── common/
+│   │   │   ├── Header.js
+│   │   │   ├── Footer.js
+│   │   │   ├── LoadingSpinner.js
+│   │   │   └── Toast.js
+│   │   ├── forms/
+│   │   │   ├── LocationInput.js
+│   │   │   ├── CuisineSelector.js
+│   │   │   ├── PriceRangeSlider.js
+│   │   │   ├── DietaryRestrictions.js
+│   │   │   └── PreferencesForm.js
+│   │   ├── wheel/
+│   │   │   ├── SpinningWheel.js
+│   │   │   ├── WheelSegment.js
+│   │   │   └── SpinAnimation.js
+│   │   ├── results/
+│   │   │   ├── RestaurantCard.js
+│   │   │   ├── RestaurantDetails.js
+│   │   │   ├── PhotoGallery.js
+│   │   │   └── ReviewsSection.js
+│   │   └── ui/
+│   │       ├── Button.js
+│   │       ├── Modal.js
+│   │       ├── Card.js
+│   │       └── ThemeToggle.js
+│   ├── services/
+│   │   ├── googleMapsAPI.js
+│   │   ├── placesAPI.js
+│   │   ├── geolocationService.js
+│   │   └── yelpAPI.js
+│   ├── utils/
+│   │   ├── validators.js
+│   │   ├── helpers.js
+│   │   ├── constants.js
+│   │   └── storage.js
+│   ├── hooks/
+│   │   ├── useGeolocation.js
+│   │   ├── useLocalStorage.js
+│   │   └── useGoogleMaps.js
+│   ├── styles/
+│   │   ├── globals.css
+│   │   ├── components.css
+│   │   ├── animations.css
+│   │   └── themes.css
+│   ├── assets/
+│   │   ├── images/
+│   │   │   ├── cuisine-icons/
+│   │   │   ├── ui-elements/
+│   │   │   └── backgrounds/
+│   │   ├── sounds/
+│   │   │   ├── wheel-spin.mp3
+│   │   │   ├── wheel-stop.mp3
+│   │   │   └── success.mp3
+│   │   └── fonts/
+│   ├── App.js
+│   ├── index.js
+│   └── config.js
+├── package.json
+├── tailwind.config.js
+├── vite.config.js
+└── README.md
+```
+
+## 🎨 Detailed UI/UX Specifications
+
+### Design System
+
+#### Color Palette
+```css
+:root {
+  /* Primary Colors */
+  --primary-500: #FF6B35; /* Vibrant orange - main brand */
+  --primary-400: #FF8A65;
+  --primary-600: #E55722;
+  
+  /* Secondary Colors */
+  --secondary-500: #4ECDC4; /* Teal accent */
+  --secondary-400: #6FDCD5;
+  --secondary-600: #3BA49B;
+  
+  /* Neutral Colors */
+  --gray-50: #F9FAFB;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-500: #6B7280;
+  --gray-800: #1F2937;
+  --gray-900: #111827;
+  
+  /* Success/Error */
+  --success-500: #10B981;
+  --error-500: #EF4444;
+  --warning-500: #F59E0B;
+}
+```
+
+#### Typography System
+```css
+/* Font Hierarchy */
+.font-display { font-family: 'Poppins', sans-serif; font-weight: 700; }
+.font-heading { font-family: 'Inter', sans-serif; font-weight: 600; }
+.font-body { font-family: 'Inter', sans-serif; font-weight: 400; }
+
+/* Size Scale */
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-base { font-size: 1rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.text-3xl { font-size: 1.875rem; }
+.text-4xl { font-size: 2.25rem; }
+```
+
+#### Animation Specifications
+```css
+/* Micro-interactions */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Loading animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Wheel spinning physics */
+@keyframes wheelSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(var(--final-rotation)); }
+}
+```
+
+### Page Layout Structure
+
+#### 1. Landing Page (index.html)
+```html
+<header class="hero-section">
+  <nav class="navigation-bar">
+    <!-- Logo, theme toggle, about link -->
+  </nav>
+  <div class="hero-content">
+    <h1 class="hero-title">Spin2Dine</h1>
+    <p class="hero-subtitle">Discover your next favorite restaurant</p>
+    <button class="cta-button">Start Spinning</button>
+  </div>
+</header>
+
+<main class="main-content">
+  <section class="preferences-section">
+    <!-- Multi-step form -->
+  </section>
+  
+  <section class="spinning-section" hidden>
+    <!-- Animated wheel -->
+  </section>
+  
+  <section class="results-section" hidden>
+    <!-- Restaurant recommendations -->
+  </section>
+</main>
+```
+
+## 🎮 Detailed Feature Specifications
+
+### 1. Multi-Step Preference Form
+
+#### Step 1: Location & Distance
+```javascript
+const LocationStep = {
+  fields: {
+    currentLocation: {
+      type: 'text',
+      placeholder: 'Enter your address, city, or zip code',
+      validation: 'required|min:3',
+      autocomplete: true, // Google Places Autocomplete
+      getCurrentLocation: true // Geolocation API button
+    },
+    searchRadius: {
+      type: 'range',
+      min: 1,
+      max: 25,
+      default: 5,
+      unit: 'miles',
+      display: 'slider with live preview'
+    }
+  },
+  ui: {
+    progressBar: '25%',
+    nextButton: 'Continue to Cuisine',
+    skipOption: false
+  }
+}
+```
+
+#### Step 2: Cuisine Preferences
+```javascript
+const CuisineStep = {
+  options: [
+    { id: 'italian', name: 'Italian', icon: '🍝', keywords: ['pasta', 'pizza', 'risotto'] },
+    { id: 'chinese', name: 'Chinese', icon: '🥡', keywords: ['stir-fry', 'dim sum', 'noodles'] },
+    { id: 'mexican', name: 'Mexican', icon: '🌮', keywords: ['tacos', 'burritos', 'enchiladas'] },
+    { id: 'indian', name: 'Indian', icon: '🍛', keywords: ['curry', 'biryani', 'tandoori'] },
+    { id: 'thai', name: 'Thai', icon: '🍜', keywords: ['pad thai', 'curry', 'tom yum'] },
+    { id: 'japanese', name: 'Japanese', icon: '🍣', keywords: ['sushi', 'ramen', 'tempura'] },
+    { id: 'american', name: 'American', icon: '🍔', keywords: ['burgers', 'steaks', 'bbq'] },
+    { id: 'mediterranean', name: 'Mediterranean', icon: '🫒', keywords: ['hummus', 'falafel', 'kebab'] },
+    { id: 'french', name: 'French', icon: '🥖', keywords: ['croissant', 'coq au vin', 'escargot'] },
+    { id: 'korean', name: 'Korean', icon: '🍲', keywords: ['kimchi', 'bulgogi', 'bibimbap'] },
+    { id: 'vietnamese', name: 'Vietnamese', icon: '🍲', keywords: ['pho', 'banh mi', 'spring rolls'] },
+    { id: 'greek', name: 'Greek', icon: '🫒', keywords: ['gyros', 'souvlaki', 'moussaka'] }
+  ],
+  ui: {
+    layout: 'grid-3-columns',
+    multiSelect: true,
+    minSelection: 1,
+    maxSelection: 'unlimited',
+    selectAllButton: true,
+    randomSelectionButton: true
+  }
+}
+```
+
+#### Step 3: Price Range & Budget
+```javascript
+const PriceStep = {
+  options: [
+    { 
+      level: 1, 
+      symbol: '$', 
+      label: 'Budget-Friendly', 
+      range: '$1-15 per person',
+      description: 'Fast casual, food trucks, cafes'
+    },
+    { 
+      level: 2, 
+      symbol: '$$', 
+      label: 'Moderate', 
+      range: '$15-30 per person',
+      description: 'Casual dining, family restaurants'
+    },
+    { 
+      level: 3, 
+      symbol: '$$$', 
+      label: 'Upscale', 
+      range: '$30-60 per person',
+      description: 'Fine dining, trendy restaurants'
+    },
+    { 
+      level: 4, 
+      symbol: '$$$$', 
+      label: 'Fine Dining', 
+      range: '$60+ per person',
+      description: 'High-end establishments, michelin stars'
+    }
+  ],
+  ui: {
+    layout: 'vertical-cards',
+    multiSelect: true,
+    defaultSelection: [1, 2] // Budget and Moderate
+  }
+}
+```
+
+#### Step 4: Dietary Restrictions
+```javascript
+const DietaryStep = {
+  restrictions: [
+    { 
+      id: 'vegetarian', 
+      name: 'Vegetarian', 
+      icon: '🥕',
+      description: 'No meat, but may include dairy and eggs'
+    },
+    { 
+      id: 'vegan', 
+      name: 'Vegan', 
+      icon: '🌱',
+      description: 'No animal products whatsoever'
+    },
+    { 
+      id: 'gluten-free', 
+      name: 'Gluten-Free', 
+      icon: '🌾',
+      description: 'No wheat, barley, rye, or gluten'
+    },
+    { 
+      id: 'kosher', 
+      name: 'Kosher', 
+      icon: '✡️',
+      description: 'Adheres to Jewish dietary laws'
+    },
+    { 
+      id: 'halal', 
+      name: 'Halal', 
+      icon: '☪️',
+      description: 'Adheres to Islamic dietary laws'
+    },
+    { 
+      id: 'dairy-free', 
+      name: 'Dairy-Free', 
+      icon: '🥛',
+      description: 'No milk, cheese, or dairy products'
+    },
+    { 
+      id: 'nut-free', 
+      name: 'Nut-Free', 
+      icon: '🥜',
+      description: 'No tree nuts or peanuts'
+    },
+    { 
+      id: 'keto', 
+      name: 'Keto-Friendly', 
+      icon: '🥑',
+      description: 'Low-carb, high-fat options'
+    }
+  ],
+  ui: {
+    layout: 'checkbox-grid',
+    noneOption: 'No dietary restrictions',
+    infoTooltips: true
+  }
+}
+```
+
+### 2. Advanced Spinning Wheel Mechanics
+
+#### Wheel Physics & Animation
+```javascript
+class SpinningWheel {
+  constructor(segments, container) {
+    this.segments = segments;
+    this.container = container;
+    this.isSpinning = false;
+    this.finalRotation = 0;
+    this.spinDuration = 4000; // 4 seconds
+    this.easingFunction = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+  }
+
+  generateSegments() {
+    const totalSegments = this.segments.length;
+    const segmentAngle = 360 / totalSegments;
+    
+    return this.segments.map((segment, index) => ({
+      ...segment,
+      startAngle: index * segmentAngle,
+      endAngle: (index + 1) * segmentAngle,
+      color: this.getSegmentColor(index),
+      textPosition: this.calculateTextPosition(index, segmentAngle)
+    }));
+  }
+
+  spin() {
+    if (this.isSpinning) return;
+    
+    // Generate random result
+    const randomIndex = Math.floor(Math.random() * this.segments.length);
+    const targetSegment = this.segments[randomIndex];
+    
+    // Calculate final rotation (multiple full spins + target position)
+    const baseSpins = 5 + Math.random() * 3; // 5-8 full rotations
+    const targetAngle = 360 - (targetSegment.startAngle + (targetSegment.endAngle - targetSegment.startAngle) / 2);
+    this.finalRotation = (baseSpins * 360) + targetAngle;
+    
+    // Apply CSS animation
+    this.container.style.transform = `rotate(${this.finalRotation}deg)`;
+    this.container.style.transition = `transform ${this.spinDuration}ms ${this.easingFunction}`;
+    
+    // Handle spin completion
+    setTimeout(() => {
+      this.onSpinComplete(targetSegment);
+    }, this.spinDuration);
+    
+    // Play sound effects
+    this.playSpinSound();
+  }
+
+  playSpinSound() {
+    const audio = new Audio('/assets/sounds/wheel-spin.mp3');
+    audio.play().catch(e => console.log('Audio play failed:', e));
+  }
+}
+```
+
+#### Wheel Visual Design
+```css
+.spinning-wheel {
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  position: relative;
+  border: 8px solid var(--primary-500);
+  box-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+  background: conic-gradient(
+    /* Dynamic gradient based on segments */
+  );
+}
+
+.wheel-segment {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  transform-origin: 100% 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 25px solid var(--primary-600);
+  z-index: 10;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+```
+
+### 3. Google APIs Integration (Detailed)
+
+#### Google Places API Service
+```javascript
+class GooglePlacesService {
+  constructor(apiKey) {
+    this.apiKey = apiKey;
+    this.service = null;
+    this.map = null;
+  }
+
+  async initialize() {
+    // Load Google Maps JavaScript API
+    if (!window.google) {
+      await this.loadGoogleMapsAPI();
+    }
+    
+    // Initialize map (hidden, used for Places service)
+    this.map = new google.maps.Map(document.createElement('div'));
+    this.service = new google.maps.places.PlacesService(this.map);
+  }
+
+  async searchRestaurants(preferences) {
+    const { location, radius, cuisines, priceLevel, dietary } = preferences;
+    
+    // Convert location to coordinates
+    const coordinates = await this.geocodeLocation(location);
+    
+    const request = {
+      location: coordinates,
+      radius: radius * 1609.34, // Convert miles to meters
+      type: 'restaurant',
+      keyword: cuisines.join(' OR '),
+      minPriceLevel: Math.min(...priceLevel),
+      maxPriceLevel: Math.max(...priceLevel),
+      openNow: true // Only show currently open restaurants
+    };
+
+    return new Promise((resolve, reject) => {
+      this.service.nearbySearch(request, (results, status) => {
+        if (status === google.maps.places.PlacesServiceStatus.OK) {
+          const filteredResults = this.filterByDietaryRestrictions(results, dietary);
+          resolve(filteredResults);
+        } else {
+          reject(new Error(`Places search failed: ${status}`));
+        }
+      });
+    });
+  }
+
+  async getRestaurantDetails(placeId) {
+    const request = {
+      placeId: placeId,
+      fields: [
+        'name', 'formatted_address', 'formatted_phone_number',
+        'website', 'url', 'photos', 'reviews', 'rating',
+        'user_ratings_total', 'price_level', 'opening_hours',
+        'geometry', 'types'
+      ]
+    };
+
+    return new Promise((resolve, reject) => {
+      this.service.getDetails(request, (place, status) => {
+        if (status === google.maps.places.PlacesServiceStatus.OK) {
+          resolve(this.formatPlaceDetails(place));
+        } else {
+          reject(new Error(`Place details failed: ${status}`));
+        }
+      });
+    });
+  }
+
+  formatPlaceDetails(place) {
+    return {
+      id: place.place_id,
+      name: place.name,
+      address: place.formatted_address,
+      phone: place.formatted_phone_number,
+      website: place.website,
+      googleMapsUrl: place.url,
+      rating: place.rating,
+      reviewCount: place.user_ratings_total,
+      priceLevel: place.price_level,
+      photos: place.photos?.map(photo => ({
+        url: photo.getUrl({ maxWidth: 400, maxHeight: 300 }),
+        attribution: photo.html_attributions
+      })) || [],
+      reviews: place.reviews?.slice(0, 3).map(review => ({
+        author: review.author_name,
+        rating: review.rating,
+        text: review.text,
+        time: review.relative_time_description,
+        profilePhoto: review.profile_photo_url
+      })) || [],
+      hours: place.opening_hours?.weekday_text || [],
+      isOpen: place.opening_hours?.isOpen() || null,
+      coordinates: {
+        lat: place.geometry.location.lat(),
+        lng: place.geometry.location.lng()
+      }
+    };
+  }
+}
+```
+
+### 4. Restaurant Results Display
+
+#### Restaurant Card Component
+```javascript
+const RestaurantCard = ({ restaurant, userLocation }) => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [showFullReview, setShowFullReview] = useState(false);
+
+  const getDirectionsUrl = () => {
+    const { lat, lng } = restaurant.coordinates;
+    return `https://www.google.com/maps/dir/${userLocation}/${lat},${lng}`;
+  };
+
+  const getPriceDisplay = (level) => {
+    return '$'.repeat(level || 1) + '·'.repeat(4 - (level || 1));
+  };
+
+  return (
+    <div className="restaurant-card">
+      {/* Hero Image */}
+      <div className="card-image-container">
+        {restaurant.photos?.[0] && (
+          <img
+            src={restaurant.photos[0].url}
+            alt={restaurant.name}
+            onLoad={() => setImageLoaded(true)}
+            className={`card-image ${imageLoaded ? 'loaded' : 'loading'}`}
+          />
+        )}
+        <div className="image-overlay">
+          <div className="rating-badge">
+            <span className="rating-stars">{'★'.repeat(Math.floor(restaurant.rating))}</span>
+            <span className="rating-number">{restaurant.rating}</span>
+            <span className="review-count">({restaurant.reviewCount})</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Restaurant Info */}
+      <div className="card-content">
+        <h2 className="restaurant-name">{restaurant.name}</h2>
+        <div className="restaurant-meta">
+          <span className="price-level">{getPriceDisplay(restaurant.priceLevel)}</span>
+          <span className="cuisine-type">{restaurant.cuisineType}</span>
+          <span className="distance">{restaurant.distance} miles away</span>
+        </div>
+        
+        <p className="restaurant-address">{restaurant.address}</p>
+        
+        {/* Action Buttons */}
+        <div className="action-buttons">
+          <a 
+            href={getDirectionsUrl()} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+          >
+            <MapPinIcon /> Get Directions
+          </a>
+          
+          {restaurant.phone && (
+            <a href={`tel:${restaurant.phone}`} className="btn btn-secondary">
+              <PhoneIcon /> Call
+            </a>
+          )}
+          
+          {restaurant.website && (
+            <a 
+              href={restaurant.website} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+            >
+              <ExternalLinkIcon /> Menu
+            </a>
+          )}
+        </div>
+
+        {/* Hours */}
+        {restaurant.isOpen !== null && (
+          <div className="opening-hours">
+            <span className={`status ${restaurant.isOpen ? 'open' : 'closed'}`}>
+              {restaurant.isOpen ? 'Open Now' : 'Closed'}
+            </span>
+          </div>
+        )}
+
+        {/* Reviews Preview */}
+        {restaurant.reviews?.length > 0 && (
+          <div className="reviews-section">
+            <h3>Recent Reviews</h3>
+            {restaurant.reviews.slice(0, 2).map((review, index) => (
+              <div key={index} className="review-item">
+                <div className="review-header">
+                  <img src={review.profilePhoto} alt={review.author} className="reviewer-avatar" />
+                  <div>
+                    <span className="reviewer-name">{review.author}</span>
+                    <div className="review-rating">
+                      {'★'.repeat(review.rating)}
+                    </div>
+                  </div>
+                  <span className="review-time">{review.time}</span>
+                </div>
+                <p className="review-text">
+                  {review.text.length > 150 && !showFullReview
+                    ? `${review.text.substring(0, 150)}...`
+                    : review.text
+                  }
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+```
+
+### 5. Advanced Features & Functionality
+
+#### Local Storage & User Preferences
+```javascript
+class UserPreferencesManager {
+  constructor() {
+    this.storageKey = 'spin2dine_preferences';
+    this.historyKey = 'spin2dine_history';
+    this.favoritesKey = 'spin2dine_favorites';
+  }
+
+  savePreferences(preferences) {
+    localStorage.setItem(this.storageKey, JSON.stringify({
+      ...preferences,
+      timestamp: Date.now()
+    }));
+  }
+
+  loadPreferences() {
+    const saved = localStorage.getItem(this.storageKey);
+    if (saved) {
+      const data = JSON.parse(saved);
+      // Check if preferences are less than 30 days old
+      if (Date.now() - data.timestamp < 30 * 24 * 60 * 60 * 1000) {
+        return data;
+      }
+    }
+    return null;
+  }
+
+  addToHistory(restaurant) {
+    const history = this.getHistory();
+    const newEntry = {
+      ...restaurant,
+      visitedAt: Date.now(),
+      id: restaurant.id || Date.now()
+    };
+    
+    // Add to beginning, limit to 50 entries
+    const updatedHistory = [newEntry, ...history.filter(r => r.id !== newEntry.id)].slice(0, 50);
+    localStorage.setItem(this.historyKey, JSON.stringify(updatedHistory));
+  }
+
+  getHistory() {
+    const history = localStorage.getItem(this.historyKey);
+    return history ? JSON.parse(history) : [];
+  }
+
+  toggleFavorite(restaurant) {
+    const favorites = this.getFavorites();
+    const isAlreadyFavorite = favorites.some(fav => fav.id === restaurant.id);
+    
+    let updatedFavorites;
+    if (isAlreadyFavorite) {
+      updatedFavorites = favorites.filter(fav => fav.id !== restaurant.id);
+    } else {
+      updatedFavorites = [...favorites, { ...restaurant, favoritedAt: Date.now() }];
+    }
+    
+    localStorage.setItem(this.favoritesKey, JSON.stringify(updatedFavorites));
+    return !isAlreadyFavorite;
+  }
+
+  getFavorites() {
+    const favorites = localStorage.getItem(this.favoritesKey);
+    return favorites ? JSON.parse(favorites) : [];
+  }
+}
+```
+
+#### Error Handling & User Feedback
+```javascript
+class ErrorHandler {
+  static showError(message, type = 'error') {
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+      <div class="toast-content">
+        <span class="toast-icon">${this.getIcon(type)}</span>
+        <span class="toast-message">${message}</span>
+        <button class="toast-close">&times;</button>
+      </div>
+    `;
+
+    document.body.appendChild(toast);
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+      if (toast.parentNode) {
+        toast.parentNode.removeChild(toast);
+      }
+    }, 5000);
+
+    // Manual close
+    toast.querySelector('.toast-close').addEventListener('click', () => {
+      if (toast.parentNode) {
+        toast.parentNode.removeChild(toast);
+      }
+    });
+  }
+
+  static getIcon(type) {
+    const icons = {
+      error: '❌',
+      warning: '⚠️',
+      success: '✅',
+      info: 'ℹ️'
+    };
+    return icons[type] || 'ℹ️';
+  }
+
+  static handleAPIError(error) {
+    console.error('API Error:', error);
+    
+    const errorMessages = {
+      'ZERO_RESULTS': 'No restaurants found matching your criteria. Try expanding your search radius or selecting different cuisines.',
+      'OVER_QUERY_LIMIT': 'Too many requests. Please try again in a moment.',
+      'REQUEST_DENIED': 'Unable to access restaurant data. Please check your internet connection.',
+      'INVALID_REQUEST': 'Invalid search parameters. Please refresh and try again.',
+      'UNKNOWN_ERROR': 'Something went wrong. Please try again later.'
+    };
+
+    const message = errorMessages[error.code] || errorMessages['UNKNOWN_ERROR'];
+    this.showError(message);
+  }
+}
+```
+
+### 6. Performance Optimization
+
+#### Image Lazy Loading & Optimization
+```javascript
+class ImageOptimizer {
+  static createOptimizedImageUrl(originalUrl, width = 400, height = 300, quality = 80) {
+    // For Google Places photos
+    if (originalUrl.includes('googleusercontent.com')) {
+      return `${originalUrl}=w${width}-h${height}-c-o`;
+    }
+    return originalUrl;
+  }
+
+  static lazyLoadImages() {
+    const images = document.querySelectorAll('img[data-src]');
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          img.src = img.dataset.src;
+          img.classList.remove('lazy');
+          observer.unobserve(img);
+        }
+      });
+    });
+
+    images.forEach(img => imageObserver.observe(img));
+  }
+}
+```
+
+#### API Request Caching
+```javascript
+class APICache {
+  constructor(maxAge = 15 * 60 * 1000) { // 15 minutes default
+    this.cache = new Map();
+    this.maxAge = maxAge;
+  }
+
+  set(key, data) {
+    this.cache.set(key, {
+      data,
+      timestamp: Date.now
