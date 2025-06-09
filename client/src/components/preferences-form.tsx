@@ -111,16 +111,16 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
   const [preferences, setPreferences] = useState<UserPreferences>({
     location: "",
-    radius: 5,
+    radius: 10,
     cuisines: [],
-    priceRanges: [2],
+    priceRanges: [1, 2],
     dietaryRestrictions: [],
   });
 
   const { coordinates, loading: geoLoading, getCurrentLocation } = useGeolocation();
   const { geocodeAddress } = useGooglePlaces();
 
-  const totalSteps = 4;
+  const totalSteps = 3;
   const progress = (currentStep / totalSteps) * 100;
 
   const handleLocationChange = (value: string) => {
