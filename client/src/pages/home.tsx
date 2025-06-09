@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/ui/logo";
+import { PageHeader } from "@/components/ui/page-header";
 import { PreferencesForm } from "@/components/preferences-form";
 import { ReferenceWheel } from "@/components/reference-wheel";
 import { RestaurantResults } from "@/components/restaurant-results";
@@ -131,15 +133,8 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 pt-20 pb-16">
           {/* Hero Header */}
           <div className="text-center mb-16">
-            <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl mb-8 shadow-2xl relative">
-              {/* Smiley face made of spoons */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                {/* Eyes (spoons upside down) */}
-                <div className="text-white text-2xl absolute top-3 left-6 transform rotate-180">🥄</div>
-                <div className="text-white text-2xl absolute top-3 right-6 transform rotate-180">🥄</div>
-                {/* Smile (curved spoon) */}
-                <div className="text-white text-3xl absolute bottom-3 transform rotate-90">🥄</div>
-              </div>
+            <div className="flex justify-center mb-8">
+              <Logo size="xl" showText={false} />
             </div>
             
             <h1 className="text-5xl md:text-7xl font-black text-gray-800 mb-6 leading-tight">

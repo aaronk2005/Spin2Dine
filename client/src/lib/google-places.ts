@@ -161,17 +161,20 @@ export class GooglePlacesService {
         // Enhanced filtering and sorting for authentic restaurants only
         restaurants = restaurants
           .filter((restaurant: Restaurant) => {
-            // Enhanced restaurant filtering for better accuracy
-            const validTypes = ['restaurant', 'food', 'meal_takeaway', 'meal_delivery', 'establishment', 'cafe', 'bakery'];
-            const invalidTypes = ['movie_theater', 'amusement_park', 'tourist_attraction', 'night_club', 'casino', 'shopping_mall', 'gas_station', 'convenience_store', 'grocery_or_supermarket'];
+            // Strict restaurant filtering for authenticity
+            const validTypes = ['restaurant', 'food', 'meal_takeaway', 'meal_delivery', 'cafe', 'bakery'];
+            const invalidTypes = ['movie_theater', 'amusement_park', 'tourist_attraction', 'night_club', 'casino', 'shopping_mall', 'gas_station', 'convenience_store', 'grocery_or_supermarket', 'jewelry_store', 'real_estate_agency', 'hospital', 'doctor', 'dentist', 'pharmacy', 'bank', 'atm', 'insurance_agency', 'lawyer', 'accounting'];
             
-            // Must have valid restaurant indicators
+            // Must be a legitimate restaurant
             const hasValidType = restaurant.types?.some(type => validTypes.includes(type));
             const hasInvalidType = restaurant.types?.some(type => invalidTypes.includes(type));
-            const hasRestaurantName = /restaurant|cafe|bistro|grill|kitchen|eatery|diner|pizzeria|steakhouse|tavern|sushi|ramen|curry|taco|burger|pizza|noodle|bbq/i.test(restaurant.name);
+            const hasRestaurantName = /restaurant|cafe|bistro|grill|kitchen|eatery|diner|pizzeria|steakhouse|tavern|sushi|ramen|curry|taco|burger|pizza|noodle|bbq|bar|pub|lounge/i.test(restaurant.name);
+            
+            // Exclude obviously non-food businesses
+            const isNonFoodBusiness = /jewel|medical|lab|clinic|doctor|dentist|pharmacy|bank|insurance|lawyer|real estate|optical|wedding|fireplace/i.test(restaurant.name);
             
             // Must have minimum rating and be operational
-            const hasGoodRating = restaurant.rating && restaurant.rating >= 3.5;
+            const hasGoodRating = restaurant.rating && restaurant.rating >= 3.0;
             const isOperational = !(restaurant as any).business_status || (restaurant as any).business_status === 'OPERATIONAL';
             
             // Enhanced cuisine matching if specified
@@ -181,14 +184,11 @@ export class GooglePlacesService {
               const restaurantText = (restaurant.name + ' ' + (restaurant.types?.join(' ') || '')).toLowerCase();
               
               console.log("Checking cuisine match for:", restaurant.name, "target:", targetCuisine);
-              matchesCuisine = preferences.cuisines.some(cuisine => {
-                const cuisineLower = cuisine.toLowerCase();
-                return restaurantText.includes(cuisineLower) || 
-                       this.checkCuisineKeywords(restaurantText, cuisineLower);
-              });
+              matchesCuisine = this.checkCuisineKeywords(restaurantText, targetCuisine) || 
+                             restaurantText.includes(targetCuisine);
             }
             
-            return (hasValidType || hasRestaurantName) && !hasInvalidType && hasGoodRating && isOperational && matchesCuisine;
+            return (hasValidType || hasRestaurantName) && !hasInvalidType && !isNonFoodBusiness && hasGoodRating && isOperational && matchesCuisine;
           })
           .sort((a: Restaurant, b: Restaurant) => {
             const aScore = this.calculateRestaurantScore(a, preferences);
