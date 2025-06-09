@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PreferencesForm } from "@/components/preferences-form";
-import { GameShowWheel } from "@/components/game-show-wheel";
+import { ReferenceWheel } from "@/components/reference-wheel";
 import { RestaurantResults } from "@/components/restaurant-results";
 import { RestaurantLoading } from "@/components/restaurant-loading";
 import { useGooglePlaces } from "@/hooks/use-google-places";
@@ -54,8 +54,11 @@ export default function Home() {
       // Update preferences with selected cuisine
       const updatedPreferences = {
         ...preferences,
-        cuisines: [cuisine]
+        cuisines: [cuisine],
+        cuisineType: cuisine
       };
+      
+      console.log("Searching for cuisine:", cuisine, "with updated preferences:", updatedPreferences);
       
       // Search for restaurants based on preferences and selected cuisine
       const foundRestaurants = await searchRestaurants.mutateAsync(updatedPreferences);
@@ -128,7 +131,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 pt-20 pb-16">
           {/* Hero Header */}
           <div className="text-center mb-16">
-            <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mb-8 shadow-2xl relative">
+            <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl mb-8 shadow-2xl relative">
               {/* Smiley face made of spoons */}
               <div className="absolute inset-0 flex items-center justify-center">
                 {/* Eyes (spoons upside down) */}
@@ -283,7 +286,7 @@ export default function Home() {
               First, let's decide what type of food you're in the mood for!
             </p>
             
-            <GameShowWheel
+            <ReferenceWheel
               restaurants={cuisineWheelItems}
               onSpinComplete={handleCuisineSelected}
               isSpinning={isSpinning}
@@ -339,7 +342,7 @@ export default function Home() {
               Now let's find the perfect {selectedCuisine} restaurant for you!
             </p>
             
-            <GameShowWheel
+            <ReferenceWheel
               restaurants={restaurants}
               onSpinComplete={handleSpinComplete}
               isSpinning={isSpinning}
