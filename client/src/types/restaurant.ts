@@ -40,6 +40,7 @@ export interface UserPreferences {
   };
   radius: number;
   cuisines: string[];
+  cuisineType?: string;
   priceRanges: number[];
   dietaryRestrictions: string[];
 }

@@ -35,21 +35,48 @@ export class GooglePlacesService {
       const baseRadius = preferences.radius * 1609.34; // Convert miles to meters
       const location = `${lat},${lng}`;
 
-      // Strategy 1: General restaurant search with expanded radius
-      try {
-        const generalParams = new URLSearchParams({
-          location,
-          radius: Math.min(baseRadius * 1.5, 50000).toString(),
-          type: "restaurant",
-        });
+      // Strategy 1: Cuisine-specific search first (if cuisine is selected)
+      if (preferences.cuisines.length > 0 && preferences.cuisineType) {
+        const primaryCuisine = preferences.cuisineType.toLowerCase();
         
-        const generalResponse = await fetch(`${this.baseUrl}/places/search?${generalParams}`);
-        const generalData = await generalResponse.json();
-        if (generalData.results) {
-          allResults.push(...generalData.results);
+        try {
+          const cuisineParams = new URLSearchParams({
+            location,
+            radius: baseRadius.toString(),
+            type: "restaurant",
+            keyword: primaryCuisine
+          });
+          
+          console.log("Searching for cuisine:", primaryCuisine, "with params:", cuisineParams.toString());
+          
+          const cuisineResponse = await fetch(`${this.baseUrl}/places/search?${cuisineParams}`);
+          const cuisineData = await cuisineResponse.json();
+          if (cuisineData.results) {
+            allResults.push(...cuisineData.results);
+            console.log("Found", cuisineData.results.length, "restaurants for", primaryCuisine);
+          }
+        } catch (error) {
+          console.warn("Cuisine-specific search failed:", error);
         }
-      } catch (error) {
-        console.warn("General search failed:", error);
+      }
+
+      // Strategy 2: General restaurant search with expanded radius (only if no cuisine-specific results)
+      if (allResults.length < 5) {
+        try {
+          const generalParams = new URLSearchParams({
+            location,
+            radius: Math.min(baseRadius * 1.5, 50000).toString(),
+            type: "restaurant",
+          });
+          
+          const generalResponse = await fetch(`${this.baseUrl}/places/search?${generalParams}`);
+          const generalData = await generalResponse.json();
+          if (generalData.results) {
+            allResults.push(...generalData.results);
+          }
+        } catch (error) {
+          console.warn("General search failed:", error);
+        }
       }
 
       // Strategy 2: Enhanced cuisine-specific searches
@@ -147,10 +174,13 @@ export class GooglePlacesService {
             const hasGoodRating = restaurant.rating && restaurant.rating >= 3.5;
             const isOperational = !(restaurant as any).business_status || (restaurant as any).business_status === 'OPERATIONAL';
             
-            // Cuisine matching if specified
+            // Enhanced cuisine matching if specified
             let matchesCuisine = true;
-            if (preferences.cuisines && preferences.cuisines.length > 0) {
+            if (preferences.cuisineType || (preferences.cuisines && preferences.cuisines.length > 0)) {
+              const targetCuisine = preferences.cuisineType?.toLowerCase() || preferences.cuisines[0].toLowerCase();
               const restaurantText = (restaurant.name + ' ' + (restaurant.types?.join(' ') || '')).toLowerCase();
+              
+              console.log("Checking cuisine match for:", restaurant.name, "target:", targetCuisine);
               matchesCuisine = preferences.cuisines.some(cuisine => {
                 const cuisineLower = cuisine.toLowerCase();
                 return restaurantText.includes(cuisineLower) || 
