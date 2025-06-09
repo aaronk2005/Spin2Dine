@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useGooglePlaces } from "@/hooks/use-google-places";
 import { googlePlacesService } from "@/lib/google-places";
-import { soundEffects } from "@/lib/sound-effects";
+
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 
 interface RestaurantResultsProps {
@@ -30,7 +30,6 @@ export function RestaurantResults({
   const { saveSpinHistory } = useGooglePlaces();
 
   const handleGetDirections = () => {
-    soundEffects.playClickSound();
     if (selectedRestaurant.geometry?.location) {
       const { lat, lng } = selectedRestaurant.geometry.location;
       const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_id=${selectedRestaurant.place_id}`;

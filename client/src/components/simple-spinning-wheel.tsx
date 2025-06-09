@@ -112,7 +112,6 @@ export function SimpleSpinningWheel({
 
     onSpinStart();
     setIsAnimating(true);
-    soundEffects.playSpinSound();
 
     const spins = 5 + Math.random() * 5; // 5-10 full rotations
     const finalAngle = Math.random() * 2 * Math.PI;
