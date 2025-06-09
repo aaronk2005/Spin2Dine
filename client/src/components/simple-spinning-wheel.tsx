@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Restaurant } from "@/types/restaurant";
-import { soundEffects } from "@/lib/sound-effects";
+
 
 interface SimpleSpinningWheelProps {
   restaurants: Restaurant[];
@@ -142,7 +142,6 @@ export function SimpleSpinningWheel({
         const winnerIndex = Math.floor((2 * Math.PI - normalizedRotation + segmentAngle / 2) / segmentAngle) % wheelRestaurants.length;
         
         setTimeout(() => {
-          soundEffects.playSuccessSound();
           onSpinComplete(wheelRestaurants[winnerIndex]);
         }, 500);
       }
