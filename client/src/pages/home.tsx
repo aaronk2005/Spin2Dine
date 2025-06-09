@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PreferencesForm } from "@/components/preferences-form";
-import { SimpleSpinningWheel } from "@/components/simple-spinning-wheel";
+import { GameShowWheel } from "@/components/game-show-wheel";
 import { RestaurantResults } from "@/components/restaurant-results";
 import { RestaurantLoading } from "@/components/restaurant-loading";
 import { useGooglePlaces } from "@/hooks/use-google-places";
@@ -43,7 +43,8 @@ export default function Home() {
     setCurrentState("cuisine-spinning");
   };
 
-  const handleCuisineSelected = async (cuisine: string) => {
+  const handleCuisineSelected = async (selectedItem: Restaurant) => {
+    const cuisine = selectedItem.name.toLowerCase();
     setSelectedCuisine(cuisine);
     setCurrentState("restaurant-loading");
     
@@ -127,12 +128,14 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 pt-20 pb-16">
           {/* Hero Header */}
           <div className="text-center mb-16">
-            <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mb-8 shadow-2xl">
-              <div className="text-white text-5xl transform rotate-12">
-                🥄
-              </div>
-              <div className="text-white text-5xl -ml-4 transform -rotate-12">
-                🥄
+            <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mb-8 shadow-2xl relative">
+              {/* Smiley face made of spoons */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                {/* Eyes (spoons upside down) */}
+                <div className="text-white text-2xl absolute top-3 left-6 transform rotate-180">🥄</div>
+                <div className="text-white text-2xl absolute top-3 right-6 transform rotate-180">🥄</div>
+                {/* Smile (curved spoon) */}
+                <div className="text-white text-3xl absolute bottom-3 transform rotate-90">🥄</div>
               </div>
             </div>
             
@@ -140,16 +143,58 @@ export default function Home() {
               Spin<span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">2</span>Dine
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
               Can't decide where to eat? Let our spinning wheel choose your next culinary adventure!
             </p>
             
+            <div className="mb-12 flex flex-wrap justify-center gap-4">
+              <div className="bg-white px-6 py-3 rounded-full shadow-lg border border-orange-200">
+                <span className="text-orange-600 font-semibold">🎯 Personalized Results</span>
+              </div>
+              <div className="bg-white px-6 py-3 rounded-full shadow-lg border border-orange-200">
+                <span className="text-orange-600 font-semibold">⚡ Instant Decisions</span>
+              </div>
+              <div className="bg-white px-6 py-3 rounded-full shadow-lg border border-orange-200">
+                <span className="text-orange-600 font-semibold">🌟 Real Reviews</span>
+              </div>
+            </div>
+            
             <Button
               onClick={handleStartExperience}
-              className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-12 py-6 text-xl font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300"
+              className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-12 py-6 text-xl font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300 mb-4"
             >
-              Start Spinning! 🎯
+              Start Your Food Adventure
             </Button>
+            <p className="text-gray-500 text-sm">Join thousands who've discovered their new favorite spots</p>
+          </div>
+
+          {/* Features Section */}
+          <div className="max-w-6xl mx-auto mb-16">
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="bg-white rounded-2xl p-8 shadow-xl border border-orange-100">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl">
+                  🎰
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center">Game Show Experience</h3>
+                <p className="text-gray-600 text-center">Professional spinning wheels with dramatic animations make choosing restaurants exciting and fun</p>
+              </div>
+              
+              <div className="bg-white rounded-2xl p-8 shadow-xl border border-orange-100">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl">
+                  🎯
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center">Smart Matching</h3>
+                <p className="text-gray-600 text-center">AI-powered recommendations based on your preferences, location, and dietary restrictions</p>
+              </div>
+              
+              <div className="bg-white rounded-2xl p-8 shadow-xl border border-orange-100">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl">
+                  🗺️
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center">Real Restaurant Data</h3>
+                <p className="text-gray-600 text-center">Live data from Google Places with ratings, photos, and direct navigation to your chosen spot</p>
+              </div>
+            </div>
           </div>
 
           {/* How It Works Section */}
@@ -164,7 +209,7 @@ export default function Home() {
                   1
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 mb-2">Set Preferences</h3>
-                <p className="text-gray-600">Tell us your location, dietary needs, and budget</p>
+                <p className="text-gray-600">Tell us your location, dietary needs, and budget in just 3 steps</p>
               </div>
               
               <div className="text-center">
@@ -172,7 +217,7 @@ export default function Home() {
                   2
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 mb-2">Spin for Cuisine</h3>
-                <p className="text-gray-600">First wheel picks your cuisine type</p>
+                <p className="text-gray-600">First wheel picks your cuisine type from 12 delicious options</p>
               </div>
               
               <div className="text-center">
@@ -180,15 +225,15 @@ export default function Home() {
                   3
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 mb-2">Spin for Restaurant</h3>
-                <p className="text-gray-600">Second wheel selects the perfect restaurant</p>
+                <p className="text-gray-600">Second wheel selects the perfect restaurant from curated matches</p>
               </div>
               
               <div className="text-center">
                 <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg">
                   4
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Enjoy!</h3>
-                <p className="text-gray-600">Get directions and enjoy your meal</p>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Discover & Enjoy</h3>
+                <p className="text-gray-600">Get directions, view photos, and discover your new favorite spot</p>
               </div>
             </div>
           </div>
@@ -238,9 +283,9 @@ export default function Home() {
               First, let's decide what type of food you're in the mood for!
             </p>
             
-            <SimpleSpinningWheel
+            <GameShowWheel
               restaurants={cuisineWheelItems}
-              onSpinComplete={(selected) => handleCuisineSelected(selected.name.toLowerCase())}
+              onSpinComplete={handleCuisineSelected}
               isSpinning={isSpinning}
               onSpinStart={handleSpinStart}
             />
@@ -294,7 +339,7 @@ export default function Home() {
               Now let's find the perfect {selectedCuisine} restaurant for you!
             </p>
             
-            <SimpleSpinningWheel
+            <GameShowWheel
               restaurants={restaurants}
               onSpinComplete={handleSpinComplete}
               isSpinning={isSpinning}
