@@ -118,7 +118,11 @@ export default function Home() {
       });
       
       setRestaurants(finalRestaurants);
-      setCurrentState("restaurant-spinning");
+      
+      // Add delay to ensure loading animation completes
+      setTimeout(() => {
+        setCurrentState("restaurant-spinning");
+      }, 100);
     } catch (error) {
       console.error("❌ Error searching restaurants:", error);
       setCurrentState("no-matches");
@@ -179,12 +183,8 @@ export default function Home() {
           {/* Floating Header */}
           <div className="text-center mb-20">
             <div className="flex justify-center mb-8 animate-float">
-              <Logo size="2xl" showText={false} variant="glow" />
+              <Logo size="2xl" showText={true} variant="glow" />
             </div>
-            
-            <h1 className="text-6xl md:text-8xl font-black text-slate-800 mb-8 leading-none tracking-tight">
-              Spin<span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">2</span>Dine
-            </h1>
             
             <p className="text-2xl md:text-3xl text-slate-600 mb-12 max-w-4xl mx-auto leading-relaxed font-light">
               AI-powered restaurant discovery meets the thrill of chance

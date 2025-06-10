@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Utensils, MapPin, Search, Sparkles } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 
 interface RestaurantLoadingProps {
   onComplete: () => void;
@@ -76,13 +77,9 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
             </motion.div>
           </motion.div>
 
-          <motion.h2
-            className="text-3xl font-bold text-gray-800 dark:text-white mb-2"
-            animate={{ scale: [1, 1.02, 1] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            Spin2Dine
-          </motion.h2>
+          <div className="flex justify-center mb-2">
+            <Logo size="lg" showText={true} variant="glow" />
+          </div>
           <p className="text-gray-600 dark:text-gray-300">
             Discovering your perfect dining experience
           </p>

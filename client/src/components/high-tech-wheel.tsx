@@ -33,7 +33,7 @@ export function HighTechWheel({
 
   const drawWheel = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || wheelRestaurants.length === 0) return;
+    if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -45,12 +45,19 @@ export function HighTechWheel({
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (wheelRestaurants.length === 0) {
-      ctx.fillStyle = '#f1f5f9';
+      // Draw empty state with tech styling
+      ctx.fillStyle = '#1e293b';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#64748b';
+      
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+      ctx.fillStyle = '#334155';
+      ctx.fill();
+      
+      ctx.fillStyle = '#94a3b8';
       ctx.font = 'bold 18px Inter';
       ctx.textAlign = 'center';
-      ctx.fillText('Loading options...', centerX, centerY);
+      ctx.fillText('Loading restaurants...', centerX, centerY);
       return;
     }
 
