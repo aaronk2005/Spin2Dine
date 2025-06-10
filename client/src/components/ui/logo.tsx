@@ -37,49 +37,29 @@ export function Logo({ size = "md", showText = true, variant = "default", classN
 
   const currentSpoon = spoonSizes[size];
 
-  const logoClasses = cn(
-    "rounded-2xl flex items-center justify-center relative transition-all duration-300",
-    sizeClasses[size],
-    {
-      "bg-gradient-to-br from-orange-500 to-red-600 shadow-lg hover:shadow-xl": variant === "default",
-      "bg-gradient-to-br from-orange-500 to-red-600 shadow-2xl animate-glow": variant === "glow",
-      "bg-gradient-to-br from-slate-600 to-slate-800 shadow-md": variant === "minimal"
-    }
-  );
-
   return (
     <div className={cn("flex items-center gap-3 group", className)}>
-      <div className={logoClasses}>
-        {/* High-tech subtle grid overlay */}
-        <div className="absolute inset-0 tech-grid opacity-20 rounded-2xl" />
-        
-        {/* Smiley face made of spoons with precise positioning */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          {/* Eyes (spoons upside down) */}
-          <div className={cn(
-            "text-white absolute transform rotate-180 transition-transform group-hover:scale-110",
-            currentSpoon.eye,
-            currentSpoon.pos.top,
-            currentSpoon.pos.left
-          )}>🥄</div>
-          <div className={cn(
-            "text-white absolute transform rotate-180 transition-transform group-hover:scale-110",
-            currentSpoon.eye,
-            currentSpoon.pos.top,
-            currentSpoon.pos.right
-          )}>🥄</div>
-          {/* Smile (curved spoon) */}
-          <div className={cn(
-            "text-white absolute transform rotate-90 transition-transform group-hover:scale-110",
-            currentSpoon.smile,
-            currentSpoon.pos.bottom
-          )}>🥄</div>
-        </div>
-
-        {/* Shimmer effect overlay */}
-        {variant === "glow" && (
-          <div className="absolute inset-0 shimmer rounded-2xl" />
-        )}
+      {/* Smiley face made of spoons - no background */}
+      <div className={cn("relative flex items-center justify-center transition-all duration-300", sizeClasses[size])}>
+        {/* Eyes (spoons upside down) */}
+        <div className={cn(
+          "text-orange-500 absolute transform rotate-180 transition-transform group-hover:scale-110",
+          currentSpoon.eye,
+          currentSpoon.pos.top,
+          currentSpoon.pos.left
+        )}>🥄</div>
+        <div className={cn(
+          "text-orange-500 absolute transform rotate-180 transition-transform group-hover:scale-110",
+          currentSpoon.eye,
+          currentSpoon.pos.top,
+          currentSpoon.pos.right
+        )}>🥄</div>
+        {/* Smile (curved spoon) */}
+        <div className={cn(
+          "text-orange-500 absolute transform rotate-90 transition-transform group-hover:scale-110",
+          currentSpoon.smile,
+          currentSpoon.pos.bottom
+        )}>🥄</div>
       </div>
       
       {showText && (
