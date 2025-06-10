@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { TechCard } from "@/components/ui/tech-card";
 import { PreferencesForm } from "@/components/preferences-form";
 import { HighTechWheel } from "@/components/high-tech-wheel";
+import { WheelOfNames } from "@/components/wheel-of-names";
 import { RestaurantResults } from "@/components/restaurant-results";
 import { RestaurantLoading } from "@/components/restaurant-loading";
 import { useGooglePlaces } from "@/hooks/use-google-places";
