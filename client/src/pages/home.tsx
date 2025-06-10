@@ -50,10 +50,8 @@ export default function Home() {
   const handleCuisineSelected = async (selectedItem: Restaurant) => {
     const cuisine = selectedItem.name.toLowerCase();
     setSelectedCuisine(cuisine);
-    setCurrentState("restaurant-loading");
     
     if (!preferences) {
-      console.error("No preferences found");
       setCurrentState("no-matches");
       return;
     }
@@ -108,11 +106,7 @@ export default function Home() {
       const finalRestaurants = matchingRestaurants.length >= 3 ? matchingRestaurants.slice(0, 8) : foundRestaurants.slice(0, 8);
       
       setRestaurants(finalRestaurants);
-      
-      // Add delay to ensure loading animation completes
-      setTimeout(() => {
-        setCurrentState("restaurant-spinning");
-      }, 100);
+      setCurrentState("restaurant-spinning");
     } catch (error) {
       setCurrentState("no-matches");
     }
@@ -380,10 +374,7 @@ export default function Home() {
     );
   }
 
-  // Restaurant Loading
-  if (currentState === "restaurant-loading") {
-    return <RestaurantLoading onComplete={() => setCurrentState("restaurant-spinning")} />;
-  }
+
 
   // Restaurant Spinning Wheel
   if (currentState === "restaurant-spinning") {
