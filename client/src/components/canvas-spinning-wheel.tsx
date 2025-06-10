@@ -88,7 +88,7 @@ export function CanvasSpinningWheel({
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Draw text
+      // Draw text with proper wrapping
       const textAngle = startAngle + anglePerSegment / 2;
       const textRadius = radius * 0.7;
       const textX = centerX + Math.cos(textAngle) * textRadius;
@@ -99,13 +99,33 @@ export function CanvasSpinningWheel({
       ctx.rotate(textAngle + Math.PI / 2);
       
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.font = 'bold 12px Inter, sans-serif';
       ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.shadowColor = 'rgba(0,0,0,0.5)';
       ctx.shadowBlur = 2;
       
-      const text = item.name.length > 15 ? item.name.slice(0, 15) + '...' : item.name;
-      ctx.fillText(text, 0, 0);
+      const maxWidth = (radius * 0.8) / wheelItems.length; // Adaptive width based on segment count
+      const text = typeof item === 'string' ? item : item.name;
+      const textWidth = ctx.measureText(text).width;
+      
+      if (textWidth > maxWidth) {
+        const words = text.split(' ');
+        if (words.length > 1) {
+          // Multi-word: split into two lines
+          const midPoint = Math.ceil(words.length / 2);
+          const firstLine = words.slice(0, midPoint).join(' ');
+          const secondLine = words.slice(midPoint).join(' ');
+          ctx.fillText(firstLine, 0, -8);
+          ctx.fillText(secondLine, 0, 8);
+        } else {
+          // Single long word: use smaller font
+          ctx.font = 'bold 9px Inter, sans-serif';
+          ctx.fillText(text, 0, 0);
+        }
+      } else {
+        ctx.fillText(text, 0, 0);
+      }
       ctx.restore();
     });
 
@@ -121,12 +141,14 @@ export function CanvasSpinningWheel({
     ctx.lineWidth = 4;
     ctx.stroke();
 
-    // Add center logo/icon
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 24px Arial';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('🎯', centerX, centerY);
+    // Add subtle center design
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, 15, 0, 2 * Math.PI);
+    ctx.fillStyle = '#4F46E5';
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2;
+    ctx.stroke();
 
     // Draw pointer
     drawPointer(ctx, centerX, centerY);
@@ -151,26 +173,29 @@ export function CanvasSpinningWheel({
     ctx.lineTo(pointerWidth, -30); // Right base
     ctx.closePath();
     
-    // Gradient fill
+    // Modern gradient fill
     const gradient = ctx.createLinearGradient(0, -pointerLength - 30, 0, -30);
-    gradient.addColorStop(0, '#EF4444');
-    gradient.addColorStop(0.5, '#F87171');
-    gradient.addColorStop(1, '#DC2626');
+    gradient.addColorStop(0, '#6366F1');
+    gradient.addColorStop(0.5, '#4F46E5');
+    gradient.addColorStop(1, '#3730A3');
     ctx.fillStyle = gradient;
     ctx.fill();
     
-    // Pointer border
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    
-    // Add a small circle at the base
-    ctx.beginPath();
-    ctx.arc(0, -30, 8, 0, 2 * Math.PI);
-    ctx.fillStyle = '#1F2937';
-    ctx.fill();
+    // Clean border
     ctx.strokeStyle = '#FFFFFF';
     ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    // Add a sleek circle at the base
+    ctx.beginPath();
+    ctx.arc(0, -30, 6, 0, 2 * Math.PI);
+    const baseGradient = ctx.createRadialGradient(0, -30, 0, 0, -30, 6);
+    baseGradient.addColorStop(0, '#FFFFFF');
+    baseGradient.addColorStop(1, '#E5E7EB');
+    ctx.fillStyle = baseGradient;
+    ctx.fill();
+    ctx.strokeStyle = '#6366F1';
+    ctx.lineWidth = 1;
     ctx.stroke();
     
     ctx.restore();
@@ -208,7 +233,8 @@ export function CanvasSpinningWheel({
       anglePerSegment: anglePerSegment,
       selectedIdx: selectedIdx,
       totalSegments: wheelItems.length,
-      selectedItem: wheelItems[selectedIdx]?.name || wheelItems[selectedIdx]
+      selectedItem: wheelItems[selectedIdx]?.name || wheelItems[selectedIdx],
+      allItems: wheelItems.map((item, i) => ({ index: i, name: item.name || item }))
     });
 
     // Animate the wheel
