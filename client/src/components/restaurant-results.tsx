@@ -42,7 +42,6 @@ export function RestaurantResults({
   };
 
   const handleCallRestaurant = () => {
-    soundEffects.playClickSound();
     if (selectedRestaurant.formatted_phone_number) {
       window.location.href = `tel:${selectedRestaurant.formatted_phone_number}`;
     } else {
@@ -53,7 +52,6 @@ export function RestaurantResults({
 
 
   const handleShare = () => {
-    soundEffects.playClickSound();
     if (navigator.share) {
       navigator.share({
         title: `Check out ${selectedRestaurant.name}`,

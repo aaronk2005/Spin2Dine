@@ -191,20 +191,11 @@ export class GooglePlacesService {
             // Exclude obviously non-food businesses
             const isNonFoodBusiness = /jewel|medical|lab|clinic|doctor|dentist|pharmacy|bank|insurance|lawyer|real estate|optical|wedding|fireplace/i.test(restaurant.name);
             
-            // Must have minimum rating and be operational
-            const hasGoodRating = restaurant.rating && restaurant.rating >= 3.0;
+            // More lenient filtering to ensure we get results
+            const hasGoodRating = !restaurant.rating || restaurant.rating >= 2.5;
             const isOperational = !(restaurant as any).business_status || (restaurant as any).business_status === 'OPERATIONAL';
             
-            // Enhanced cuisine matching if specified
-            let matchesCuisine = true;
-            if (preferences.cuisineType || (preferences.cuisines && preferences.cuisines.length > 0)) {
-              const targetCuisine = preferences.cuisineType?.toLowerCase() || preferences.cuisines[0].toLowerCase();
-              const restaurantText = (restaurant.name + ' ' + (restaurant.types?.join(' ') || '')).toLowerCase();
-              
-              matchesCuisine = this.checkCuisineKeywords(restaurantText, targetCuisine);
-            }
-            
-            return (hasValidType || hasRestaurantName) && !hasInvalidType && !isNonFoodBusiness && hasGoodRating && isOperational && matchesCuisine;
+            return (hasValidType || hasRestaurantName) && !hasInvalidType && !isNonFoodBusiness && hasGoodRating && isOperational;
           })
           .sort((a: Restaurant, b: Restaurant) => {
             const aScore = this.calculateRestaurantScore(a, preferences);
@@ -394,7 +385,7 @@ export class GooglePlacesService {
       'indian': ['curry', 'indian', 'tandoori', 'biryani', 'naan', 'masala', 'tikka', 'samosa', 'dal'],
       'thai': ['thai', 'pad thai', 'curry', 'tom yum', 'basil', 'lemongrass', 'coconut'],
       'french': ['bistro', 'french', 'croissant', 'baguette', 'cafe', 'brasserie', 'chez'],
-      'american': ['burger', 'steakhouse', 'diner', 'bbq', 'grill', 'wings', 'fries'],
+      'american': ['burger', 'steakhouse', 'diner', 'bbq', 'grill', 'wings', 'fries', 'american', 'bar', 'pub', 'sports', 'classic', 'comfort', 'southern', 'western', 'homestyle', 'tavern'],
       'korean': ['korean', 'bbq', 'kimchi', 'bulgogi', 'seoul', 'gangnam'],
       'vietnamese': ['pho', 'vietnamese', 'banh mi', 'spring roll', 'saigon'],
       'greek': ['greek', 'gyro', 'souvlaki', 'mediterranean', 'zeus', 'apollo'],
