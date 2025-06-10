@@ -59,10 +59,10 @@ export function CanvasSpinningWheel({
 
     const anglePerSegment = (2 * Math.PI) / wheelItems.length;
 
-    // Draw segments
+    // Draw segments (starting from top and going clockwise)
     wheelItems.forEach((item, index) => {
-      const startAngle = index * anglePerSegment + rotation;
-      const endAngle = (index + 1) * anglePerSegment + rotation;
+      const startAngle = index * anglePerSegment + rotation - Math.PI / 2; // Start from top
+      const endAngle = (index + 1) * anglePerSegment + rotation - Math.PI / 2;
 
       // Draw segment
       ctx.beginPath();
@@ -109,14 +109,24 @@ export function CanvasSpinningWheel({
       ctx.restore();
     });
 
-    // Draw center circle
+    // Draw center circle with enhanced design
     ctx.beginPath();
-    ctx.arc(centerX, centerY, 30, 0, 2 * Math.PI);
-    ctx.fillStyle = '#1F2937';
+    ctx.arc(centerX, centerY, 35, 0, 2 * Math.PI);
+    const centerGradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 35);
+    centerGradient.addColorStop(0, '#374151');
+    centerGradient.addColorStop(1, '#1F2937');
+    ctx.fillStyle = centerGradient;
     ctx.fill();
     ctx.strokeStyle = '#FFFFFF';
     ctx.lineWidth = 4;
     ctx.stroke();
+
+    // Add center logo/icon
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 24px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🎯', centerX, centerY);
 
     // Draw pointer
     drawPointer(ctx, centerX, centerY);
@@ -185,10 +195,10 @@ export function CanvasSpinningWheel({
     // Normalize the final rotation
     const normalizedRotation = ((finalRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
     
-    // The pointer points straight up (0 degrees), so we calculate from there
-    // We need to account for the wheel's rotation and find which segment is at the top
-    const segmentAtPointer = Math.floor((2 * Math.PI - normalizedRotation) / anglePerSegment);
-    const selectedIdx = (segmentAtPointer % wheelItems.length + wheelItems.length) % wheelItems.length;
+    // Since segments start from top (-π/2) and pointer points up, calculate correctly
+    const adjustedRotation = normalizedRotation + Math.PI / 2;
+    const normalizedAdjusted = ((adjustedRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    const selectedIdx = Math.floor(normalizedAdjusted / anglePerSegment) % wheelItems.length;
 
     // Animate the wheel
     const startTime = Date.now();
