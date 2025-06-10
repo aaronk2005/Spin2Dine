@@ -503,10 +503,7 @@ export default function Home() {
 
   // Results
   if (currentState === "results") {
-    console.log("Results state triggered - selectedRestaurant:", selectedRestaurant, "preferences:", preferences);
-    
     if (!selectedRestaurant || !preferences) {
-      console.log("Missing data, showing loading...");
       return (
         <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
           <div className="text-center">
@@ -517,7 +514,6 @@ export default function Home() {
       );
     }
 
-    console.log("Rendering results with restaurant:", selectedRestaurant);
     return (
       <RestaurantResults
         selectedRestaurant={selectedRestaurant}

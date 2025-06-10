@@ -225,17 +225,13 @@ export function HighTechWheel({
         const winnerIndex = Math.floor(adjustedAngle / segmentAngle) % wheelRestaurants.length;
         
         setSelectedIndex(winnerIndex);
-        console.log("Wheel stopped, winner index:", winnerIndex, "restaurant:", wheelRestaurants[winnerIndex]);
         
         // Ensure we have a valid restaurant before calling completion
         const selectedRestaurant = wheelRestaurants[winnerIndex];
         if (selectedRestaurant) {
           setTimeout(() => {
-            console.log("Calling onSpinComplete with restaurant:", selectedRestaurant);
             onSpinComplete(selectedRestaurant);
           }, 1000);
-        } else {
-          console.error("No restaurant found at index:", winnerIndex, "Available restaurants:", wheelRestaurants.length);
         }
       }
     };
