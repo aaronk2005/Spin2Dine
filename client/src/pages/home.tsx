@@ -9,9 +9,9 @@ import { RestaurantResults } from "@/components/restaurant-results";
 import { RestaurantLoading } from "@/components/restaurant-loading";
 import { useGooglePlaces } from "@/hooks/use-google-places";
 import { Sparkles, Zap, MapPin, Star } from "lucide-react";
-import type { Restaurant, UserPreferences } from "@/types/restaurant";
+import type { Restaurant, UserPreferences, AppState } from "@/types/restaurant";
 
-type AppState = "hero" | "preferences" | "cuisine-spinning" | "restaurant-loading" | "restaurant-spinning" | "results" | "no-matches";
+
 
 const cuisineOptions = [
   { id: "italian", name: "Italian", emoji: "🍝" },
@@ -50,7 +50,16 @@ export default function Home() {
   const handleCuisineSelected = async (selectedItem: Restaurant) => {
     const cuisine = selectedItem.name.toLowerCase();
     setSelectedCuisine(cuisine);
+    setCurrentState("cuisine-selected");
     
+    // Show popup for 2 seconds then start loading
+    setTimeout(() => {
+      setCurrentState("restaurant-loading");
+      loadRestaurants(cuisine);
+    }, 2000);
+  };
+
+  const loadRestaurants = async (cuisine: string) => {
     if (!preferences) {
       setCurrentState("no-matches");
       return;
@@ -374,7 +383,36 @@ export default function Home() {
     );
   }
 
+  // Cuisine Selected Popup
+  if (currentState === "cuisine-selected") {
+    const cuisineEmoji = cuisineOptions.find(c => c.id === selectedCuisine)?.emoji || "🍽️";
+    const cuisineName = selectedCuisine?.charAt(0).toUpperCase() + selectedCuisine?.slice(1);
+    
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
+        <TechCard variant="glass" className="p-12 text-center max-w-md mx-auto">
+          <div className="mb-8">
+            <div className="text-8xl mb-6 animate-bounce">{cuisineEmoji}</div>
+            <h2 className="text-4xl font-black text-slate-800 mb-4">
+              You landed on
+            </h2>
+            <h3 className="text-5xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent mb-6">
+              {cuisineName}!
+            </h3>
+            <div className="flex items-center justify-center space-x-2 text-slate-600">
+              <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
+              <span className="text-lg">Preparing your restaurant wheel...</span>
+            </div>
+          </div>
+        </TechCard>
+      </div>
+    );
+  }
 
+  // Restaurant Loading
+  if (currentState === "restaurant-loading") {
+    return <RestaurantLoading onComplete={() => setCurrentState("restaurant-spinning")} />;
+  }
 
   // Restaurant Spinning Wheel
   if (currentState === "restaurant-spinning") {

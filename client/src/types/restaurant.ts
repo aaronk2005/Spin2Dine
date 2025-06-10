@@ -66,3 +66,13 @@ export interface DietaryOption {
   emoji: string;
   description: string;
 }
+
+export type AppState = 
+  | "hero" 
+  | "preferences" 
+  | "cuisine-spinning" 
+  | "cuisine-selected" 
+  | "restaurant-loading" 
+  | "restaurant-spinning" 
+  | "results" 
+  | "no-matches";
