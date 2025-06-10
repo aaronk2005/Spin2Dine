@@ -40,20 +40,20 @@ export class GooglePlacesService {
         const primaryCuisine = preferences.cuisineType.toLowerCase();
         
         const cuisineKeywords = {
-          'italian': ['italian', 'pizza', 'pasta'],
-          'chinese': ['chinese', 'dim sum', 'wok'],
-          'mexican': ['mexican', 'taco', 'burrito'],
-          'japanese': ['japanese', 'sushi', 'ramen'],
-          'indian': ['indian', 'curry', 'tandoori'],
-          'thai': ['thai', 'pad thai'],
-          'french': ['french', 'bistro'],
-          'american': ['american', 'burger', 'steakhouse'],
-          'korean': ['korean', 'bbq'],
-          'vietnamese': ['vietnamese', 'pho'],
-          'greek': ['greek', 'gyro', 'mediterranean'],
-          'spanish': ['spanish', 'tapas'],
-          'lebanese': ['lebanese', 'shawarma'],
-          'turkish': ['turkish', 'kebab']
+          'italian': ['italian', 'pizza', 'pasta', 'pizzeria', 'trattoria', 'osteria'],
+          'chinese': ['chinese', 'dim sum', 'wok', 'szechuan', 'cantonese', 'mandarin'],
+          'mexican': ['mexican', 'taco', 'burrito', 'cantina', 'azteca', 'mariachi'],
+          'japanese': ['japanese', 'sushi', 'ramen', 'hibachi', 'tempura', 'yakitori'],
+          'indian': ['indian', 'curry', 'tandoori', 'masala', 'biryani', 'bollywood'],
+          'thai': ['thai', 'pad thai', 'tom yum', 'green curry', 'bangkok'],
+          'french': ['french', 'bistro', 'brasserie', 'cafe', 'croissant'],
+          'american': ['american', 'burger', 'steakhouse', 'bbq', 'diner', 'grill'],
+          'korean': ['korean', 'bbq', 'kimchi', 'bulgogi', 'seoul'],
+          'vietnamese': ['vietnamese', 'pho', 'banh mi', 'saigon'],
+          'greek': ['greek', 'gyro', 'mediterranean', 'souvlaki', 'athens'],
+          'spanish': ['spanish', 'tapas', 'paella', 'iberico'],
+          'lebanese': ['lebanese', 'shawarma', 'hummus', 'falafel'],
+          'turkish': ['turkish', 'kebab', 'doner', 'istanbul']
         };
         
         const keywords = cuisineKeywords[primaryCuisine as keyof typeof cuisineKeywords] || [primaryCuisine];

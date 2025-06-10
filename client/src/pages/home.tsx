@@ -389,26 +389,29 @@ export default function Home() {
     const cuisineEmoji = cuisineOptions.find(c => c.id === selectedCuisine)?.emoji || "🍽️";
     const cuisineName = selectedCuisine ? selectedCuisine.charAt(0).toUpperCase() + selectedCuisine.slice(1) : "Cuisine";
     
-    const foodEmojis = ['🍕', '🍔', '🍜', '🍣', '🥗', '🍝', '🌮', '🍲', '🥘', '🍱', '🥙', '🌯', '🍛', '🥟', '🍳'];
+    const foodEmojis = ['🍕', '🍔', '🍜', '🍣', '🥗', '🍝', '🌮', '🍲', '🥘', '🍱', '🥙', '🌯', '🍛', '🥟', '🍳', '🍰', '🧁', '🍪', '🥐', '🥞', '🧇', '🍗', '🍖', '🥓', '🌭', '🥪', '🥨', '🧀', '🥚', '🍤', '🦐', '🦞', '🦀', '🐟', '🥑', '🍅', '🥒', '🌶️', '🫒', '🥕', '🌽', '🥦', '🥬', '🫑', '🍄', '🧄', '🧅', '🍓', '🫐', '🍇', '🍈', '🍉', '🍊', '🍋', '🍌', '🥭', '🍍', '🥝', '🍑', '🍒', '🥥', '🌰', '🥜'];
     
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 flex items-center justify-center relative overflow-hidden">
         {/* Animated Food Background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {foodEmojis.map((emoji, index) => (
-            <div
-              key={index}
-              className="absolute text-2xl opacity-20 animate-float-random"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${3 + Math.random() * 2}s`
-              }}
-            >
-              {emoji}
-            </div>
-          ))}
+          {Array.from({ length: 50 }, (_, index) => {
+            const emoji = foodEmojis[Math.floor(Math.random() * foodEmojis.length)];
+            return (
+              <div
+                key={index}
+                className="absolute text-2xl opacity-20 animate-float-random"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                  animationDelay: `${Math.random() * 5}s`,
+                  animationDuration: `${3 + Math.random() * 4}s`
+                }}
+              >
+                {emoji}
+              </div>
+            );
+          })}
         </div>
         
         <div className="text-center relative z-10">
@@ -482,7 +485,7 @@ export default function Home() {
               AI has analyzed {restaurants.length} {selectedCuisine} restaurants based on your preferences
             </p>
             
-            <HighTechWheel
+            <WheelOfNames
               restaurants={restaurants}
               onSpinComplete={handleSpinComplete}
               isSpinning={isSpinning}
