@@ -268,7 +268,19 @@ export function HighTechWheel({
           )}
         </div>
 
-        {isAnimating ? (
+        {wheelRestaurants.length === 0 ? (
+          <TechCard variant="glass" className="px-8 py-6">
+            <div className="flex items-center gap-3">
+              <div className="w-6 h-6 bg-orange-500 rounded-full animate-pulse" />
+              <span className="text-slate-700 font-mono text-lg">Loading restaurants...</span>
+              <div className="flex gap-1">
+                <div className="w-2 h-2 bg-orange-500 rounded-full animate-bounce" />
+                <div className="w-2 h-2 bg-orange-500 rounded-full animate-bounce delay-75" />
+                <div className="w-2 h-2 bg-orange-500 rounded-full animate-bounce delay-150" />
+              </div>
+            </div>
+          </TechCard>
+        ) : isAnimating ? (
           <TechCard variant="glass" className="px-6 py-4">
             <div className="flex items-center gap-3">
               <Zap className="w-5 h-5 text-orange-500 animate-pulse" />

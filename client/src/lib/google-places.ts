@@ -368,25 +368,35 @@ export class GooglePlacesService {
   }
 
   checkCuisineKeywords(restaurantText: string, cuisine: string): boolean {
+    const text = restaurantText.toLowerCase();
+    
     const cuisineKeywords = {
-      'italian': ['pizza', 'pasta', 'trattoria', 'pizzeria', 'italian'],
-      'chinese': ['chinese', 'dim sum', 'noodles', 'wonton', 'congee'],
-      'mexican': ['taco', 'burrito', 'mexican', 'quesadilla', 'nachos'],
-      'japanese': ['sushi', 'ramen', 'japanese', 'tempura', 'yakitori'],
-      'indian': ['curry', 'indian', 'tandoori', 'biryani', 'naan'],
-      'thai': ['thai', 'pad thai', 'curry', 'tom yum'],
-      'french': ['bistro', 'french', 'croissant', 'baguette'],
-      'american': ['burger', 'steakhouse', 'diner', 'bbq', 'grill'],
-      'korean': ['korean', 'bbq', 'kimchi', 'bulgogi'],
-      'vietnamese': ['pho', 'vietnamese', 'banh mi'],
-      'greek': ['greek', 'gyro', 'souvlaki', 'mediterranean'],
-      'spanish': ['tapas', 'paella', 'spanish'],
-      'lebanese': ['lebanese', 'shawarma', 'hummus', 'falafel'],
-      'turkish': ['turkish', 'kebab', 'doner']
+      'italian': ['pizza', 'pasta', 'trattoria', 'pizzeria', 'italian', 'ristorante', 'osteria', 'capocaccia', 'mercatto', 'diplomatico', 'paisano', 'scaddabush', 'fusaro'],
+      'chinese': ['chinese', 'dim sum', 'noodles', 'wonton', 'congee', 'wok', 'szechuan', 'cantonese', 'mandarin', 'dragon', 'pearl'],
+      'mexican': ['taco', 'burrito', 'mexican', 'quesadilla', 'nachos', 'salsa', 'cantina', 'casa', 'el', 'la'],
+      'japanese': ['sushi', 'ramen', 'japanese', 'tempura', 'yakitori', 'teriyaki', 'bento', 'miso', 'katsu'],
+      'indian': ['curry', 'indian', 'tandoori', 'biryani', 'naan', 'masala', 'tikka', 'samosa', 'dal'],
+      'thai': ['thai', 'pad thai', 'curry', 'tom yum', 'basil', 'lemongrass', 'coconut'],
+      'french': ['bistro', 'french', 'croissant', 'baguette', 'cafe', 'brasserie', 'chez'],
+      'american': ['burger', 'steakhouse', 'diner', 'bbq', 'grill', 'wings', 'fries'],
+      'korean': ['korean', 'bbq', 'kimchi', 'bulgogi', 'seoul', 'gangnam'],
+      'vietnamese': ['pho', 'vietnamese', 'banh mi', 'spring roll', 'saigon'],
+      'greek': ['greek', 'gyro', 'souvlaki', 'mediterranean', 'zeus', 'apollo'],
+      'spanish': ['tapas', 'paella', 'spanish', 'flamenco', 'sangria'],
+      'lebanese': ['lebanese', 'shawarma', 'hummus', 'falafel', 'cedar', 'olive'],
+      'turkish': ['turkish', 'kebab', 'doner', 'istanbul', 'anatolia']
     };
 
     const keywords = cuisineKeywords[cuisine as keyof typeof cuisineKeywords] || [cuisine];
-    return keywords.some(keyword => restaurantText.includes(keyword));
+    
+    // Check if any keyword matches
+    const hasKeyword = keywords.some(keyword => text.includes(keyword));
+    
+    // Also check restaurant types for cuisine indicators
+    const restaurantTypes = text.split(' ').join('').toLowerCase();
+    const typeMatch = keywords.some(keyword => restaurantTypes.includes(keyword.replace(/\s/g, '')));
+    
+    return hasKeyword || typeMatch;
   }
 
   intelligentRestaurantFilter(restaurants: Restaurant[]): Restaurant[] {

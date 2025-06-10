@@ -92,24 +92,38 @@ export default function Home() {
         return;
       }
       
-      // Verify cuisine matching
+      // Enhanced cuisine matching with comprehensive keyword checking
       const matchingRestaurants = foundRestaurants.filter(restaurant => {
         const restaurantText = restaurant.name.toLowerCase();
-        const hasKeyword = restaurantText.includes(cuisine) || 
-                          (cuisine === 'mexican' && (restaurantText.includes('taco') || restaurantText.includes('burrito') || restaurantText.includes('salsa'))) ||
-                          (cuisine === 'italian' && (restaurantText.includes('pizza') || restaurantText.includes('pasta'))) ||
-                          (cuisine === 'chinese' && (restaurantText.includes('chinese') || restaurantText.includes('noodle'))) ||
-                          (cuisine === 'japanese' && (restaurantText.includes('sushi') || restaurantText.includes('ramen'))) ||
-                          (cuisine === 'indian' && (restaurantText.includes('curry') || restaurantText.includes('tandoori'))) ||
-                          (cuisine === 'thai' && restaurantText.includes('thai')) ||
-                          (cuisine === 'french' && (restaurantText.includes('french') || restaurantText.includes('bistro'))) ||
-                          (cuisine === 'spanish' && (restaurantText.includes('spanish') || restaurantText.includes('tapas')));
+        const restaurantTypes = restaurant.types?.join(' ').toLowerCase() || '';
+        const fullText = `${restaurantText} ${restaurantTypes}`;
         
-        console.log(`🔍 Checking ${restaurant.name}: ${hasKeyword ? '✅' : '❌'}`);
+        const cuisineKeywords = {
+          'italian': ['pizza', 'pasta', 'trattoria', 'pizzeria', 'italian', 'ristorante', 'osteria', 'capocaccia', 'mercatto', 'diplomatico', 'paisano', 'scaddabush', 'fusaro'],
+          'chinese': ['chinese', 'dim sum', 'noodles', 'wonton', 'congee', 'wok', 'szechuan', 'cantonese', 'mandarin', 'dragon', 'pearl'],
+          'mexican': ['taco', 'burrito', 'mexican', 'quesadilla', 'nachos', 'salsa', 'cantina', 'casa', 'el', 'la'],
+          'japanese': ['sushi', 'ramen', 'japanese', 'tempura', 'yakitori', 'teriyaki', 'bento', 'miso', 'katsu'],
+          'indian': ['curry', 'indian', 'tandoori', 'biryani', 'naan', 'masala', 'tikka', 'samosa', 'dal'],
+          'thai': ['thai', 'pad thai', 'curry', 'tom yum', 'basil', 'lemongrass'],
+          'french': ['bistro', 'french', 'croissant', 'baguette', 'cafe', 'brasserie', 'chez'],
+          'american': ['burger', 'steakhouse', 'diner', 'bbq', 'grill', 'wings', 'fries'],
+          'korean': ['korean', 'bbq', 'kimchi', 'bulgogi'],
+          'vietnamese': ['pho', 'vietnamese', 'banh mi'],
+          'greek': ['greek', 'gyro', 'souvlaki', 'mediterranean'],
+          'spanish': ['tapas', 'paella', 'spanish'],
+          'lebanese': ['lebanese', 'shawarma', 'hummus', 'falafel'],
+          'turkish': ['turkish', 'kebab', 'doner']
+        };
+        
+        const keywords = cuisineKeywords[cuisine as keyof typeof cuisineKeywords] || [cuisine];
+        const hasKeyword = keywords.some(keyword => fullText.includes(keyword));
+        
+        console.log(`🔍 Checking ${restaurant.name}: ${hasKeyword ? '✅' : '❌'} (matched: ${keywords.filter(k => fullText.includes(k)).join(', ') || 'none'})`);
         return hasKeyword;
       });
       
-      const finalRestaurants = matchingRestaurants.length > 0 ? matchingRestaurants : foundRestaurants.slice(0, 8);
+      // Always use AI-filtered results if available, otherwise use matching restaurants
+      const finalRestaurants = foundRestaurants.length > 0 ? foundRestaurants.slice(0, 8) : matchingRestaurants;
       
       console.log("✅ Final restaurant selection:", {
         original: foundRestaurants.length,
@@ -398,6 +412,12 @@ export default function Home() {
 
   // Restaurant Spinning Wheel
   if (currentState === "restaurant-spinning") {
+    console.log("🎯 Restaurant Spinning State:", {
+      restaurantCount: restaurants.length,
+      selectedCuisine: selectedCuisine,
+      restaurants: restaurants.map(r => r.name)
+    });
+
     return (
       <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid">
         <div className="max-w-6xl mx-auto px-6 pt-16">
@@ -481,21 +501,19 @@ export default function Home() {
   // No Matches
   if (currentState === "no-matches") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 flex items-center justify-center">
-        <div className="max-w-md mx-auto text-center p-8">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mb-6 shadow-2xl">
-            <div className="text-white text-4xl transform rotate-12">
-              🥄
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid flex items-center justify-center">
+        <div className="max-w-lg mx-auto text-center p-8">
+          <TechCard variant="glass" className="p-12">
+            <div className="flex justify-center mb-8">
+              <Logo size="xl" showText={false} variant="glow" />
             </div>
-            <div className="text-white text-4xl -ml-3 transform -rotate-12">
-              🥄
-            </div>
-          </div>
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">No Restaurants Found</h2>
-          <p className="text-gray-600 mb-8">
-            We couldn't find any restaurants matching your preferences. Try adjusting your location or expanding your search radius.
-          </p>
-          <div className="space-y-4">
+            
+            <h2 className="text-3xl font-bold text-slate-800 mb-6">No Restaurants Found</h2>
+            <p className="text-slate-600 mb-8 leading-relaxed">
+              We couldn't find any {selectedCuisine} restaurants matching your preferences. Try expanding your search area or selecting a different cuisine type.
+            </p>
+            
+            <div className="space-y-4">
             <Button
               onClick={handleEditPreferences}
               className="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-8 py-3 text-lg font-semibold rounded-xl"
@@ -509,7 +527,8 @@ export default function Home() {
             >
               Start Over
             </Button>
-          </div>
+            </div>
+          </TechCard>
         </div>
       </div>
     );
