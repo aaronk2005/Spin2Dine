@@ -39,16 +39,15 @@ export function WheelOfNames({
     try {
       const wheelData = {
         title: title,
-        entries: restaurants.map(restaurant => ({
-          text: restaurant.name,
-          weight: 1
-        })),
+        entries: restaurants.map(restaurant => restaurant.name),
         config: {
-          theme: "modern",
-          colorScheme: "purple-blue",
-          showTitle: true,
-          animationDuration: 4000,
-          autoRemoveWinner: false
+          duringSpinSound: 'ticking-sound',
+          afterSpinSound: 'winner-sound',
+          colors: ['#3B82F6', '#8B5CF6', '#06B6D4', '#10B981', '#F59E0B', '#EF4444'],
+          textColor: '#FFFFFF',
+          centerImageUrl: '',
+          animateWinner: true,
+          launchConfetti: true
         }
       };
 
@@ -56,22 +55,20 @@ export function WheelOfNames({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${API_KEY}`
+          'X-API-Key': API_KEY
         },
         body: JSON.stringify(wheelData)
       });
 
       if (response.ok) {
         const result = await response.json();
-        setWheelId(result.id);
+        setWheelId(result.wheel.id);
       } else {
         console.error('Failed to create wheel:', response.statusText);
-        // Fallback to local wheel
         setWheelId('fallback');
       }
     } catch (error) {
       console.error('Error creating wheel:', error);
-      // Fallback to local wheel
       setWheelId('fallback');
     } finally {
       setIsCreating(false);
@@ -84,7 +81,6 @@ export function WheelOfNames({
     onSpinStart();
 
     if (wheelId === 'fallback') {
-      // Fallback local spin logic
       setTimeout(() => {
         const randomIndex = Math.floor(Math.random() * restaurants.length);
         onSpinComplete(restaurants[randomIndex]);
@@ -96,24 +92,23 @@ export function WheelOfNames({
       const response = await fetch(`${API_BASE}/wheels/${wheelId}/spin`, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${API_KEY}`
+          'Content-Type': 'application/json',
+          'X-API-Key': API_KEY
         }
       });
 
       if (response.ok) {
         const result = await response.json();
-        const winnerText = result.winner?.text || '';
+        const winnerText = result.winner || '';
         
-        // Find the restaurant that matches the winner
         const winningRestaurant = restaurants.find(r => r.name === winnerText);
         
         if (winningRestaurant) {
           setTimeout(() => {
             onSpinComplete(winningRestaurant);
-          }, 4000); // Match animation duration
+          }, 4000);
         }
       } else {
-        // Fallback to random selection
         const randomIndex = Math.floor(Math.random() * restaurants.length);
         setTimeout(() => {
           onSpinComplete(restaurants[randomIndex]);
@@ -121,7 +116,6 @@ export function WheelOfNames({
       }
     } catch (error) {
       console.error('Error spinning wheel:', error);
-      // Fallback to random selection
       const randomIndex = Math.floor(Math.random() * restaurants.length);
       setTimeout(() => {
         onSpinComplete(restaurants[randomIndex]);

@@ -108,6 +108,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Places Autocomplete API
+  app.get("/api/places/autocomplete", async (req, res) => {
+    try {
+      const { input } = req.query;
+      const apiKey = process.env.GOOGLE_PLACES_API_KEY || process.env.VITE_GOOGLE_PLACES_API_KEY;
+      
+      if (!apiKey) {
+        return res.status(500).json({ error: "Google Places API key not configured" });
+      }
+
+      if (!input || typeof input !== 'string') {
+        return res.status(400).json({ error: "Input is required" });
+      }
+
+      const url = new URL("https://maps.googleapis.com/maps/api/place/autocomplete/json");
+      url.searchParams.append("input", input);
+      url.searchParams.append("types", "address");
+      url.searchParams.append("key", apiKey);
+
+      const response = await fetch(url.toString());
+      const data = await response.json();
+      
+      res.json(data);
+    } catch (error) {
+      console.error("Autocomplete error:", error);
+      res.status(500).json({ error: "Failed to get autocomplete suggestions" });
+    }
+  });
+
+  // Place Details API
+  app.get("/api/places/details", async (req, res) => {
+    try {
+      const { placeid } = req.query;
+      const apiKey = process.env.GOOGLE_PLACES_API_KEY || process.env.VITE_GOOGLE_PLACES_API_KEY;
+      
+      if (!apiKey) {
+        return res.status(500).json({ error: "Google Places API key not configured" });
+      }
+
+      if (!placeid || typeof placeid !== 'string') {
+        return res.status(400).json({ error: "Place ID is required" });
+      }
+
+      const url = new URL("https://maps.googleapis.com/maps/api/place/details/json");
+      url.searchParams.append("place_id", placeid);
+      url.searchParams.append("fields", "geometry,formatted_address");
+      url.searchParams.append("key", apiKey);
+
+      const response = await fetch(url.toString());
+      const data = await response.json();
+      
+      res.json(data);
+    } catch (error) {
+      console.error("Place details error:", error);
+      res.status(500).json({ error: "Failed to get place details" });
+    }
+  });
+
   // User preferences endpoints
   app.get("/api/preferences/:userId", async (req, res) => {
     try {

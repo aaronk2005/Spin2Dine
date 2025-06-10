@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
+import { AddressAutocomplete } from "@/components/address-autocomplete";
 import { useGeolocation } from "@/hooks/use-geolocation";
 import { useGooglePlaces } from "@/hooks/use-google-places";
 import type { UserPreferences, PriceOption, DietaryOption } from "@/types/restaurant";
@@ -227,19 +228,19 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                     Your Location
                   </Label>
                   <div className="space-y-4">
-                    <Input
-                      id="location"
+                    <AddressAutocomplete
                       value={preferences.location}
-                      onChange={(e) => handleLocationChange(e.target.value)}
+                      onChange={handleLocationChange}
+                      onSelect={handleAddressSelect}
                       placeholder="Enter your address, city, or zip code"
-                      className="text-lg py-4 px-6 border-2 border-orange-200 focus:border-orange-500 rounded-xl"
+                      className="text-lg py-4 px-6 border-2 border-blue-200 focus:border-purple-500 rounded-xl"
                     />
                     <Button
                       type="button"
                       variant="outline"
                       onClick={handleUseCurrentLocation}
                       disabled={geoLoading}
-                      className="w-full border-orange-300 text-orange-700 hover:bg-orange-50 py-3 text-lg font-semibold rounded-xl"
+                      className="w-full border-blue-300 text-blue-700 hover:bg-blue-50 py-3 text-lg font-semibold rounded-xl"
                     >
                       {geoLoading ? "Getting location..." : "📍 Use Current Location"}
                     </Button>
