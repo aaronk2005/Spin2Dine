@@ -318,7 +318,6 @@ export default function Home() {
     return (
       <RestaurantLoading 
         onComplete={() => setCurrentState("restaurant-spinning")}
-        selectedCuisine={selectedCuisine || "cuisine"}
       />
     );
   }
