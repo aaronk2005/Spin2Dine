@@ -123,31 +123,42 @@ export function CanvasSpinningWheel({
   }, [wheelItems, rotation, selectedIndex, colors]);
 
   const drawPointer = (ctx: CanvasRenderingContext2D, centerX: number, centerY: number) => {
-    const pointerLength = 40;
+    const pointerLength = 50;
+    const pointerWidth = 20;
     
     ctx.save();
-    ctx.translate(centerX, centerY - 10);
+    ctx.translate(centerX, centerY);
     
     // Pointer shadow
-    ctx.shadowColor = 'rgba(0,0,0,0.3)';
-    ctx.shadowBlur = 5;
-    ctx.shadowOffsetY = 2;
+    ctx.shadowColor = 'rgba(0,0,0,0.4)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 3;
     
-    // Pointer shape
+    // Pointer shape pointing downward to wheel
     ctx.beginPath();
-    ctx.moveTo(0, -pointerLength);
-    ctx.lineTo(-15, -10);
-    ctx.lineTo(15, -10);
+    ctx.moveTo(0, -pointerLength - 30); // Point at top
+    ctx.lineTo(-pointerWidth, -30); // Left base
+    ctx.lineTo(pointerWidth, -30); // Right base
     ctx.closePath();
     
     // Gradient fill
-    const gradient = ctx.createLinearGradient(0, -pointerLength, 0, -10);
+    const gradient = ctx.createLinearGradient(0, -pointerLength - 30, 0, -30);
     gradient.addColorStop(0, '#EF4444');
+    gradient.addColorStop(0.5, '#F87171');
     gradient.addColorStop(1, '#DC2626');
     ctx.fillStyle = gradient;
     ctx.fill();
     
     // Pointer border
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    
+    // Add a small circle at the base
+    ctx.beginPath();
+    ctx.arc(0, -30, 8, 0, 2 * Math.PI);
+    ctx.fillStyle = '#1F2937';
+    ctx.fill();
     ctx.strokeStyle = '#FFFFFF';
     ctx.lineWidth = 2;
     ctx.stroke();
@@ -168,10 +179,16 @@ export function CanvasSpinningWheel({
     const spins = Math.random() * (maxSpins - minSpins) + minSpins;
     const finalRotation = rotation + spins * 2 * Math.PI;
 
-    // Calculate which segment will be selected
-    const normalizedRotation = finalRotation % (2 * Math.PI);
+    // Calculate which segment the pointer lands on
     const anglePerSegment = (2 * Math.PI) / wheelItems.length;
-    const selectedIdx = Math.floor((2 * Math.PI - normalizedRotation) / anglePerSegment) % wheelItems.length;
+    
+    // Normalize the final rotation
+    const normalizedRotation = ((finalRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    
+    // The pointer points straight up (0 degrees), so we calculate from there
+    // We need to account for the wheel's rotation and find which segment is at the top
+    const segmentAtPointer = Math.floor((2 * Math.PI - normalizedRotation) / anglePerSegment);
+    const selectedIdx = (segmentAtPointer % wheelItems.length + wheelItems.length) % wheelItems.length;
 
     // Animate the wheel
     const startTime = Date.now();
