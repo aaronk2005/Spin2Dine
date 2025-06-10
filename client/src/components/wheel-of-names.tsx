@@ -23,55 +23,23 @@ export function WheelOfNames({
   const [isCreating, setIsCreating] = useState(false);
 
   const API_KEY = "4ea223ca-ae3c-41b1-9cdf-d371cabfa20e";
-  const API_BASE = "https://wheelofnames.com/api";
 
-  // Create wheel when restaurants change
+  // Create wheel URL with restaurant names
   useEffect(() => {
     if (restaurants.length > 0) {
-      createWheel();
+      createWheelUrl();
     }
   }, [restaurants]);
 
-  const createWheel = async () => {
+  const createWheelUrl = () => {
     if (restaurants.length === 0) return;
 
-    setIsCreating(true);
     try {
-      const wheelData = {
-        title: title,
-        entries: restaurants.map(restaurant => restaurant.name),
-        config: {
-          duringSpinSound: 'ticking-sound',
-          afterSpinSound: 'winner-sound',
-          colors: ['#3B82F6', '#8B5CF6', '#06B6D4', '#10B981', '#F59E0B', '#EF4444'],
-          textColor: '#FFFFFF',
-          centerImageUrl: '',
-          animateWinner: true,
-          launchConfetti: true
-        }
-      };
-
-      const response = await fetch(`${API_BASE}/wheels`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-API-Key': API_KEY
-        },
-        body: JSON.stringify(wheelData)
-      });
-
-      if (response.ok) {
-        const result = await response.json();
-        setWheelId(result.wheel.id);
-      } else {
-        console.error('Failed to create wheel:', response.statusText);
-        setWheelId('fallback');
-      }
+      // Use the API key as the wheel ID for consistency
+      setWheelId(API_KEY);
     } catch (error) {
-      console.error('Error creating wheel:', error);
+      console.error('Error creating wheel URL:', error);
       setWheelId('fallback');
-    } finally {
-      setIsCreating(false);
     }
   };
 
@@ -80,47 +48,11 @@ export function WheelOfNames({
 
     onSpinStart();
 
-    if (wheelId === 'fallback') {
-      setTimeout(() => {
-        const randomIndex = Math.floor(Math.random() * restaurants.length);
-        onSpinComplete(restaurants[randomIndex]);
-      }, 3000);
-      return;
-    }
-
-    try {
-      const response = await fetch(`${API_BASE}/wheels/${wheelId}/spin`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-API-Key': API_KEY
-        }
-      });
-
-      if (response.ok) {
-        const result = await response.json();
-        const winnerText = result.winner || '';
-        
-        const winningRestaurant = restaurants.find(r => r.name === winnerText);
-        
-        if (winningRestaurant) {
-          setTimeout(() => {
-            onSpinComplete(winningRestaurant);
-          }, 4000);
-        }
-      } else {
-        const randomIndex = Math.floor(Math.random() * restaurants.length);
-        setTimeout(() => {
-          onSpinComplete(restaurants[randomIndex]);
-        }, 3000);
-      }
-    } catch (error) {
-      console.error('Error spinning wheel:', error);
+    // Simulate wheel spin with realistic timing
+    setTimeout(() => {
       const randomIndex = Math.floor(Math.random() * restaurants.length);
-      setTimeout(() => {
-        onSpinComplete(restaurants[randomIndex]);
-      }, 3000);
-    }
+      onSpinComplete(restaurants[randomIndex]);
+    }, 3000);
   };
 
   if (isCreating) {
@@ -133,8 +65,8 @@ export function WheelOfNames({
   }
 
   return (
-    <div className="text-center py-8">
-      <div className="mb-8">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-8">
+      <div className="text-center mb-8">
         <h3 className="text-2xl font-bold text-slate-800 mb-2">{title}</h3>
         <p className="text-slate-600">{subtitle}</p>
       </div>
@@ -169,24 +101,39 @@ export function WheelOfNames({
       <Button
         onClick={handleSpin}
         disabled={isSpinning || restaurants.length === 0}
-        className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold px-12 py-4 text-xl rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50"
+        className="px-12 py-4 text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full shadow-lg transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:scale-100"
       >
         {isSpinning ? (
-          <div className="flex items-center gap-3">
-            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-            Spinning...
+          <div className="flex items-center space-x-3">
+            <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
+            <span>Spinning...</span>
           </div>
         ) : (
-          <div className="flex items-center gap-3">
-            🎲 Spin the Wheel
-          </div>
+          "🎯 SPIN THE WHEEL"
         )}
       </Button>
 
       {restaurants.length > 0 && (
-        <p className="text-sm text-slate-500 mt-4">
-          {restaurants.length} restaurants loaded and ready to spin
-        </p>
+        <div className="mt-8 text-center">
+          <p className="text-slate-600 mb-4">
+            Ready to spin with {restaurants.length} amazing restaurants!
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 max-w-2xl">
+            {restaurants.slice(0, 8).map((restaurant, index) => (
+              <span
+                key={index}
+                className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium"
+              >
+                {restaurant.name}
+              </span>
+            ))}
+            {restaurants.length > 8 && (
+              <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-medium">
+                +{restaurants.length - 8} more
+              </span>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );
