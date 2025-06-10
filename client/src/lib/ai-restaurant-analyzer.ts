@@ -73,14 +73,23 @@ export class AIRestaurantAnalyzer {
       // First filter by cuisine type to ensure accuracy
       const cuisineFiltered = this.filterByCuisineType(restaurants, preferences.cuisineType);
       
-      if (cuisineFiltered.length === 0) {
-        console.warn(`No restaurants found for cuisine type: ${preferences.cuisineType}, using fallback`);
-        return this.fallbackAnalysis(restaurants, preferences);
+      // If we have fewer than 4 cuisine-specific restaurants, supplement with general restaurants
+      let finalRestaurants = cuisineFiltered;
+      if (cuisineFiltered.length < 4) {
+        console.log(`Only ${cuisineFiltered.length} cuisine-specific restaurants found, supplementing with general results`);
+        
+        // Add non-cuisine specific restaurants to reach at least 8 total
+        const remainingRestaurants = restaurants.filter(r => !cuisineFiltered.includes(r));
+        const supplementary = remainingRestaurants
+          .sort((a, b) => (b.rating || 0) - (a.rating || 0))
+          .slice(0, Math.max(4 - cuisineFiltered.length, 4));
+        
+        finalRestaurants = [...cuisineFiltered, ...supplementary];
       }
 
-      console.log(`Filtered ${restaurants.length} restaurants to ${cuisineFiltered.length} for cuisine: ${preferences.cuisineType}`);
+      console.log(`Using ${finalRestaurants.length} restaurants (${cuisineFiltered.length} cuisine-specific + ${finalRestaurants.length - cuisineFiltered.length} general)`);
 
-      const analysisPrompt = this.buildAnalysisPrompt(cuisineFiltered, preferences);
+      const analysisPrompt = this.buildAnalysisPrompt(finalRestaurants, preferences);
       
       const response = await fetch(`${this.baseUrl}/ai/analyze-restaurants`, {
         method: 'POST',
@@ -88,7 +97,7 @@ export class AIRestaurantAnalyzer {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          restaurants: cuisineFiltered.map((r: Restaurant, index: number) => ({
+          restaurants: finalRestaurants.map((r: Restaurant, index: number) => ({
             id: index,
             name: r.name,
             types: r.types?.join(", ") || "restaurant",
@@ -107,7 +116,7 @@ export class AIRestaurantAnalyzer {
       }
 
       const analysis = await response.json();
-      return this.processAIAnalysis(cuisineFiltered, analysis);
+      return this.processAIAnalysis(finalRestaurants, analysis);
     } catch (error) {
       console.error("AI analysis failed, falling back to cuisine-specific matching:", error);
       return this.fallbackAnalysis(restaurants, preferences);
@@ -283,7 +292,17 @@ Return JSON in this exact format:
   private fallbackAnalysis(restaurants: Restaurant[], preferences: UserPreferences): Restaurant[] {
     // Apply cuisine filtering even in fallback
     const cuisineFiltered = this.filterByCuisineType(restaurants, preferences.cuisineType);
-    const restaurantsToAnalyze = cuisineFiltered.length > 0 ? cuisineFiltered : restaurants;
+    
+    // Ensure we have at least 4 restaurants by supplementing if needed
+    let restaurantsToAnalyze = cuisineFiltered;
+    if (cuisineFiltered.length < 4) {
+      const remainingRestaurants = restaurants.filter(r => !cuisineFiltered.includes(r));
+      const supplementary = remainingRestaurants
+        .sort((a, b) => (b.rating || 0) - (a.rating || 0))
+        .slice(0, Math.max(4 - cuisineFiltered.length, 4));
+      
+      restaurantsToAnalyze = [...cuisineFiltered, ...supplementary];
+    }
     
     return restaurantsToAnalyze
       .map(restaurant => ({
@@ -295,7 +314,7 @@ Return JSON in this exact format:
         isAIAnalyzed: false
       }))
       .sort((a, b) => (b.aiScore || 0) - (a.aiScore || 0))
-      .slice(0, 8);
+      .slice(0, Math.max(restaurantsToAnalyze.length, 4));
   }
 
   private calculateBasicScore(restaurant: Restaurant, preferences: UserPreferences): number {
