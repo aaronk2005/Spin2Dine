@@ -66,12 +66,10 @@ export function RestaurantResults({
 
   const handleWebsiteClick = (e: React.MouseEvent, website: string) => {
     e.stopPropagation();
-    soundEffects.playClickSound();
     window.open(website, '_blank', 'noopener,noreferrer');
   };
 
   const handleAlternativeClick = async (restaurant: Restaurant) => {
-    soundEffects.playClickSound();
     onSpinComplete(restaurant);
     
     await saveSpinHistory.mutateAsync({

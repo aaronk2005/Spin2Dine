@@ -89,7 +89,7 @@ export default function Home() {
           'indian': ['curry', 'indian', 'tandoori', 'biryani', 'naan', 'masala', 'tikka', 'samosa', 'dal'],
           'thai': ['thai', 'pad thai', 'curry', 'tom yum', 'basil', 'lemongrass'],
           'french': ['bistro', 'french', 'croissant', 'baguette', 'cafe', 'brasserie', 'chez'],
-          'american': ['burger', 'steakhouse', 'diner', 'bbq', 'grill', 'wings', 'fries'],
+          'american': ['burger', 'steakhouse', 'diner', 'bbq', 'grill', 'wings', 'fries', 'american', 'bar', 'pub', 'sports', 'classic', 'comfort', 'southern', 'western', 'homestyle', 'tavern', 'gladiator', 'restaurant', 'food'],
           'korean': ['korean', 'bbq', 'kimchi', 'bulgogi'],
           'vietnamese': ['pho', 'vietnamese', 'banh mi'],
           'greek': ['greek', 'gyro', 'souvlaki', 'mediterranean'],
@@ -470,7 +470,7 @@ export default function Home() {
   // No Matches
   if (currentState === "no-matches") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
         <div className="max-w-lg mx-auto text-center p-8">
           <TechCard variant="glass" className="p-12">
             <div className="flex justify-center mb-8">
