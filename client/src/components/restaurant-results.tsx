@@ -50,7 +50,33 @@ export function RestaurantResults({
     }
   };
 
+  const alternativeMessages = [
+    "Great choice for next time!",
+    "Adding to your must-try list!",
+    "Perfect backup plan!",
+    "Another excellent option!",
+    "Smart alternative pick!",
+    "This one's calling your name!",
+    "Solid choice for later!",
+    "Future dining adventure!",
+    "Bookmark this gem!",
+    "Next visit sorted!"
+  ];
+
   const handleAlternativeClick = async (restaurant: Restaurant) => {
+    // Show a random encouraging message
+    const randomMessage = alternativeMessages[Math.floor(Math.random() * alternativeMessages.length)];
+    
+    // Create a temporary toast-like notification
+    const notification = document.createElement('div');
+    notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-bounce';
+    notification.textContent = randomMessage;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      notification.remove();
+    }, 2000);
+    
     onSpinComplete(restaurant);
     
     await saveSpinHistory.mutateAsync({
@@ -186,7 +212,7 @@ export function RestaurantResults({
                 <div>
                   <div className="flex items-center mb-4">
                     <Badge className="bg-gradient-to-r from-orange-500 to-red-600 text-white mr-3 px-4 py-2 text-lg font-bold">
-                      🏆 Winner!
+                      🎯 Your Match!
                     </Badge>
                     {selectedRestaurant.types && (
                       <Badge className="bg-orange-100 text-orange-800 border border-orange-200">
