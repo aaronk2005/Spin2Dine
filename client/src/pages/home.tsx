@@ -317,7 +317,8 @@ export default function Home() {
   if (currentState === "loading") {
     return (
       <RestaurantLoading 
-        onComplete={() => setCurrentState("restaurant-spinning")} 
+        onComplete={() => setCurrentState("restaurant-spinning")}
+        selectedCuisine={selectedCuisine || "cuisine"}
       />
     );
   }
