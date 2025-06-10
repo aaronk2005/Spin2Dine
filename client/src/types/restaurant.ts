@@ -71,6 +71,7 @@ export type AppState =
   | "preferences" 
   | "cuisine-spinning" 
   | "cuisine-selected" 
+  | "loading"
   | "restaurant-loading" 
   | "restaurant-spinning" 
   | "results" 

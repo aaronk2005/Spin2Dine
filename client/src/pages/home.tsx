@@ -51,9 +51,9 @@ export default function Home() {
   const handleCuisineSelected = async (selectedItem: Restaurant) => {
     const cuisine = selectedItem.name.toLowerCase();
     setSelectedCuisine(cuisine);
-    setCurrentState("cuisine-selected");
+    setCurrentState("loading");
     
-    // Start loading restaurants immediately while showing popup
+    // Start loading restaurants immediately
     loadRestaurants(cuisine);
   };
 
@@ -311,6 +311,15 @@ export default function Home() {
   // Preferences Form
   if (currentState === "preferences") {
     return <PreferencesForm onComplete={handlePreferencesComplete} />;
+  }
+
+  // Loading State
+  if (currentState === "loading") {
+    return (
+      <RestaurantLoading 
+        onComplete={() => setCurrentState("restaurant-spinning")} 
+      />
+    );
   }
 
   // Cuisine Spinning Wheel
