@@ -106,21 +106,23 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
           </p>
         </motion.div>
 
-        {/* Progress Bar */}
-        <div className="mb-8">
-          <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+        {/* Loading Dots */}
+        <div className="flex justify-center space-x-2 mb-8">
+          {[0, 1, 2].map((i) => (
             <motion.div
-              className="h-full bg-gradient-to-r from-orange-500 to-red-600 rounded-full"
-              initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.3 }}
+              key={i}
+              className="w-3 h-3 bg-orange-500 rounded-full"
+              animate={{ 
+                scale: [1, 1.2, 1],
+                opacity: [0.7, 1, 0.7]
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                delay: i * 0.2
+              }}
             />
-          </div>
-          <div className="flex justify-between mt-2 text-sm text-gray-500 dark:text-gray-400">
-            <span>0%</span>
-            <span>{Math.round(progress)}%</span>
-            <span>100%</span>
-          </div>
+          ))}
         </div>
 
         {/* Current Step */}
@@ -151,16 +153,13 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
         {/* Food Jokes */}
         <motion.div
           className="mb-8 p-6 bg-white/50 dark:bg-gray-800/50 rounded-xl backdrop-blur-sm border border-orange-200 dark:border-orange-800 max-w-md mx-auto"
-          key={currentJoke}
+          key={`joke-${currentJoke}`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
           <div className="text-center">
-            <p className="text-lg font-semibold text-orange-600 dark:text-orange-400 mb-2">
-              🍴 Food Joke #{currentJoke + 1}
-            </p>
-            <p className="text-gray-700 dark:text-gray-300 italic">
+            <p className="text-gray-700 dark:text-gray-300 italic text-lg">
               {foodJokes[currentJoke]}
             </p>
           </div>
@@ -170,7 +169,7 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
         <div className="relative h-20 overflow-hidden">
           {["🍕", "🍔", "🍜", "🥗", "🍝", "🌮", "🍣", "🥘"].map((emoji, index) => (
             <motion.div
-              key={index}
+              key={`floating-${emoji}-${index}`}
               className="absolute text-2xl"
               initial={{ 
                 x: Math.random() * 300,
