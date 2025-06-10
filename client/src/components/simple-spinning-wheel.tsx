@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
 import type { Restaurant } from "@/types/restaurant";
-
 
 interface SimpleSpinningWheelProps {
   restaurants: Restaurant[];
@@ -15,191 +15,197 @@ export function SimpleSpinningWheel({
   isSpinning,
   onSpinStart,
 }: SimpleSpinningWheelProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [rotation, setRotation] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [wheelId, setWheelId] = useState<string | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
 
-  // Use up to 8 restaurants for optimal display
-  const wheelRestaurants = restaurants.slice(0, 8);
+  const API_KEY = "48ca8373-b677-4724-bf1f-5d86c843d0c5";
+  const API_BASE = "http://localhost:8080/v1";
 
-  // Colors for wheel segments
-  const colors = [
-    '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4',
-    '#FFEAA7', '#DDA0DD', '#98D8C8', '#F7DC6F'
-  ];
+  // Create wheel when restaurants change
+  useEffect(() => {
+    if (restaurants.length > 0) {
+      createWheel();
+    }
+  }, [restaurants]);
 
-  const drawWheel = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+  const createWheel = async () => {
+    if (restaurants.length === 0) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    setIsCreating(true);
+    try {
+      const headers = { 
+        Authorization: `Bearer ${API_KEY}`,
+        'Content-Type': 'application/json'
+      };
 
-    const centerX = canvas.width / 2;
-    const centerY = canvas.height / 2;
-    const radius = Math.min(centerX, centerY) - 20;
+      const wheelData = {
+        title: "Choose Your Option",
+        segments: restaurants.map(restaurant => ({
+          text: restaurant.name,
+          color: getRandomColor()
+        })),
+        config: {
+          spinDuration: 3000,
+          animationType: 'ease-out',
+          showPointer: true
+        }
+      };
 
-    // Clear canvas
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const response = await fetch(`${API_BASE}/wheel/create`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(wheelData)
+      });
 
-    if (wheelRestaurants.length === 0) {
-      ctx.fillStyle = '#666';
-      ctx.font = '16px Arial';
-      ctx.textAlign = 'center';
-      ctx.fillText('No restaurants available', centerX, centerY);
+      if (response.ok) {
+        const result = await response.json();
+        setWheelId(result.wheelId || 'fallback');
+      } else {
+        console.error('Failed to create wheel:', response.statusText);
+        setWheelId('fallback');
+      }
+    } catch (error) {
+      console.error('Error creating wheel:', error);
+      setWheelId('fallback');
+    } finally {
+      setIsCreating(false);
+    }
+  };
+
+  const getRandomColor = () => {
+    const colors = ['#3B82F6', '#8B5CF6', '#06B6D4', '#10B981', '#F59E0B', '#EF4444'];
+    return colors[Math.floor(Math.random() * colors.length)];
+  };
+
+  const handleSpin = async () => {
+    if (!wheelId || restaurants.length === 0) return;
+
+    onSpinStart();
+
+    if (wheelId === 'fallback') {
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * restaurants.length);
+        onSpinComplete(restaurants[randomIndex]);
+      }, 3000);
       return;
     }
 
-    const segmentAngle = (2 * Math.PI) / wheelRestaurants.length;
+    try {
+      const headers = { 
+        Authorization: `Bearer ${API_KEY}`,
+        'Content-Type': 'application/json'
+      };
 
-    // Draw segments
-    wheelRestaurants.forEach((restaurant, index) => {
-      const startAngle = index * segmentAngle + rotation;
-      const endAngle = (index + 1) * segmentAngle + rotation;
+      const response = await fetch(`${API_BASE}/wheel/${wheelId}/spin`, {
+        method: 'POST',
+        headers
+      });
 
-      // Draw segment
-      ctx.beginPath();
-      ctx.moveTo(centerX, centerY);
-      ctx.arc(centerX, centerY, radius, startAngle, endAngle);
-      ctx.closePath();
-      ctx.fillStyle = colors[index % colors.length];
-      ctx.fill();
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // Draw text
-      ctx.save();
-      ctx.translate(centerX, centerY);
-      ctx.rotate(startAngle + segmentAngle / 2);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 14px Arial';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      
-      const text = restaurant.name.length > 15 ? 
-        restaurant.name.substring(0, 15) + '...' : 
-        restaurant.name;
-      
-      ctx.fillText(text, radius * 0.7, 0);
-      ctx.restore();
-    });
-
-    // Draw center circle
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, 20, 0, 2 * Math.PI);
-    ctx.fillStyle = '#fff';
-    ctx.fill();
-    ctx.strokeStyle = '#ccc';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Draw pointer
-    ctx.beginPath();
-    ctx.moveTo(centerX, 10);
-    ctx.lineTo(centerX - 15, 40);
-    ctx.lineTo(centerX + 15, 40);
-    ctx.closePath();
-    ctx.fillStyle = '#ff4444';
-    ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  }, [wheelRestaurants, rotation]);
-
-  const spin = () => {
-    if (isAnimating || wheelRestaurants.length === 0) return;
-
-    onSpinStart();
-    setIsAnimating(true);
-
-    const spins = 5 + Math.random() * 5; // 5-10 full rotations
-    const finalAngle = Math.random() * 2 * Math.PI;
-    const totalRotation = spins * 2 * Math.PI + finalAngle;
-
-    let startTime = Date.now();
-    const duration = 3000; // 3 seconds
-
-    const animate = () => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      
-      // Ease out animation
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      const currentRotation = totalRotation * easeOut;
-      
-      setRotation(currentRotation);
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
+      if (response.ok) {
+        const result = await response.json();
+        const winnerText = result.winner || result.selectedSegment;
+        
+        const winningRestaurant = restaurants.find(r => r.name === winnerText);
+        
+        if (winningRestaurant) {
+          setTimeout(() => {
+            onSpinComplete(winningRestaurant);
+          }, 3000);
+        } else {
+          const randomIndex = Math.floor(Math.random() * restaurants.length);
+          setTimeout(() => {
+            onSpinComplete(restaurants[randomIndex]);
+          }, 3000);
+        }
       } else {
-        // Animation complete - determine winner
-        setIsAnimating(false);
-        
-        const normalizedRotation = (currentRotation % (2 * Math.PI));
-        const segmentAngle = (2 * Math.PI) / wheelRestaurants.length;
-        const winnerIndex = Math.floor((2 * Math.PI - normalizedRotation + segmentAngle / 2) / segmentAngle) % wheelRestaurants.length;
-        
+        const randomIndex = Math.floor(Math.random() * restaurants.length);
         setTimeout(() => {
-          onSpinComplete(wheelRestaurants[winnerIndex]);
-        }, 500);
+          onSpinComplete(restaurants[randomIndex]);
+        }, 3000);
       }
-    };
-
-    animate();
+    } catch (error) {
+      console.error('Error spinning wheel:', error);
+      const randomIndex = Math.floor(Math.random() * restaurants.length);
+      setTimeout(() => {
+        onSpinComplete(restaurants[randomIndex]);
+      }, 3000);
+    }
   };
 
-  useEffect(() => {
-    drawWheel();
-  }, [drawWheel]);
+  if (isCreating) {
+    return (
+      <div className="text-center py-12">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+        <p className="text-slate-600">Creating your wheel...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col items-center space-y-6">
       {/* Restaurant count */}
       <div className="text-center">
         <p className="text-sm text-gray-600 mb-2">
-          {wheelRestaurants.length} restaurant{wheelRestaurants.length !== 1 ? 's' : ''} available
+          {restaurants.length} option{restaurants.length !== 1 ? 's' : ''} available
         </p>
         <div className="flex flex-wrap justify-center gap-2 max-w-md">
-          {wheelRestaurants.map((restaurant, index) => (
+          {restaurants.slice(0, 8).map((restaurant, index) => (
             <span
-              key={restaurant.place_id}
-              className="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-600"
+              key={restaurant.place_id || index}
+              className="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-600"
             >
               {restaurant.name.length > 12 ? restaurant.name.slice(0, 12) + '...' : restaurant.name}
             </span>
           ))}
+          {restaurants.length > 8 && (
+            <span className="text-xs px-2 py-1 rounded-full bg-purple-100 text-purple-600">
+              +{restaurants.length - 8} more
+            </span>
+          )}
         </div>
       </div>
 
       {/* Wheel */}
       <div className="relative">
-        <canvas
-          ref={canvasRef}
-          width={400}
-          height={400}
-          className="rounded-full shadow-xl cursor-pointer border-4 border-white"
-          onClick={spin}
-        />
-        {!isAnimating && wheelRestaurants.length > 0 && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="bg-black bg-opacity-50 text-white px-4 py-2 rounded-full text-sm">
-              Click to spin!
+        {wheelId && wheelId !== 'fallback' ? (
+          <iframe
+            src={`${API_BASE}/wheel/${wheelId}/embed`}
+            width="400"
+            height="400"
+            className="rounded-full shadow-xl border-4 border-blue-200"
+            style={{ border: 'none' }}
+          />
+        ) : (
+          <div className="w-96 h-96 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-xl border-4 border-white cursor-pointer" onClick={handleSpin}>
+            <div className="text-white text-center">
+              <div className="text-5xl mb-4">🎯</div>
+              <div className="text-lg font-bold">
+                {restaurants.length} Options Ready
+              </div>
+              <div className="text-sm mt-2 opacity-80">
+                Click to spin!
+              </div>
             </div>
           </div>
         )}
       </div>
 
-      {/* Status */}
-      <div className="text-center">
-        {isAnimating ? (
-          <p className="text-lg font-medium text-orange-600">Spinning...</p>
-        ) : wheelRestaurants.length === 0 ? (
-          <p className="text-lg text-gray-500">No restaurants to display</p>
-        ) : (
-          <p className="text-lg font-medium text-gray-700">Ready to spin!</p>
-        )}
-      </div>
+      {wheelId && wheelId !== 'fallback' && (
+        <Button
+          onClick={handleSpin}
+          disabled={isSpinning || restaurants.length === 0}
+          className="px-8 py-3 text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full shadow-lg transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:scale-100"
+        >
+          {isSpinning ? (
+            <div className="flex items-center space-x-2">
+              <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
+              <span>Spinning...</span>
+            </div>
+          ) : (
+            "🎯 SPIN"
+          )}
+        </Button>
+      )}
     </div>
   );
 }
