@@ -188,31 +188,31 @@ export function RestaurantResults({
 
               <div className="space-y-4 mb-8">
                 <div className="flex items-center text-gray-700">
-                  <span className="text-orange-500 w-6 mr-4 text-lg">📍</span>
+                  <span className="text-blue-500 w-6 mr-4 text-lg">📍</span>
                   <span className="text-lg">{selectedRestaurant.vicinity || selectedRestaurant.formatted_address}</span>
                 </div>
                 
                 {selectedRestaurant.formatted_phone_number && (
                   <div className="flex items-center text-gray-700">
-                    <span className="text-orange-500 w-6 mr-4 text-lg">📞</span>
+                    <span className="text-purple-500 w-6 mr-4 text-lg">📞</span>
                     <span className="text-lg">{selectedRestaurant.formatted_phone_number}</span>
                   </div>
                 )}
 
                 <div className="flex items-center text-gray-700">
-                  <span className="text-orange-500 w-6 mr-4 text-lg">💰</span>
+                  <span className="text-blue-500 w-6 mr-4 text-lg">💰</span>
                   <span className="text-lg">{getPriceDisplay(selectedRestaurant.price_level)}</span>
                 </div>
 
                 {formatDistance(selectedRestaurant) && (
                   <div className="flex items-center text-gray-700">
-                    <span className="text-orange-500 w-6 mr-4 text-lg">📏</span>
+                    <span className="text-purple-500 w-6 mr-4 text-lg">📏</span>
                     <span className="text-lg">{formatDistance(selectedRestaurant)}</span>
                   </div>
                 )}
 
                 <div className="flex items-center">
-                  <span className="text-orange-500 w-6 mr-4 text-lg">🕒</span>
+                  <span className="text-blue-500 w-6 mr-4 text-lg">🕒</span>
                   <Badge className={`${getOpenStatus(selectedRestaurant).className} px-3 py-1 text-sm font-medium`}>
                     {getOpenStatus(selectedRestaurant).text}
                   </Badge>
@@ -222,7 +222,7 @@ export function RestaurantResults({
               <div className="flex flex-wrap gap-4">
                 <Button
                   onClick={handleGetDirections}
-                  className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg"
+                  className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg"
                 >
                   🗺️ Get Directions
                 </Button>
@@ -352,14 +352,14 @@ export function RestaurantResults({
           <div className="flex flex-wrap justify-center gap-4">
             <Button
               onClick={onSpinAgain}
-              className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
             >
               🎲 Spin Again
             </Button>
             <Button
               variant="outline"
               onClick={onEditPreferences}
-              className="border-2 border-orange-200 hover:border-orange-500 hover:bg-orange-50 font-bold text-lg px-8 py-4 rounded-xl"
+              className="border-2 border-blue-200 hover:border-purple-500 hover:bg-blue-50 font-bold text-lg px-8 py-4 rounded-xl"
             >
               ⚙️ Edit Preferences
             </Button>
@@ -372,13 +372,7 @@ export function RestaurantResults({
             </Button>
           </div>
           
-          <Button 
-            variant="ghost" 
-            onClick={handleShare} 
-            className="text-gray-600 hover:text-gray-800 hover:bg-gray-100"
-          >
-            📤 Share this result
-          </Button>
+
         </div>
       </div>
     </div>

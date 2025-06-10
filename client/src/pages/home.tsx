@@ -112,11 +112,9 @@ export default function Home() {
       const finalRestaurants = matchingRestaurants.length >= 3 ? matchingRestaurants.slice(0, 12) : foundRestaurants.slice(0, 12);
       
       setRestaurants(finalRestaurants);
-      console.log("Restaurants loaded for wheel:", finalRestaurants.length, finalRestaurants);
       
       // Show popup for minimum 3 seconds, then move to restaurant wheel when ready
       setTimeout(() => {
-        console.log("Moving to restaurant wheel with restaurants:", finalRestaurants);
         setCurrentState("restaurant-spinning");
       }, 3000);
     } catch (error) {
@@ -129,8 +127,6 @@ export default function Home() {
   };
 
   const handleSpinComplete = async (restaurant: Restaurant) => {
-    console.log("Spin completed, selected restaurant:", restaurant);
-    
     // Immediately set the selected restaurant and transition to results
     setSelectedRestaurant(restaurant);
     setIsSpinning(false);
@@ -143,7 +139,6 @@ export default function Home() {
         selectedRestaurant: restaurant,
         preferences: preferences!,
       });
-      console.log("Spin history saved successfully");
     } catch (error) {
       console.error("Error saving spin history:", error);
     }
