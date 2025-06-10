@@ -384,45 +384,57 @@ export default function Home() {
     );
   }
 
-  // Enhanced Cuisine Selected Popup
+  // Simplified Cuisine Selected Popup with Food Animation
   if (currentState === "cuisine-selected") {
     const cuisineEmoji = cuisineOptions.find(c => c.id === selectedCuisine)?.emoji || "🍽️";
     const cuisineName = selectedCuisine ? selectedCuisine.charAt(0).toUpperCase() + selectedCuisine.slice(1) : "Cuisine";
     
+    const foodEmojis = ['🍕', '🍔', '🍜', '🍣', '🥗', '🍝', '🌮', '🍲', '🥘', '🍱', '🥙', '🌯', '🍛', '🥟', '🍳'];
+    
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
-        <div className="text-center">
-          <TechCard variant="gradient" className="p-16 max-w-2xl mx-auto relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-orange-500/10 animate-pulse"></div>
-            <div className="relative space-y-8">
-              <div className="relative">
-                <div className="text-9xl animate-bounce filter drop-shadow-2xl">
-                  {cuisineEmoji}
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-600 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 flex items-center justify-center relative overflow-hidden">
+        {/* Animated Food Background */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {foodEmojis.map((emoji, index) => (
+            <div
+              key={index}
+              className="absolute text-2xl opacity-20 animate-float-random"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 3}s`,
+                animationDuration: `${3 + Math.random() * 2}s`
+              }}
+            >
+              {emoji}
+            </div>
+          ))}
+        </div>
+        
+        <div className="text-center relative z-10">
+          <TechCard variant="gradient" className="p-12 max-w-xl mx-auto">
+            <div className="space-y-6">
+              <div className="text-8xl animate-bounce filter drop-shadow-lg">
+                {cuisineEmoji}
               </div>
               
-              <div className="space-y-4">
-                <h2 className="text-5xl font-bold text-slate-800 leading-tight">
-                  Jackpot!
+              <div className="space-y-3">
+                <h2 className="text-4xl font-bold text-slate-800">
+                  Perfect Choice!
                 </h2>
-                <div className="text-3xl font-semibold">
-                  You landed on <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-orange-600 bg-clip-text text-transparent animate-pulse">{cuisineName}</span>!
+                <div className="text-2xl font-semibold">
+                  You landed on <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">{cuisineName}</span>!
                 </div>
               </div>
               
               <div className="space-y-4">
-                <p className="text-xl text-slate-600 font-medium">
-                  🔍 Scanning nearby restaurants...
-                </p>
-                <p className="text-lg text-slate-500">
-                  🤖 AI analyzing perfect matches...
+                <p className="text-lg text-slate-600">
+                  Finding the best restaurants for you...
                 </p>
                 
-                <div className="flex justify-center space-x-2 mt-6">
-                  <div className="w-3 h-3 bg-blue-500 rounded-full animate-bounce"></div>
-                  <div className="w-3 h-3 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                  <div className="w-3 h-3 bg-orange-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                {/* Simple Progress Bar */}
+                <div className="w-full bg-slate-200 rounded-full h-3">
+                  <div className="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full animate-pulse" style={{ width: '60%' }}></div>
                 </div>
               </div>
             </div>

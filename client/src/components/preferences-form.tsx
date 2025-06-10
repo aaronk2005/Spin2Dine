@@ -245,7 +245,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                     </Button>
                     {coordinates && (
                       <p className="text-green-600 font-medium text-center">
-                        ✓ Location detected: {coordinates.lat.toFixed(4)}, {coordinates.lng.toFixed(4)}
+                        ✓ Location detected successfully
                       </p>
                     )}
                   </div>
