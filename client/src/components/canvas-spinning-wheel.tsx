@@ -195,10 +195,21 @@ export function CanvasSpinningWheel({
     // Normalize the final rotation
     const normalizedRotation = ((finalRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
     
-    // Since segments start from top (-π/2) and pointer points up, calculate correctly
-    const adjustedRotation = normalizedRotation + Math.PI / 2;
-    const normalizedAdjusted = ((adjustedRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-    const selectedIdx = Math.floor(normalizedAdjusted / anglePerSegment) % wheelItems.length;
+    // Calculate which segment the pointer (at top) is pointing to
+    // The wheel rotates clockwise, segments are drawn starting from top going clockwise
+    // We need to find which segment is at the 12 o'clock position after rotation
+    const adjustedRotation = (2 * Math.PI - normalizedRotation) % (2 * Math.PI);
+    const selectedIdx = Math.floor(adjustedRotation / anglePerSegment) % wheelItems.length;
+    
+    console.log('Wheel Debug:', {
+      finalRotation: finalRotation,
+      normalizedRotation: normalizedRotation,
+      adjustedRotation: adjustedRotation,
+      anglePerSegment: anglePerSegment,
+      selectedIdx: selectedIdx,
+      totalSegments: wheelItems.length,
+      selectedItem: wheelItems[selectedIdx]?.name || wheelItems[selectedIdx]
+    });
 
     // Animate the wheel
     const startTime = Date.now();
