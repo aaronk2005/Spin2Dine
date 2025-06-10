@@ -72,30 +72,17 @@ export function WheelOfNames({
       </div>
 
       <div className="mb-8">
-        {wheelId && wheelId !== 'fallback' ? (
-          <div className="relative">
-            <iframe
-              src={`https://wheelofnames.com/${wheelId}`}
-              width="600"
-              height="600"
-              className="mx-auto rounded-lg shadow-2xl border-4 border-gradient-to-r from-blue-400 to-purple-600"
-              style={{ border: '4px solid transparent', background: 'linear-gradient(white, white) padding-box, linear-gradient(45deg, #3B82F6, #8B5CF6) border-box' }}
-              allow="autoplay; encrypted-media"
-            />
-          </div>
-        ) : (
-          <div className="w-96 h-96 mx-auto bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-2xl border-4 border-white">
-            <div className="text-white text-center">
-              <div className="text-6xl mb-4">🎰</div>
-              <div className="text-xl font-bold">
-                {restaurants.length} Restaurants Ready
-              </div>
-              <div className="text-sm mt-2 opacity-80">
-                Click spin to begin!
-              </div>
+        <div className="w-96 h-96 mx-auto bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-2xl border-4 border-white">
+          <div className="text-white text-center">
+            <div className="text-6xl mb-4">🎰</div>
+            <div className="text-xl font-bold">
+              {restaurants.length} Restaurants Ready
+            </div>
+            <div className="text-sm mt-2 opacity-80">
+              Ready for API integration
             </div>
           </div>
-        )}
+        </div>
       </div>
 
       <Button
