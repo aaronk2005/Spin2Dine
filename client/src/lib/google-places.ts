@@ -35,28 +35,46 @@ export class GooglePlacesService {
       const baseRadius = preferences.radius * 1609.34; // Convert miles to meters
       const location = `${lat},${lng}`;
 
-      // Strategy 1: Cuisine-specific search first (if cuisine is selected)
+      // Strategy 1: Cuisine-specific search with multiple keywords
       if (preferences.cuisines.length > 0 && preferences.cuisineType) {
         const primaryCuisine = preferences.cuisineType.toLowerCase();
         
-        try {
-          const cuisineParams = new URLSearchParams({
-            location,
-            radius: baseRadius.toString(),
-            type: "restaurant",
-            keyword: primaryCuisine
-          });
-          
-          console.log("Searching for cuisine:", primaryCuisine, "with params:", cuisineParams.toString());
-          
-          const cuisineResponse = await fetch(`${this.baseUrl}/places/search?${cuisineParams}`);
-          const cuisineData = await cuisineResponse.json();
-          if (cuisineData.results) {
-            allResults.push(...cuisineData.results);
-            console.log("Found", cuisineData.results.length, "restaurants for", primaryCuisine);
+        const cuisineKeywords = {
+          'italian': ['italian', 'pizza', 'pasta'],
+          'chinese': ['chinese', 'dim sum', 'wok'],
+          'mexican': ['mexican', 'taco', 'burrito'],
+          'japanese': ['japanese', 'sushi', 'ramen'],
+          'indian': ['indian', 'curry', 'tandoori'],
+          'thai': ['thai', 'pad thai'],
+          'french': ['french', 'bistro'],
+          'american': ['american', 'burger', 'steakhouse'],
+          'korean': ['korean', 'bbq'],
+          'vietnamese': ['vietnamese', 'pho'],
+          'greek': ['greek', 'gyro', 'mediterranean'],
+          'spanish': ['spanish', 'tapas'],
+          'lebanese': ['lebanese', 'shawarma'],
+          'turkish': ['turkish', 'kebab']
+        };
+        
+        const keywords = cuisineKeywords[primaryCuisine as keyof typeof cuisineKeywords] || [primaryCuisine];
+        
+        for (const keyword of keywords.slice(0, 2)) {
+          try {
+            const cuisineParams = new URLSearchParams({
+              location,
+              radius: baseRadius.toString(),
+              type: "restaurant",
+              keyword: keyword
+            });
+            
+            const cuisineResponse = await fetch(`${this.baseUrl}/places/search?${cuisineParams}`);
+            const cuisineData = await cuisineResponse.json();
+            if (cuisineData.results) {
+              allResults.push(...cuisineData.results);
+            }
+          } catch (error) {
+            console.warn(`Search for ${keyword} failed:`, error);
           }
-        } catch (error) {
-          console.warn("Cuisine-specific search failed:", error);
         }
       }
 
@@ -183,9 +201,7 @@ export class GooglePlacesService {
               const targetCuisine = preferences.cuisineType?.toLowerCase() || preferences.cuisines[0].toLowerCase();
               const restaurantText = (restaurant.name + ' ' + (restaurant.types?.join(' ') || '')).toLowerCase();
               
-              console.log("Checking cuisine match for:", restaurant.name, "target:", targetCuisine);
-              matchesCuisine = this.checkCuisineKeywords(restaurantText, targetCuisine) || 
-                             restaurantText.includes(targetCuisine);
+              matchesCuisine = this.checkCuisineKeywords(restaurantText, targetCuisine);
             }
             
             return (hasValidType || hasRestaurantName) && !hasInvalidType && !isNonFoodBusiness && hasGoodRating && isOperational && matchesCuisine;

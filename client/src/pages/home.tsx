@@ -104,8 +104,8 @@ export default function Home() {
         return hasKeyword;
       });
       
-      // Always use AI-filtered results if available, otherwise use matching restaurants
-      const finalRestaurants = foundRestaurants.length > 0 ? foundRestaurants.slice(0, 8) : matchingRestaurants;
+      // Prioritize cuisine-matched restaurants for accuracy
+      const finalRestaurants = matchingRestaurants.length >= 3 ? matchingRestaurants.slice(0, 8) : foundRestaurants.slice(0, 8);
       
       setRestaurants(finalRestaurants);
       
