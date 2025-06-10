@@ -63,9 +63,9 @@ export function WheelOfNames({
 
       if (response.ok) {
         const result = await response.json();
-        setWheelId(result.wheelId || 'fallback');
+        setWheelId(result.wheelId || result.id || 'fallback');
       } else {
-        console.error('Failed to create wheel:', response.statusText);
+        console.error('Failed to create wheel:', response.status, response.statusText);
         setWheelId('fallback');
       }
     } catch (error) {
