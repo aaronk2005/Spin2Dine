@@ -4,7 +4,7 @@ import { Logo } from "@/components/ui/logo";
 import { PageHeader } from "@/components/ui/page-header";
 import { TechCard } from "@/components/ui/tech-card";
 import { PreferencesForm } from "@/components/preferences-form";
-import { ReferenceWheel } from "@/components/reference-wheel";
+import { HighTechWheel } from "@/components/high-tech-wheel";
 import { RestaurantResults } from "@/components/restaurant-results";
 import { RestaurantLoading } from "@/components/restaurant-loading";
 import { useGooglePlaces } from "@/hooks/use-google-places";
@@ -52,32 +52,75 @@ export default function Home() {
     setSelectedCuisine(cuisine);
     setCurrentState("restaurant-loading");
     
-    if (!preferences) return;
+    if (!preferences) {
+      console.error("No preferences found");
+      setCurrentState("no-matches");
+      return;
+    }
     
     try {
-      // Update preferences with selected cuisine
-      const updatedPreferences = {
+      // Enhanced preference mapping with explicit cuisine type
+      const updatedPreferences: UserPreferences = {
         ...preferences,
         cuisines: [cuisine],
         cuisineType: cuisine
       };
       
-      console.log("Searching for cuisine:", cuisine, "with updated preferences:", updatedPreferences);
+      console.log("🎯 Cuisine Selection:", {
+        selected: cuisine,
+        preferences: updatedPreferences,
+        timestamp: new Date().toISOString()
+      });
       
-      // Search for restaurants based on preferences and selected cuisine
+      // Search for restaurants with enhanced error handling
       const foundRestaurants = await searchRestaurants.mutateAsync(updatedPreferences);
       
-      console.log("Found restaurants:", foundRestaurants.length, foundRestaurants);
+      console.log("🍽️ Restaurant Search Results:", {
+        cuisine: cuisine,
+        count: foundRestaurants.length,
+        restaurants: foundRestaurants.map(r => ({
+          name: r.name,
+          rating: r.rating,
+          types: r.types
+        }))
+      });
       
-      if (foundRestaurants.length === 0) {
+      // Enhanced validation
+      if (!foundRestaurants || foundRestaurants.length === 0) {
+        console.warn("⚠️ No restaurants found for cuisine:", cuisine);
         setCurrentState("no-matches");
         return;
       }
       
-      setRestaurants(foundRestaurants);
+      // Verify cuisine matching
+      const matchingRestaurants = foundRestaurants.filter(restaurant => {
+        const restaurantText = restaurant.name.toLowerCase();
+        const hasKeyword = restaurantText.includes(cuisine) || 
+                          (cuisine === 'mexican' && (restaurantText.includes('taco') || restaurantText.includes('burrito') || restaurantText.includes('salsa'))) ||
+                          (cuisine === 'italian' && (restaurantText.includes('pizza') || restaurantText.includes('pasta'))) ||
+                          (cuisine === 'chinese' && (restaurantText.includes('chinese') || restaurantText.includes('noodle'))) ||
+                          (cuisine === 'japanese' && (restaurantText.includes('sushi') || restaurantText.includes('ramen'))) ||
+                          (cuisine === 'indian' && (restaurantText.includes('curry') || restaurantText.includes('tandoori'))) ||
+                          (cuisine === 'thai' && restaurantText.includes('thai')) ||
+                          (cuisine === 'french' && (restaurantText.includes('french') || restaurantText.includes('bistro'))) ||
+                          (cuisine === 'spanish' && (restaurantText.includes('spanish') || restaurantText.includes('tapas')));
+        
+        console.log(`🔍 Checking ${restaurant.name}: ${hasKeyword ? '✅' : '❌'}`);
+        return hasKeyword;
+      });
+      
+      const finalRestaurants = matchingRestaurants.length > 0 ? matchingRestaurants : foundRestaurants.slice(0, 8);
+      
+      console.log("✅ Final restaurant selection:", {
+        original: foundRestaurants.length,
+        filtered: matchingRestaurants.length,
+        final: finalRestaurants.length
+      });
+      
+      setRestaurants(finalRestaurants);
       setCurrentState("restaurant-spinning");
     } catch (error) {
-      console.error("Error searching restaurants:", error);
+      console.error("❌ Error searching restaurants:", error);
       setCurrentState("no-matches");
     }
   };
@@ -317,11 +360,13 @@ export default function Home() {
               The algorithm will analyze thousands of restaurants to find perfect matches for your selected cuisine type
             </p>
             
-            <ReferenceWheel
+            <HighTechWheel
               restaurants={cuisineWheelItems}
               onSpinComplete={handleCuisineSelected}
               isSpinning={isSpinning}
               onSpinStart={handleSpinStart}
+              title="Select Your Cuisine"
+              subtitle="AI will analyze thousands of restaurants to find perfect matches"
             />
             
             <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
@@ -354,30 +399,46 @@ export default function Home() {
   // Restaurant Spinning Wheel
   if (currentState === "restaurant-spinning") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
-        <div className="max-w-6xl mx-auto px-6 pt-12">
-          {/* Header with Smiley Spoon Logo */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mb-6 shadow-2xl">
-              <div className="text-white text-4xl transform rotate-12">
-                🥄
-              </div>
-              <div className="text-white text-4xl -ml-3 transform -rotate-12">
-                🥄
-              </div>
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid">
+        <div className="max-w-6xl mx-auto px-6 pt-16">
+          {/* Enhanced Header */}
+          <div className="text-center mb-16">
+            <div className="flex justify-center mb-8 animate-float">
+              <Logo size="xl" showText={false} variant="glow" />
             </div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent mb-2">
-              {selectedCuisine && `${selectedCuisine.charAt(0).toUpperCase() + selectedCuisine.slice(1)} Restaurants`}
+            
+            <TechCard variant="glass" className="inline-block px-8 py-4 mb-8">
+              <div className="flex items-center gap-3">
+                <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+                <span className="text-slate-700 font-mono text-sm">STEP 2 OF 2</span>
+                <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+              </div>
+            </TechCard>
+            
+            {selectedCuisine && (
+              <TechCard variant="gradient" className="inline-block px-6 py-3 mb-8">
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">{cuisineOptions.find(c => c.name.toLowerCase() === selectedCuisine?.toLowerCase())?.emoji || '🍽️'}</span>
+                  <span className="text-slate-700 font-semibold">{selectedCuisine.charAt(0).toUpperCase() + selectedCuisine.slice(1)} Selected</span>
+                </div>
+              </TechCard>
+            )}
+            
+            <h1 className="text-5xl md:text-6xl font-bold text-slate-800 mb-6 leading-tight">
+              Your Perfect <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Match</span>
             </h1>
-            <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
-              Now let's find the perfect {selectedCuisine} restaurant for you!
+            
+            <p className="text-xl text-slate-600 mb-16 max-w-3xl mx-auto leading-relaxed">
+              AI has analyzed {restaurants.length} {selectedCuisine} restaurants based on your preferences
             </p>
             
-            <ReferenceWheel
+            <HighTechWheel
               restaurants={restaurants}
               onSpinComplete={handleSpinComplete}
               isSpinning={isSpinning}
               onSpinStart={handleSpinStart}
+              title={`${selectedCuisine?.charAt(0).toUpperCase()}${selectedCuisine?.slice(1)} Restaurants`}
+              subtitle={`Discover the perfect ${selectedCuisine} dining experience`}
             />
             
             <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
