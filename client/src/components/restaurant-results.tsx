@@ -41,28 +41,7 @@ export function RestaurantResults({
     }
   };
 
-  const handleCallRestaurant = () => {
-    if (selectedRestaurant.formatted_phone_number) {
-      window.location.href = `tel:${selectedRestaurant.formatted_phone_number}`;
-    } else {
-      alert("Phone number not available for this restaurant.");
-    }
-  };
-
-
-
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: `Check out ${selectedRestaurant.name}`,
-        text: `I found this amazing restaurant: ${selectedRestaurant.name}`,
-        url: window.location.href,
-      });
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      alert("Link copied to clipboard!");
-    }
-  };
+  // Removed call and share functionality for cleaner experience
 
   const handleWebsiteClick = (e: React.MouseEvent, website: string | undefined) => {
     e.stopPropagation();
@@ -246,14 +225,6 @@ export function RestaurantResults({
                   className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg"
                 >
                   🗺️ Get Directions
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={handleCallRestaurant}
-                  disabled={!selectedRestaurant.formatted_phone_number}
-                  className="border-2 border-orange-200 hover:border-orange-500 hover:bg-orange-50 font-bold px-6 py-3 rounded-xl"
-                >
-                  📞 Call Now
                 </Button>
               </div>
             </div>

@@ -159,9 +159,8 @@ export default function Home() {
   };
 
   const handleSpinAgain = () => {
-    setCurrentState("cuisine-spinning");
-    setSelectedCuisine(null);
-    setRestaurants([]);
+    // Go directly to restaurant wheel instead of cuisine selection
+    setCurrentState("restaurant-spinning");
     setSelectedRestaurant(null);
     setIsSpinning(false);
   };
@@ -390,28 +389,50 @@ export default function Home() {
     );
   }
 
-  // Cuisine Selected Popup
+  // Enhanced Cuisine Selected Popup
   if (currentState === "cuisine-selected") {
     const cuisineEmoji = cuisineOptions.find(c => c.id === selectedCuisine)?.emoji || "🍽️";
     const cuisineName = selectedCuisine ? selectedCuisine.charAt(0).toUpperCase() + selectedCuisine.slice(1) : "Cuisine";
     
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
-        <TechCard variant="glass" className="p-12 text-center max-w-md mx-auto">
-          <div className="mb-8">
-            <div className="text-8xl mb-6 animate-bounce">{cuisineEmoji}</div>
-            <h2 className="text-4xl font-black text-slate-800 mb-4">
-              You landed on
-            </h2>
-            <h3 className="text-5xl font-black bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent mb-6">
-              {cuisineName}!
-            </h3>
-            <div className="flex items-center justify-center space-x-2 text-slate-600">
-              <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
-              <span className="text-lg">Preparing your restaurant wheel...</span>
+        <div className="text-center">
+          <TechCard variant="gradient" className="p-16 max-w-2xl mx-auto relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-orange-500/10 animate-pulse"></div>
+            <div className="relative space-y-8">
+              <div className="relative">
+                <div className="text-9xl animate-bounce filter drop-shadow-2xl">
+                  {cuisineEmoji}
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-600 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+              </div>
+              
+              <div className="space-y-4">
+                <h2 className="text-5xl font-bold text-slate-800 leading-tight">
+                  Jackpot!
+                </h2>
+                <div className="text-3xl font-semibold">
+                  You landed on <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-orange-600 bg-clip-text text-transparent animate-pulse">{cuisineName}</span>!
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <p className="text-xl text-slate-600 font-medium">
+                  🔍 Scanning nearby restaurants...
+                </p>
+                <p className="text-lg text-slate-500">
+                  🤖 AI analyzing perfect matches...
+                </p>
+                
+                <div className="flex justify-center space-x-2 mt-6">
+                  <div className="w-3 h-3 bg-blue-500 rounded-full animate-bounce"></div>
+                  <div className="w-3 h-3 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                  <div className="w-3 h-3 bg-orange-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                </div>
+              </div>
             </div>
-          </div>
-        </TechCard>
+          </TechCard>
+        </div>
       </div>
     );
   }
