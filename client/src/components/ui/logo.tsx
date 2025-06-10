@@ -38,30 +38,7 @@ export function Logo({ size = "md", showText = true, variant = "default", classN
   const currentSpoon = spoonSizes[size];
 
   return (
-    <div className={cn("flex items-center gap-3 group", className)}>
-      {/* Smiley face made of spoons - no background */}
-      <div className={cn("relative flex items-center justify-center transition-all duration-300", sizeClasses[size])}>
-        {/* Eyes (spoons upside down) */}
-        <div className={cn(
-          "text-orange-500 absolute transform rotate-180 transition-transform group-hover:scale-110",
-          currentSpoon.eye,
-          currentSpoon.pos.top,
-          currentSpoon.pos.left
-        )}>🥄</div>
-        <div className={cn(
-          "text-orange-500 absolute transform rotate-180 transition-transform group-hover:scale-110",
-          currentSpoon.eye,
-          currentSpoon.pos.top,
-          currentSpoon.pos.right
-        )}>🥄</div>
-        {/* Smile (curved spoon) */}
-        <div className={cn(
-          "text-orange-500 absolute transform rotate-90 transition-transform group-hover:scale-110",
-          currentSpoon.smile,
-          currentSpoon.pos.bottom
-        )}>🥄</div>
-      </div>
-      
+    <div className={cn("flex items-center group", className)}>
       {showText && (
         <span className={cn(
           "font-black transition-all duration-300 group-hover:scale-105",
