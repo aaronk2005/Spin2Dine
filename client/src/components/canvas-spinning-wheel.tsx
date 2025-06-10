@@ -1,0 +1,279 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import type { Restaurant } from "@/types/restaurant";
+
+interface CanvasSpinningWheelProps {
+  restaurants: Restaurant[];
+  onSpinComplete: (restaurant: Restaurant) => void;
+  isSpinning: boolean;
+  onSpinStart: () => void;
+  title?: string;
+  subtitle?: string;
+}
+
+export function CanvasSpinningWheel({
+  restaurants,
+  onSpinComplete,
+  isSpinning,
+  onSpinStart,
+  title = "Spin the Wheel",
+  subtitle = "Discover your perfect choice"
+}: CanvasSpinningWheelProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [rotation, setRotation] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+
+  // Use all restaurants, limit display for readability
+  const wheelItems = restaurants.slice(0, 20);
+
+  // Enhanced color palette for better visuals
+  const colors = [
+    '#3B82F6', '#8B5CF6', '#06B6D4', '#10B981', '#F59E0B', '#EF4444',
+    '#8350E6', '#06B6D4', '#10B981', '#F59E0B', '#EF4444', '#3B82F6',
+    '#EC4899', '#F97316', '#84CC16', '#6366F1', '#14B8A6', '#F43F5E',
+    '#A855F7', '#0EA5E9'
+  ];
+
+  const drawWheel = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const radius = Math.min(centerX, centerY) - 10;
+
+    // Clear canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (wheelItems.length === 0) {
+      ctx.fillStyle = '#64748B';
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('No options available', centerX, centerY);
+      return;
+    }
+
+    const anglePerSegment = (2 * Math.PI) / wheelItems.length;
+
+    // Draw segments
+    wheelItems.forEach((item, index) => {
+      const startAngle = index * anglePerSegment + rotation;
+      const endAngle = (index + 1) * anglePerSegment + rotation;
+
+      // Draw segment
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+      ctx.closePath();
+      
+      // Highlight selected segment
+      if (index === selectedIndex) {
+        ctx.fillStyle = '#FFD700';
+        ctx.shadowColor = '#FFD700';
+        ctx.shadowBlur = 20;
+      } else {
+        ctx.fillStyle = colors[index % colors.length];
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+      }
+      
+      ctx.fill();
+
+      // Add segment border
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Draw text
+      const textAngle = startAngle + anglePerSegment / 2;
+      const textRadius = radius * 0.7;
+      const textX = centerX + Math.cos(textAngle) * textRadius;
+      const textY = centerY + Math.sin(textAngle) * textRadius;
+
+      ctx.save();
+      ctx.translate(textX, textY);
+      ctx.rotate(textAngle + Math.PI / 2);
+      
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 2;
+      
+      const text = item.name.length > 15 ? item.name.slice(0, 15) + '...' : item.name;
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
+    });
+
+    // Draw center circle
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, 30, 0, 2 * Math.PI);
+    ctx.fillStyle = '#1F2937';
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Draw pointer
+    drawPointer(ctx, centerX, centerY);
+  }, [wheelItems, rotation, selectedIndex, colors]);
+
+  const drawPointer = (ctx: CanvasRenderingContext2D, centerX: number, centerY: number) => {
+    const pointerLength = 40;
+    
+    ctx.save();
+    ctx.translate(centerX, centerY - 10);
+    
+    // Pointer shadow
+    ctx.shadowColor = 'rgba(0,0,0,0.3)';
+    ctx.shadowBlur = 5;
+    ctx.shadowOffsetY = 2;
+    
+    // Pointer shape
+    ctx.beginPath();
+    ctx.moveTo(0, -pointerLength);
+    ctx.lineTo(-15, -10);
+    ctx.lineTo(15, -10);
+    ctx.closePath();
+    
+    // Gradient fill
+    const gradient = ctx.createLinearGradient(0, -pointerLength, 0, -10);
+    gradient.addColorStop(0, '#EF4444');
+    gradient.addColorStop(1, '#DC2626');
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    
+    // Pointer border
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    ctx.restore();
+  };
+
+  const spin = () => {
+    if (isAnimating || wheelItems.length === 0) return;
+
+    onSpinStart();
+    setIsAnimating(true);
+    setSelectedIndex(-1);
+
+    // Random spin between 5-10 full rotations plus random angle
+    const minSpins = 5;
+    const maxSpins = 10;
+    const spins = Math.random() * (maxSpins - minSpins) + minSpins;
+    const finalRotation = rotation + spins * 2 * Math.PI;
+
+    // Calculate which segment will be selected
+    const normalizedRotation = finalRotation % (2 * Math.PI);
+    const anglePerSegment = (2 * Math.PI) / wheelItems.length;
+    const selectedIdx = Math.floor((2 * Math.PI - normalizedRotation) / anglePerSegment) % wheelItems.length;
+
+    // Animate the wheel
+    const startTime = Date.now();
+    const duration = 4000; // 4 seconds
+
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      // Easing function for natural deceleration
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const currentRotation = rotation + (finalRotation - rotation) * easeOut;
+      
+      setRotation(currentRotation);
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setSelectedIndex(selectedIdx);
+        setTimeout(() => {
+          setIsAnimating(false);
+          onSpinComplete(wheelItems[selectedIdx]);
+        }, 1000);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  };
+
+  useEffect(() => {
+    drawWheel();
+  }, [drawWheel]);
+
+  return (
+    <div className="flex flex-col items-center justify-center space-y-8">
+      <div className="text-center">
+        <h3 className="text-2xl font-bold text-slate-800 mb-2">{title}</h3>
+        <p className="text-slate-600">{subtitle}</p>
+      </div>
+
+      {/* Restaurant count */}
+      <div className="text-center">
+        <p className="text-sm text-gray-600 mb-4">
+          {restaurants.length} option{restaurants.length !== 1 ? 's' : ''} available
+        </p>
+        <div className="flex flex-wrap justify-center gap-2 max-w-2xl">
+          {restaurants.slice(0, 8).map((restaurant, index) => (
+            <span
+              key={restaurant.place_id || index}
+              className="text-xs px-3 py-1 rounded-full bg-blue-100 text-blue-600 font-medium"
+            >
+              {restaurant.name.length > 12 ? restaurant.name.slice(0, 12) + '...' : restaurant.name}
+            </span>
+          ))}
+          {restaurants.length > 8 && (
+            <span className="text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-600 font-medium">
+              +{restaurants.length - 8} more
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Wheel */}
+      <div className="relative">
+        <canvas
+          ref={canvasRef}
+          width={500}
+          height={500}
+          className="rounded-full shadow-2xl cursor-pointer border-4 border-white"
+          onClick={spin}
+        />
+        {!isAnimating && wheelItems.length > 0 && (
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="bg-black bg-opacity-60 text-white px-6 py-3 rounded-full text-sm font-bold backdrop-blur-sm">
+              Click to spin!
+            </div>
+          </div>
+        )}
+      </div>
+
+      <Button
+        onClick={spin}
+        disabled={isAnimating || wheelItems.length === 0}
+        className="px-12 py-4 text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full shadow-lg transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:scale-100"
+      >
+        {isAnimating ? (
+          <div className="flex items-center space-x-3">
+            <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
+            <span>Spinning...</span>
+          </div>
+        ) : (
+          "🎯 SPIN THE WHEEL"
+        )}
+      </Button>
+
+      {selectedIndex >= 0 && (
+        <div className="text-center animate-bounce">
+          <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-6 py-3 rounded-full text-lg font-bold shadow-lg">
+            🎉 {wheelItems[selectedIndex]?.name}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

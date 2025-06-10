@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { TechCard } from "@/components/ui/tech-card";
 import { PreferencesForm } from "@/components/preferences-form";
 import { HighTechWheel } from "@/components/high-tech-wheel";
-import { WheelOfNames } from "@/components/wheel-of-names";
+import { CanvasSpinningWheel } from "@/components/canvas-spinning-wheel";
 import { RestaurantResults } from "@/components/restaurant-results";
 import { RestaurantLoading } from "@/components/restaurant-loading";
 import { useGooglePlaces } from "@/hooks/use-google-places";
@@ -354,7 +354,7 @@ export default function Home() {
               The algorithm will analyze thousands of restaurants to find perfect matches for your selected cuisine type
             </p>
             
-            <HighTechWheel
+            <CanvasSpinningWheel
               restaurants={cuisineWheelItems}
               onSpinComplete={handleCuisineSelected}
               isSpinning={isSpinning}
@@ -486,7 +486,7 @@ export default function Home() {
               AI has analyzed {restaurants.length} {selectedCuisine} restaurants based on your preferences
             </p>
             
-            <WheelOfNames
+            <CanvasSpinningWheel
               restaurants={restaurants}
               onSpinComplete={handleSpinComplete}
               isSpinning={isSpinning}
