@@ -295,7 +295,7 @@ Return only JSON:
       if (aiData?.[0]?.generated_text) {
         try {
           // Extract JSON from the response
-          const jsonMatch = aiData[0].generated_text.match(/\{.*\}/s);
+          const jsonMatch = aiData[0].generated_text.match(/\{[\s\S]*\}/);
           if (jsonMatch) {
             const aiResult = JSON.parse(jsonMatch[0]);
             return res.json(aiResult);

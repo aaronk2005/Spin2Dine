@@ -108,12 +108,26 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
 
   const { coordinates, loading: geoLoading, getCurrentLocation } = useGeolocation();
   const { geocodeAddress } = useGooglePlaces();
+  const [manualCoordinates, setManualCoordinates] = useState<{ lat: number; lng: number } | null>(null);
 
   const totalSteps = 3;
   const progress = (currentStep / totalSteps) * 100;
 
   const handleLocationChange = (value: string) => {
     setPreferences(prev => ({ ...prev, location: value }));
+  };
+
+  const handleAddressSelect = (place: any) => {
+    if (place?.geometry?.location) {
+      setManualCoordinates({
+        lat: place.geometry.location.lat,
+        lng: place.geometry.location.lng
+      });
+      setPreferences(prev => ({ 
+        ...prev, 
+        location: place.formatted_address || prev.location 
+      }));
+    }
   };
 
   const handleUseCurrentLocation = async () => {
@@ -149,7 +163,10 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
   const handleSubmit = async () => {
     let finalPreferences = { ...preferences };
 
-    if (coordinates && !preferences.location.trim()) {
+    // Use manual coordinates from address selection first, then GPS coordinates
+    if (manualCoordinates) {
+      finalPreferences.coordinates = manualCoordinates;
+    } else if (coordinates && !preferences.location.trim()) {
       finalPreferences.coordinates = coordinates;
     } else if (preferences.location.trim()) {
       try {
@@ -244,7 +261,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                     >
                       {geoLoading ? "Getting location..." : "📍 Use Current Location"}
                     </Button>
-                    {coordinates && (
+                    {(coordinates || manualCoordinates) && (
                       <p className="text-green-600 font-medium text-center">
                         ✓ Location detected successfully
                       </p>
