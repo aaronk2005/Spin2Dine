@@ -42,7 +42,6 @@ export interface UserPreferences {
   cuisines: string[];
   cuisineType?: string;
   priceRanges: number[];
-  dietaryRestrictions: string[];
 }
 
 export interface CuisineOption {

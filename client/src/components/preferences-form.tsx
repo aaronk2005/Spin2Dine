@@ -45,56 +45,7 @@ const priceOptions: PriceOption[] = [
   },
 ];
 
-const dietaryOptions: DietaryOption[] = [
-  {
-    id: "vegetarian",
-    name: "Vegetarian",
-    emoji: "🥬",
-    description: "No meat or fish",
-  },
-  {
-    id: "vegan",
-    name: "Vegan",
-    emoji: "🌱",
-    description: "No animal products",
-  },
-  {
-    id: "gluten-free",
-    name: "Gluten-Free",
-    emoji: "🌾",
-    description: "No wheat, barley, or rye",
-  },
-  {
-    id: "kosher",
-    name: "Kosher",
-    emoji: "✡️",
-    description: "",
-  },
-  {
-    id: "halal",
-    name: "Halal",
-    emoji: "☪️",
-    description: "",
-  },
-  {
-    id: "dairy-free",
-    name: "Dairy-Free",
-    emoji: "🥛",
-    description: "",
-  },
-  {
-    id: "nut-free",
-    name: "Nut-Free",
-    emoji: "🥜",
-    description: "",
-  },
-  {
-    id: "keto",
-    name: "Keto-Friendly",
-    emoji: "🥑",
-    description: "",
-  },
-];
+
 
 export function PreferencesForm({ onComplete }: PreferencesFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
@@ -103,14 +54,13 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
     radius: 10,
     cuisines: [],
     priceRanges: [1, 2],
-    dietaryRestrictions: [],
   });
 
   const { coordinates, loading: geoLoading, getCurrentLocation } = useGeolocation();
   const { geocodeAddress } = useGooglePlaces();
   const [manualCoordinates, setManualCoordinates] = useState<{ lat: number; lng: number } | null>(null);
 
-  const totalSteps = 3;
+  const totalSteps = 2;
   const progress = (currentStep / totalSteps) * 100;
 
   const handleLocationChange = (value: string) => {
@@ -143,14 +93,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
     }));
   };
 
-  const handleDietaryToggle = (dietaryId: string) => {
-    setPreferences(prev => ({
-      ...prev,
-      dietaryRestrictions: prev.dietaryRestrictions.includes(dietaryId)
-        ? prev.dietaryRestrictions.filter(id => id !== dietaryId)
-        : [...prev.dietaryRestrictions, dietaryId],
-    }));
-  };
+
 
   const nextStep = () => {
     setCurrentStep(prev => Math.min(prev + 1, totalSteps));
@@ -186,7 +129,6 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
     switch (currentStep) {
       case 1: return "Where are you located?";
       case 2: return "What's your budget?";
-      case 3: return "Any dietary restrictions?";
       default: return "";
     }
   };
@@ -195,7 +137,6 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
     switch (currentStep) {
       case 1: return preferences.location.trim() || coordinates;
       case 2: return preferences.priceRanges.length > 0;
-      case 3: return true;
       default: return true;
     }
   };
@@ -329,36 +270,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
               </div>
             )}
 
-            {/* Step 3: Dietary Restrictions */}
-            {currentStep === 3 && (
-              <div className="space-y-6">
-                <p className="text-gray-600 text-lg">
-                  Do you have any dietary restrictions? (Optional - select all that apply):
-                </p>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {dietaryOptions.map((option) => (
-                    <Badge
-                      key={option.id}
-                      variant={preferences.dietaryRestrictions.includes(option.id) ? "default" : "outline"}
-                      className={`cursor-pointer p-4 text-lg font-semibold transition-all duration-300 ${
-                        preferences.dietaryRestrictions.includes(option.id)
-                          ? "bg-gradient-to-r from-orange-500 to-red-600 text-white shadow-lg scale-105"
-                          : "border-orange-300 text-orange-700 hover:bg-orange-50"
-                      }`}
-                      onClick={() => handleDietaryToggle(option.id)}
-                    >
-                      <span className="mr-2">{option.emoji}</span>
-                      {option.name}
-                    </Badge>
-                  ))}
-                </div>
-                {preferences.dietaryRestrictions.length === 0 && (
-                  <p className="text-gray-500 text-center mt-6">
-                    No dietary restrictions? That's perfectly fine! We'll show you all available options.
-                  </p>
-                )}
-              </div>
-            )}
+
 
             {/* Navigation Buttons */}
             <div className="flex justify-between mt-12 pt-8 border-t border-gray-200">
