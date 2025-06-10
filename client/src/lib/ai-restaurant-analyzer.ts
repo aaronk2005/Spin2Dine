@@ -70,7 +70,17 @@ export class AIRestaurantAnalyzer {
 
   async analyzeRestaurants(restaurants: Restaurant[], preferences: UserPreferences): Promise<Restaurant[]> {
     try {
-      const analysisPrompt = this.buildAnalysisPrompt(restaurants, preferences);
+      // First filter by cuisine type to ensure accuracy
+      const cuisineFiltered = this.filterByCuisineType(restaurants, preferences.cuisineType);
+      
+      if (cuisineFiltered.length === 0) {
+        console.warn(`No restaurants found for cuisine type: ${preferences.cuisineType}, using fallback`);
+        return this.fallbackAnalysis(restaurants, preferences);
+      }
+
+      console.log(`Filtered ${restaurants.length} restaurants to ${cuisineFiltered.length} for cuisine: ${preferences.cuisineType}`);
+
+      const analysisPrompt = this.buildAnalysisPrompt(cuisineFiltered, preferences);
       
       const response = await fetch(`${this.baseUrl}/ai/analyze-restaurants`, {
         method: 'POST',
@@ -78,7 +88,7 @@ export class AIRestaurantAnalyzer {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          restaurants: restaurants.map((r, index) => ({
+          restaurants: cuisineFiltered.map((r: Restaurant, index: number) => ({
             id: index,
             name: r.name,
             types: r.types?.join(", ") || "restaurant",
@@ -97,9 +107,9 @@ export class AIRestaurantAnalyzer {
       }
 
       const analysis = await response.json();
-      return this.processAIAnalysis(restaurants, analysis);
+      return this.processAIAnalysis(cuisineFiltered, analysis);
     } catch (error) {
-      console.error("AI analysis failed, falling back to basic matching:", error);
+      console.error("AI analysis failed, falling back to cuisine-specific matching:", error);
       return this.fallbackAnalysis(restaurants, preferences);
     }
   }
@@ -217,6 +227,43 @@ Return JSON in this exact format:
     }
 
     return diverse;
+  }
+
+  private filterByCuisineType(restaurants: Restaurant[], cuisineType?: string): Restaurant[] {
+    if (!cuisineType) return restaurants;
+
+    const cuisineKeywords = {
+      'Italian': ['italian', 'pizza', 'pasta', 'pizzeria', 'trattoria', 'osteria', 'ristorante'],
+      'Chinese': ['chinese', 'dim sum', 'wok', 'szechuan', 'cantonese', 'mandarin', 'asian'],
+      'Mexican': ['mexican', 'taco', 'burrito', 'cantina', 'azteca', 'mariachi', 'tex-mex'],
+      'Japanese': ['japanese', 'sushi', 'ramen', 'hibachi', 'tempura', 'yakitori', 'asian'],
+      'Indian': ['indian', 'curry', 'tandoori', 'masala', 'biryani', 'bollywood', 'asian'],
+      'Thai': ['thai', 'pad thai', 'tom yum', 'green curry', 'bangkok', 'asian'],
+      'French': ['french', 'bistro', 'brasserie', 'cafe', 'croissant', 'european'],
+      'American': ['american', 'burger', 'steakhouse', 'bbq', 'diner', 'grill'],
+      'Korean': ['korean', 'bbq', 'kimchi', 'bulgogi', 'seoul', 'asian'],
+      'Vietnamese': ['vietnamese', 'pho', 'banh mi', 'saigon', 'asian'],
+      'Greek': ['greek', 'gyro', 'mediterranean', 'souvlaki', 'athens'],
+      'Spanish': ['spanish', 'tapas', 'paella', 'iberico', 'european'],
+      'Mediterranean': ['mediterranean', 'greek', 'lebanese', 'middle eastern'],
+      'Lebanese': ['lebanese', 'shawarma', 'hummus', 'falafel', 'middle eastern'],
+      'Turkish': ['turkish', 'kebab', 'doner', 'istanbul', 'middle eastern']
+    };
+
+    const keywords = cuisineKeywords[cuisineType as keyof typeof cuisineKeywords] || [cuisineType.toLowerCase()];
+    
+    return restaurants.filter(restaurant => {
+      const name = restaurant.name.toLowerCase();
+      const types = restaurant.types?.join(' ').toLowerCase() || '';
+      const vicinity = restaurant.vicinity?.toLowerCase() || '';
+      
+      // Check if restaurant matches cuisine keywords
+      return keywords.some(keyword => 
+        name.includes(keyword) || 
+        types.includes(keyword) || 
+        vicinity.includes(keyword)
+      );
+    });
   }
 
   private fallbackAnalysis(restaurants: Restaurant[], preferences: UserPreferences): Restaurant[] {
