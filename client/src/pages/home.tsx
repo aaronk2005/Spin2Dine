@@ -404,7 +404,7 @@ export default function Home() {
           {/* Enhanced Header */}
           <div className="text-center mb-16">
             <div className="flex justify-center mb-8 animate-float">
-              <Logo size="xl" showText={false} variant="glow" />
+              <Logo size="xl" showText={true} variant="glow" />
             </div>
             
             <TechCard variant="glass" className="inline-block px-8 py-4 mb-8">
