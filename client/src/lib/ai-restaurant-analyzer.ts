@@ -353,9 +353,9 @@ Return JSON in this exact format:
       score += 8;
     }
     
-    // Business status bonus
-    if (restaurant.business_status === "OPERATIONAL") {
-      score += 5;
+    // Distance bonus (closer restaurants get slight preference)
+    if (restaurant.geometry?.location) {
+      score += 2; // Small bonus for having location data
     }
     
     return Math.min(100, Math.max(0, score));

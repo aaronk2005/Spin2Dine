@@ -112,6 +112,23 @@ export function RestaurantResults({
     return { text: "Hours unknown", className: "text-gray-600 bg-gray-100" };
   };
 
+  const getPriceLevelDescription = (level: number): string => {
+    const descriptions = {
+      1: "Budget-Friendly ($)",
+      2: "Moderate ($$)", 
+      3: "Upscale ($$$)",
+      4: "Fine Dining ($$$$)"
+    };
+    return descriptions[level as keyof typeof descriptions] || "Pricing varies";
+  };
+
+  const getPriceLevelSubtext = (restaurantPriceLevel: number, preferredRanges: number[]): string => {
+    if (preferredRanges.includes(restaurantPriceLevel)) {
+      return "Within your price range";
+    }
+    return "Outside your preferred range";
+  };
+
   const renderStars = (rating?: number) => {
     if (!rating) return null;
     
@@ -252,11 +269,11 @@ export function RestaurantResults({
                 </div>
               )}
               
-              {preferences.priceRanges.length > 0 && (
+              {selectedRestaurant.price_level && (
                 <div className="bg-purple-50 rounded-2xl p-6 text-center border border-purple-200">
                   <span className="text-purple-600 text-4xl mb-4 block">💰</span>
-                  <p className="font-bold text-purple-800 text-lg">Budget Friendly</p>
-                  <p className="text-purple-600">Within your price range</p>
+                  <p className="font-bold text-purple-800 text-lg">{getPriceLevelDescription(selectedRestaurant.price_level)}</p>
+                  <p className="text-purple-600">{getPriceLevelSubtext(selectedRestaurant.price_level, preferences.priceRanges)}</p>
                 </div>
               )}
             </div>
