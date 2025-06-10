@@ -16,6 +16,18 @@ interface LoadingStep {
 export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [currentJoke, setCurrentJoke] = useState(0);
+
+  const foodJokes = [
+    "Why don't restaurants serve breakfast at night? Because it would be dinner-time!",
+    "What do you call a nosy pepper? Jalapeño business!",
+    "Why did the tomato turn red? Because it saw the salad dressing!",
+    "What's a chef's favorite type of music? Wrap music!",
+    "Why don't eggs tell jokes? They'd crack each other up!",
+    "What do you call a sad strawberry? A blueberry!",
+    "Why did the cookie go to the doctor? Because it felt crumbly!",
+    "What's orange and sounds like a parrot? A carrot!"
+  ];
 
   const steps: LoadingStep[] = [
     { icon: MapPin, text: "Finding restaurants near you...", duration: 1500 },
@@ -27,6 +39,11 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
   useEffect(() => {
     const totalDuration = steps.reduce((sum, step) => sum + step.duration, 0);
     let elapsed = 0;
+
+    // Joke rotation every 2 seconds
+    const jokeInterval = setInterval(() => {
+      setCurrentJoke(prev => (prev + 1) % foodJokes.length);
+    }, 2000);
 
     const interval = setInterval(() => {
       elapsed += 50;
@@ -45,11 +62,15 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
 
       if (elapsed >= totalDuration) {
         clearInterval(interval);
+        clearInterval(jokeInterval);
         setTimeout(onComplete, 300);
       }
     }, 50);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      clearInterval(jokeInterval);
+    };
   }, [onComplete]);
 
   return (
@@ -125,6 +146,24 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
           <p className="text-lg font-medium text-gray-700 dark:text-gray-200">
             {steps[currentStep]?.text}
           </p>
+        </motion.div>
+
+        {/* Food Jokes */}
+        <motion.div
+          className="mb-8 p-6 bg-white/50 dark:bg-gray-800/50 rounded-xl backdrop-blur-sm border border-orange-200 dark:border-orange-800 max-w-md mx-auto"
+          key={currentJoke}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="text-center">
+            <p className="text-lg font-semibold text-orange-600 dark:text-orange-400 mb-2">
+              🍴 Food Joke #{currentJoke + 1}
+            </p>
+            <p className="text-gray-700 dark:text-gray-300 italic">
+              {foodJokes[currentJoke]}
+            </p>
+          </div>
         </motion.div>
 
         {/* Floating Food Icons */}

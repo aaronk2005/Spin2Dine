@@ -141,7 +141,6 @@ USER PROFILE:
 - Location: ${preferences.location}
 - Preferred Cuisines: ${preferences.cuisines.join(", ")}
 - Price Ranges: ${preferences.priceRanges.map(p => this.getPriceLevelDescription(p)).join(", ")}
-- Dietary Restrictions: ${preferences.dietaryRestrictions.join(", ") || "None"}
 
 RESTAURANTS TO ANALYZE:
 ${JSON.stringify(restaurantData, null, 2)}
