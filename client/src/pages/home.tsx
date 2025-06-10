@@ -52,11 +52,8 @@ export default function Home() {
     setSelectedCuisine(cuisine);
     setCurrentState("cuisine-selected");
     
-    // Show popup for 2 seconds then start loading
-    setTimeout(() => {
-      setCurrentState("restaurant-loading");
-      loadRestaurants(cuisine);
-    }, 2000);
+    // Start loading restaurants immediately while showing popup
+    loadRestaurants(cuisine);
   };
 
   const loadRestaurants = async (cuisine: string) => {
@@ -115,7 +112,11 @@ export default function Home() {
       const finalRestaurants = matchingRestaurants.length >= 3 ? matchingRestaurants.slice(0, 8) : foundRestaurants.slice(0, 8);
       
       setRestaurants(finalRestaurants);
-      setCurrentState("restaurant-spinning");
+      
+      // Show popup for minimum 3 seconds, then move to restaurant wheel when ready
+      setTimeout(() => {
+        setCurrentState("restaurant-spinning");
+      }, 3000);
     } catch (error) {
       setCurrentState("no-matches");
     }
@@ -175,7 +176,7 @@ export default function Home() {
           {/* Floating Header */}
           <div className="text-center mb-20">
             <div className="flex justify-center mb-8 animate-float">
-              <Logo size="2xl" showText={true} variant="glow" />
+              <Logo size="2xl" showText={true} variant="glow" className="scale-150" />
             </div>
             
             <p className="text-2xl md:text-3xl text-slate-600 mb-12 max-w-4xl mx-auto leading-relaxed font-light">
@@ -386,7 +387,7 @@ export default function Home() {
   // Cuisine Selected Popup
   if (currentState === "cuisine-selected") {
     const cuisineEmoji = cuisineOptions.find(c => c.id === selectedCuisine)?.emoji || "🍽️";
-    const cuisineName = selectedCuisine?.charAt(0).toUpperCase() + selectedCuisine?.slice(1);
+    const cuisineName = selectedCuisine ? selectedCuisine.charAt(0).toUpperCase() + selectedCuisine.slice(1) : "Cuisine";
     
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
@@ -409,10 +410,7 @@ export default function Home() {
     );
   }
 
-  // Restaurant Loading
-  if (currentState === "restaurant-loading") {
-    return <RestaurantLoading onComplete={() => setCurrentState("restaurant-spinning")} />;
-  }
+
 
   // Restaurant Spinning Wheel
   if (currentState === "restaurant-spinning") {
