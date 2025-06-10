@@ -317,28 +317,71 @@ Return JSON in this exact format:
   }
 
   private calculateBasicScore(restaurant: Restaurant, preferences: UserPreferences): number {
-    let score = 50;
+    let score = 40;
     
-    // Rating bonus
+    // Enhanced rating scoring with review count consideration
     if (restaurant.rating) {
-      score += (restaurant.rating - 3) * 10;
+      const ratingScore = (restaurant.rating - 2.5) * 12; // Scale from 2.5-5 = 0-30 points
+      const reviewWeight = restaurant.user_ratings_total ? Math.min(restaurant.user_ratings_total / 100, 1) : 0.5;
+      score += ratingScore * (0.7 + 0.3 * reviewWeight);
     }
     
-    // Price match
-    if (restaurant.price_level && preferences.priceRanges?.includes(restaurant.price_level)) {
-      score += 15;
-    }
-    
-    // Basic cuisine matching
-    const restaurantText = `${restaurant.name} ${restaurant.types?.join(' ') || ''}`.toLowerCase();
-    for (const cuisine of preferences.cuisines || []) {
-      if (restaurantText.includes(cuisine.toLowerCase())) {
-        score += 20;
-        break;
+    // Enhanced price matching with exact match bonus
+    if (restaurant.price_level) {
+      if (preferences.priceRanges?.includes(restaurant.price_level)) {
+        score += 25; // Strong bonus for exact price match
+      } else {
+        // Penalty for price mismatch
+        const avgPreferredPrice = preferences.priceRanges?.reduce((a, b) => a + b, 0) / (preferences.priceRanges?.length || 1);
+        const priceDiff = Math.abs(restaurant.price_level - (avgPreferredPrice || 2));
+        score -= priceDiff * 8; // Penalty increases with price difference
       }
     }
     
+    // Cuisine type matching (prioritize if specified)
+    if (preferences.cuisineType) {
+      const matchesCuisine = this.restaurantMatchesCuisine(restaurant, preferences.cuisineType);
+      if (matchesCuisine) {
+        score += 30; // High bonus for cuisine match
+      } else {
+        score -= 15; // Penalty for cuisine mismatch
+      }
+    }
+    
+    // Operating status bonus
+    if (restaurant.opening_hours?.open_now) {
+      score += 8;
+    }
+    
+    // Business status bonus
+    if (restaurant.business_status === "OPERATIONAL") {
+      score += 5;
+    }
+    
     return Math.min(100, Math.max(0, score));
+  }
+
+  private restaurantMatchesCuisine(restaurant: Restaurant, cuisineType: string): boolean {
+    const normalizedCuisine = cuisineType.toLowerCase();
+    const restaurantText = `${restaurant.name} ${restaurant.types?.join(' ') || ''} ${restaurant.vicinity || ''}`.toLowerCase();
+    
+    const cuisineKeywords = {
+      'italian': ['italian', 'pizza', 'pasta', 'pizzeria', 'trattoria'],
+      'chinese': ['chinese', 'dim sum', 'wok', 'szechuan', 'cantonese'],
+      'mexican': ['mexican', 'taco', 'burrito', 'cantina', 'tex-mex'],
+      'japanese': ['japanese', 'sushi', 'ramen', 'hibachi', 'tempura'],
+      'indian': ['indian', 'curry', 'tandoori', 'masala', 'biryani'],
+      'thai': ['thai', 'pad thai', 'tom yum', 'green curry'],
+      'french': ['french', 'bistro', 'brasserie', 'cafe'],
+      'american': ['american', 'burger', 'steakhouse', 'bbq', 'diner'],
+      'korean': ['korean', 'bbq', 'kimchi', 'bulgogi'],
+      'vietnamese': ['vietnamese', 'pho', 'banh mi'],
+      'greek': ['greek', 'gyro', 'mediterranean', 'souvlaki'],
+      'spanish': ['spanish', 'tapas', 'paella'],
+    };
+
+    const keywords = cuisineKeywords[normalizedCuisine as keyof typeof cuisineKeywords] || [normalizedCuisine];
+    return keywords.some(keyword => restaurantText.includes(keyword));
   }
 
   private getPriceLevelDescription(level: number): string {
