@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { PageHeader } from "@/components/ui/page-header";
+import { TechCard } from "@/components/ui/tech-card";
 import { PreferencesForm } from "@/components/preferences-form";
 import { ReferenceWheel } from "@/components/reference-wheel";
 import { RestaurantResults } from "@/components/restaurant-results";
 import { RestaurantLoading } from "@/components/restaurant-loading";
 import { useGooglePlaces } from "@/hooks/use-google-places";
+import { Sparkles, Zap, MapPin, Star } from "lucide-react";
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 
 type AppState = "hero" | "preferences" | "cuisine-spinning" | "restaurant-loading" | "restaurant-spinning" | "results" | "no-matches";
@@ -129,69 +131,98 @@ export default function Home() {
   // Hero Section
   if (currentState === "hero") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
-        <div className="max-w-6xl mx-auto px-6 pt-20 pb-16">
-          {/* Hero Header */}
-          <div className="text-center mb-16">
-            <div className="flex justify-center mb-8">
-              <Logo size="xl" showText={false} />
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid">
+        <div className="max-w-7xl mx-auto px-6 pt-16 pb-20">
+          {/* Floating Header */}
+          <div className="text-center mb-20">
+            <div className="flex justify-center mb-8 animate-float">
+              <Logo size="2xl" showText={false} variant="glow" />
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-black text-gray-800 mb-6 leading-tight">
+            <h1 className="text-6xl md:text-8xl font-black text-slate-800 mb-8 leading-none tracking-tight">
               Spin<span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">2</span>Dine
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Can't decide where to eat? Let our spinning wheel choose your next culinary adventure!
+            <p className="text-2xl md:text-3xl text-slate-600 mb-12 max-w-4xl mx-auto leading-relaxed font-light">
+              AI-powered restaurant discovery meets the thrill of chance
             </p>
             
-            <div className="mb-12 flex flex-wrap justify-center gap-4">
-              <div className="bg-white px-6 py-3 rounded-full shadow-lg border border-orange-200">
-                <span className="text-orange-600 font-semibold">🎯 Personalized Results</span>
-              </div>
-              <div className="bg-white px-6 py-3 rounded-full shadow-lg border border-orange-200">
-                <span className="text-orange-600 font-semibold">⚡ Instant Decisions</span>
-              </div>
-              <div className="bg-white px-6 py-3 rounded-full shadow-lg border border-orange-200">
-                <span className="text-orange-600 font-semibold">🌟 Real Reviews</span>
-              </div>
+            {/* Tech feature badges */}
+            <div className="mb-16 flex flex-wrap justify-center gap-6">
+              <TechCard variant="glass" className="px-6 py-4">
+                <div className="flex items-center gap-3">
+                  <Sparkles className="w-6 h-6 text-orange-500" />
+                  <span className="text-slate-700 font-semibold">AI-Powered Matching</span>
+                </div>
+              </TechCard>
+              <TechCard variant="glass" className="px-6 py-4">
+                <div className="flex items-center gap-3">
+                  <Zap className="w-6 h-6 text-blue-500" />
+                  <span className="text-slate-700 font-semibold">Instant Results</span>
+                </div>
+              </TechCard>
+              <TechCard variant="glass" className="px-6 py-4">
+                <div className="flex items-center gap-3">
+                  <Star className="w-6 h-6 text-yellow-500" />
+                  <span className="text-slate-700 font-semibold">Verified Reviews</span>
+                </div>
+              </TechCard>
             </div>
             
             <Button
               onClick={handleStartExperience}
-              className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-12 py-6 text-xl font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300 mb-4"
+              className="group relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-16 py-8 text-2xl font-bold rounded-3xl shadow-2xl transform hover:scale-105 transition-all duration-300 mb-6"
             >
-              Start Your Food Adventure
+              <div className="absolute inset-0 shimmer" />
+              <span className="relative z-10 flex items-center gap-3">
+                <Sparkles className="w-6 h-6" />
+                Launch Discovery
+                <Zap className="w-6 h-6 group-hover:animate-pulse" />
+              </span>
             </Button>
-            <p className="text-gray-500 text-sm">Join thousands who've discovered their new favorite spots</p>
+            
+            <div className="flex items-center justify-center gap-2 text-slate-500 font-mono text-sm">
+              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+              <span>50,000+ restaurants analyzed</span>
+            </div>
           </div>
 
-          {/* Features Section */}
-          <div className="max-w-6xl mx-auto mb-16">
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="bg-white rounded-2xl p-8 shadow-xl border border-orange-100">
-                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl">
-                  🎰
+          {/* Enhanced Features Section */}
+          <div className="max-w-6xl mx-auto mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold text-center text-slate-800 mb-16">
+              Why Choose <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Spin2Dine</span>
+            </h2>
+            
+            <div className="grid md:grid-cols-3 gap-10">
+              <TechCard variant="gradient" glow={true} className="p-10">
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-8 text-white text-4xl shadow-2xl">
+                    🎰
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-800 mb-6">Interactive Gaming</h3>
+                  <p className="text-slate-600 leading-relaxed">Experience the thrill of a game show with professional spinning wheels and dramatic reveal animations</p>
                 </div>
-                <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center">Game Show Experience</h3>
-                <p className="text-gray-600 text-center">Professional spinning wheels with dramatic animations make choosing restaurants exciting and fun</p>
-              </div>
+              </TechCard>
               
-              <div className="bg-white rounded-2xl p-8 shadow-xl border border-orange-100">
-                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl">
-                  🎯
+              <TechCard variant="gradient" glow={true} className="p-10">
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-gradient-to-br from-green-500 to-teal-600 rounded-3xl flex items-center justify-center mx-auto mb-8 text-white text-4xl shadow-2xl">
+                    🧠
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-800 mb-6">AI Intelligence</h3>
+                  <p className="text-slate-600 leading-relaxed">Advanced algorithms analyze your preferences, dietary needs, and location for perfect matches</p>
                 </div>
-                <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center">Smart Matching</h3>
-                <p className="text-gray-600 text-center">AI-powered recommendations based on your preferences, location, and dietary restrictions</p>
-              </div>
+              </TechCard>
               
-              <div className="bg-white rounded-2xl p-8 shadow-xl border border-orange-100">
-                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl">
-                  🗺️
+              <TechCard variant="gradient" glow={true} className="p-10">
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-gradient-to-br from-red-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-8 text-white text-4xl shadow-2xl">
+                    📍
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-800 mb-6">Real-Time Data</h3>
+                  <p className="text-slate-600 leading-relaxed">Live restaurant information with current hours, ratings, photos, and instant navigation</p>
                 </div>
-                <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center">Real Restaurant Data</h3>
-                <p className="text-gray-600 text-center">Live data from Google Places with ratings, photos, and direct navigation to your chosen spot</p>
-              </div>
+              </TechCard>
             </div>
           </div>
 
@@ -262,23 +293,28 @@ export default function Home() {
     })) as Restaurant[];
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
-        <div className="max-w-6xl mx-auto px-6 pt-12">
-          {/* Header with Smiley Spoon Logo */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mb-6 shadow-2xl">
-              <div className="text-white text-4xl transform rotate-12">
-                🥄
-              </div>
-              <div className="text-white text-4xl -ml-3 transform -rotate-12">
-                🥄
-              </div>
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid">
+        <div className="max-w-6xl mx-auto px-6 pt-16">
+          {/* Enhanced Header */}
+          <div className="text-center mb-16">
+            <div className="flex justify-center mb-8 animate-float">
+              <Logo size="xl" showText={false} variant="glow" />
             </div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent mb-2">
-              Choose Your Cuisine
+            
+            <TechCard variant="glass" className="inline-block px-8 py-4 mb-8">
+              <div className="flex items-center gap-3">
+                <div className="w-3 h-3 bg-orange-500 rounded-full animate-pulse" />
+                <span className="text-slate-700 font-mono text-sm">STEP 1 OF 2</span>
+                <div className="w-3 h-3 bg-orange-500 rounded-full animate-pulse" />
+              </div>
+            </TechCard>
+            
+            <h1 className="text-5xl md:text-6xl font-bold text-slate-800 mb-6 leading-tight">
+              Choose Your <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Cuisine</span>
             </h1>
-            <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
-              First, let's decide what type of food you're in the mood for!
+            
+            <p className="text-xl text-slate-600 mb-16 max-w-3xl mx-auto leading-relaxed">
+              The algorithm will analyze thousands of restaurants to find perfect matches for your selected cuisine type
             </p>
             
             <ReferenceWheel
