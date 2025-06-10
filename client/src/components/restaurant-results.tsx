@@ -165,16 +165,8 @@ export function RestaurantResults({
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
       <div className="max-w-7xl mx-auto p-6 pt-12">
-        {/* Header with Logo */}
+        {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mb-6 shadow-2xl">
-            <div className="text-white text-4xl transform rotate-12">
-              🥄
-            </div>
-            <div className="text-white text-4xl -ml-3 transform -rotate-12">
-              🥄
-            </div>
-          </div>
           <div className="inline-flex items-center bg-green-100 text-green-800 px-8 py-4 rounded-full font-bold text-lg mb-6 shadow-lg">
             ✓ Perfect Match Found!
           </div>
