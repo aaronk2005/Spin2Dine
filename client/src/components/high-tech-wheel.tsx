@@ -222,8 +222,10 @@ export function HighTechWheel({
         const winnerIndex = Math.floor((2 * Math.PI - normalizedRotation + segmentAngle / 2) / segmentAngle) % wheelRestaurants.length;
         
         setSelectedIndex(winnerIndex);
+        console.log("Wheel stopped, winner index:", winnerIndex, "restaurant:", wheelRestaurants[winnerIndex]);
         
         setTimeout(() => {
+          console.log("Calling onSpinComplete with restaurant:", wheelRestaurants[winnerIndex]);
           onSpinComplete(wheelRestaurants[winnerIndex]);
         }, 1000);
       }
