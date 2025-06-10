@@ -232,6 +232,9 @@ Return JSON in this exact format:
   private filterByCuisineType(restaurants: Restaurant[], cuisineType?: string): Restaurant[] {
     if (!cuisineType) return restaurants;
 
+    // Normalize cuisine type to title case for lookup
+    const normalizedCuisine = cuisineType.charAt(0).toUpperCase() + cuisineType.slice(1).toLowerCase();
+
     const cuisineKeywords = {
       'Italian': ['italian', 'pizza', 'pasta', 'pizzeria', 'trattoria', 'osteria', 'ristorante'],
       'Chinese': ['chinese', 'dim sum', 'wok', 'szechuan', 'cantonese', 'mandarin', 'asian'],
@@ -240,7 +243,7 @@ Return JSON in this exact format:
       'Indian': ['indian', 'curry', 'tandoori', 'masala', 'biryani', 'bollywood', 'asian'],
       'Thai': ['thai', 'pad thai', 'tom yum', 'green curry', 'bangkok', 'asian'],
       'French': ['french', 'bistro', 'brasserie', 'cafe', 'croissant', 'european'],
-      'American': ['american', 'burger', 'steakhouse', 'bbq', 'diner', 'grill'],
+      'American': ['american', 'burger', 'steakhouse', 'bbq', 'diner', 'grill', 'usa'],
       'Korean': ['korean', 'bbq', 'kimchi', 'bulgogi', 'seoul', 'asian'],
       'Vietnamese': ['vietnamese', 'pho', 'banh mi', 'saigon', 'asian'],
       'Greek': ['greek', 'gyro', 'mediterranean', 'souvlaki', 'athens'],
@@ -250,24 +253,39 @@ Return JSON in this exact format:
       'Turkish': ['turkish', 'kebab', 'doner', 'istanbul', 'middle eastern']
     };
 
-    const keywords = cuisineKeywords[cuisineType as keyof typeof cuisineKeywords] || [cuisineType.toLowerCase()];
+    const keywords = cuisineKeywords[normalizedCuisine as keyof typeof cuisineKeywords] || [cuisineType.toLowerCase()];
     
-    return restaurants.filter(restaurant => {
+    console.log(`Filtering for cuisine: ${normalizedCuisine}, keywords: ${keywords.join(', ')}`);
+    
+    const filtered = restaurants.filter(restaurant => {
       const name = restaurant.name.toLowerCase();
       const types = restaurant.types?.join(' ').toLowerCase() || '';
       const vicinity = restaurant.vicinity?.toLowerCase() || '';
       
       // Check if restaurant matches cuisine keywords
-      return keywords.some(keyword => 
+      const matches = keywords.some(keyword => 
         name.includes(keyword) || 
         types.includes(keyword) || 
         vicinity.includes(keyword)
       );
+      
+      if (matches) {
+        console.log(`Match found: ${restaurant.name} - ${types}`);
+      }
+      
+      return matches;
     });
+    
+    console.log(`Filtered ${restaurants.length} restaurants to ${filtered.length} for ${normalizedCuisine}`);
+    return filtered;
   }
 
   private fallbackAnalysis(restaurants: Restaurant[], preferences: UserPreferences): Restaurant[] {
-    return restaurants
+    // Apply cuisine filtering even in fallback
+    const cuisineFiltered = this.filterByCuisineType(restaurants, preferences.cuisineType);
+    const restaurantsToAnalyze = cuisineFiltered.length > 0 ? cuisineFiltered : restaurants;
+    
+    return restaurantsToAnalyze
       .map(restaurant => ({
         ...restaurant,
         aiScore: this.calculateBasicScore(restaurant, preferences),
