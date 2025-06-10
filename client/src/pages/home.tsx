@@ -66,28 +66,11 @@ export default function Home() {
         cuisineType: cuisine
       };
       
-      console.log("🎯 Cuisine Selection:", {
-        selected: cuisine,
-        preferences: updatedPreferences,
-        timestamp: new Date().toISOString()
-      });
-      
       // Search for restaurants with enhanced error handling
       const foundRestaurants = await searchRestaurants.mutateAsync(updatedPreferences);
       
-      console.log("🍽️ Restaurant Search Results:", {
-        cuisine: cuisine,
-        count: foundRestaurants.length,
-        restaurants: foundRestaurants.map(r => ({
-          name: r.name,
-          rating: r.rating,
-          types: r.types
-        }))
-      });
-      
       // Enhanced validation
       if (!foundRestaurants || foundRestaurants.length === 0) {
-        console.warn("⚠️ No restaurants found for cuisine:", cuisine);
         setCurrentState("no-matches");
         return;
       }
@@ -118,18 +101,11 @@ export default function Home() {
         const keywords = cuisineKeywords[cuisine as keyof typeof cuisineKeywords] || [cuisine];
         const hasKeyword = keywords.some(keyword => fullText.includes(keyword));
         
-        console.log(`🔍 Checking ${restaurant.name}: ${hasKeyword ? '✅' : '❌'} (matched: ${keywords.filter(k => fullText.includes(k)).join(', ') || 'none'})`);
         return hasKeyword;
       });
       
       // Always use AI-filtered results if available, otherwise use matching restaurants
       const finalRestaurants = foundRestaurants.length > 0 ? foundRestaurants.slice(0, 8) : matchingRestaurants;
-      
-      console.log("✅ Final restaurant selection:", {
-        original: foundRestaurants.length,
-        filtered: matchingRestaurants.length,
-        final: finalRestaurants.length
-      });
       
       setRestaurants(finalRestaurants);
       
@@ -138,7 +114,6 @@ export default function Home() {
         setCurrentState("restaurant-spinning");
       }, 100);
     } catch (error) {
-      console.error("❌ Error searching restaurants:", error);
       setCurrentState("no-matches");
     }
   };
@@ -412,12 +387,6 @@ export default function Home() {
 
   // Restaurant Spinning Wheel
   if (currentState === "restaurant-spinning") {
-    console.log("🎯 Restaurant Spinning State:", {
-      restaurantCount: restaurants.length,
-      selectedCuisine: selectedCuisine,
-      restaurants: restaurants.map(r => r.name)
-    });
-
     return (
       <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid">
         <div className="max-w-6xl mx-auto px-6 pt-16">

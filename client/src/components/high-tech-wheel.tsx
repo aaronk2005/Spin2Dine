@@ -161,18 +161,18 @@ export function HighTechWheel({
     ctx.textBaseline = 'middle';
     ctx.fillText(isAnimating ? '⚡' : '🎯', centerX, centerY);
 
-    // Draw high-tech pointer
+    // Draw high-tech pointer (pointing upward)
     ctx.save();
     ctx.shadowColor = 'rgba(239, 68, 68, 0.5)';
     ctx.shadowBlur = 10;
     
     ctx.beginPath();
-    ctx.moveTo(centerX, 15);
-    ctx.lineTo(centerX - 20, 55);
-    ctx.lineTo(centerX - 8, 50);
-    ctx.lineTo(centerX, 25);
-    ctx.lineTo(centerX + 8, 50);
-    ctx.lineTo(centerX + 20, 55);
+    ctx.moveTo(centerX, 15); // Point at top
+    ctx.lineTo(centerX - 15, 45); // Left side
+    ctx.lineTo(centerX - 6, 40); // Left inner
+    ctx.lineTo(centerX, 25); // Center inner
+    ctx.lineTo(centerX + 6, 40); // Right inner
+    ctx.lineTo(centerX + 15, 45); // Right side
     ctx.closePath();
     
     const pointerGradient = ctx.createLinearGradient(centerX - 20, 0, centerX + 20, 0);
