@@ -217,17 +217,26 @@ export function HighTechWheel({
       } else {
         setIsAnimating(false);
         
-        const normalizedRotation = (currentRotation % (2 * Math.PI));
+        // Fix wheel selection calculation
+        const normalizedRotation = ((currentRotation % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
         const segmentAngle = (2 * Math.PI) / wheelRestaurants.length;
-        const winnerIndex = Math.floor((2 * Math.PI - normalizedRotation + segmentAngle / 2) / segmentAngle) % wheelRestaurants.length;
+        const pointerAngle = (3 * Math.PI / 2); // Pointer at top
+        const adjustedAngle = (pointerAngle - normalizedRotation + (2 * Math.PI)) % (2 * Math.PI);
+        const winnerIndex = Math.floor(adjustedAngle / segmentAngle) % wheelRestaurants.length;
         
         setSelectedIndex(winnerIndex);
         console.log("Wheel stopped, winner index:", winnerIndex, "restaurant:", wheelRestaurants[winnerIndex]);
         
-        setTimeout(() => {
-          console.log("Calling onSpinComplete with restaurant:", wheelRestaurants[winnerIndex]);
-          onSpinComplete(wheelRestaurants[winnerIndex]);
-        }, 1000);
+        // Ensure we have a valid restaurant before calling completion
+        const selectedRestaurant = wheelRestaurants[winnerIndex];
+        if (selectedRestaurant) {
+          setTimeout(() => {
+            console.log("Calling onSpinComplete with restaurant:", selectedRestaurant);
+            onSpinComplete(selectedRestaurant);
+          }, 1000);
+        } else {
+          console.error("No restaurant found at index:", winnerIndex, "Available restaurants:", wheelRestaurants.length);
+        }
       }
     };
 

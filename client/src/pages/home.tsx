@@ -108,8 +108,8 @@ export default function Home() {
         return hasKeyword;
       });
       
-      // Prioritize cuisine-matched restaurants for accuracy
-      const finalRestaurants = matchingRestaurants.length >= 3 ? matchingRestaurants.slice(0, 8) : foundRestaurants.slice(0, 8);
+      // Increase restaurant variety - use up to 12 restaurants
+      const finalRestaurants = matchingRestaurants.length >= 3 ? matchingRestaurants.slice(0, 12) : foundRestaurants.slice(0, 12);
       
       setRestaurants(finalRestaurants);
       console.log("Restaurants loaded for wheel:", finalRestaurants.length, finalRestaurants);
@@ -130,21 +130,23 @@ export default function Home() {
 
   const handleSpinComplete = async (restaurant: Restaurant) => {
     console.log("Spin completed, selected restaurant:", restaurant);
+    
+    // Immediately set the selected restaurant and transition to results
     setSelectedRestaurant(restaurant);
     setIsSpinning(false);
+    setCurrentState("results");
 
+    // Save spin history asynchronously without blocking UI
     try {
       await saveSpinHistory.mutateAsync({
         userId: 1,
         selectedRestaurant: restaurant,
         preferences: preferences!,
       });
+      console.log("Spin history saved successfully");
     } catch (error) {
       console.error("Error saving spin history:", error);
     }
-
-    console.log("Setting state to results");
-    setCurrentState("results");
   };
 
   const handleReturnHome = () => {
@@ -484,13 +486,27 @@ export default function Home() {
   }
 
   // Results
-  if (currentState === "results" && selectedRestaurant) {
+  if (currentState === "results") {
+    console.log("Results state triggered - selectedRestaurant:", selectedRestaurant, "preferences:", preferences);
+    
+    if (!selectedRestaurant || !preferences) {
+      console.log("Missing data, showing loading...");
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p className="text-slate-600">Loading your restaurant...</p>
+          </div>
+        </div>
+      );
+    }
+
     console.log("Rendering results with restaurant:", selectedRestaurant);
     return (
       <RestaurantResults
         selectedRestaurant={selectedRestaurant}
         alternativeRestaurants={restaurants.filter(r => r.place_id !== selectedRestaurant.place_id).slice(0, 5)}
-        preferences={preferences!}
+        preferences={preferences}
         onSpinAgain={handleSpinAgain}
         onEditPreferences={handleEditPreferences}
         onReturnHome={handleReturnHome}
