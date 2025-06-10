@@ -167,7 +167,7 @@ export default function Home() {
   // Hero Section
   if (currentState === "hero") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid">
         <div className="max-w-7xl mx-auto px-6 pt-16 pb-20">
           {/* Floating Header */}
           <div className="text-center mb-20">
@@ -325,7 +325,7 @@ export default function Home() {
     })) as Restaurant[];
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid">
         <div className="max-w-6xl mx-auto px-6 pt-16">
           {/* Enhanced Header */}
           <div className="text-center mb-16">
@@ -388,7 +388,7 @@ export default function Home() {
   // Restaurant Spinning Wheel
   if (currentState === "restaurant-spinning") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 tech-grid">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid">
         <div className="max-w-6xl mx-auto px-6 pt-16">
           {/* Enhanced Header */}
           <div className="text-center mb-16">
