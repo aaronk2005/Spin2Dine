@@ -63,27 +63,20 @@ export function RestaurantResults({
     "Next visit sorted!"
   ];
 
-  const handleAlternativeClick = async (restaurant: Restaurant) => {
-    // Show a random encouraging message
-    const randomMessage = alternativeMessages[Math.floor(Math.random() * alternativeMessages.length)];
+  const handleAlternativeClick = (restaurant: Restaurant) => {
+    // Open restaurant in Google Maps
+    const mapsUrl = getGoogleMapsUrl(restaurant);
+    window.open(mapsUrl, '_blank');
     
-    // Create a temporary toast-like notification
+    // Show informative message
     const notification = document.createElement('div');
-    notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-bounce';
-    notification.textContent = randomMessage;
+    notification.className = 'fixed top-4 right-4 bg-blue-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300';
+    notification.textContent = `Opening ${restaurant.name} in Google Maps...`;
     document.body.appendChild(notification);
     
     setTimeout(() => {
       notification.remove();
-    }, 2000);
-    
-    onSpinComplete(restaurant);
-    
-    await saveSpinHistory.mutateAsync({
-      userId: 1,
-      selectedRestaurant: restaurant,
-      preferences: preferences,
-    });
+    }, 3000);
   };
 
   const getPhotoUrl = (restaurant: Restaurant): string => {
@@ -311,14 +304,19 @@ export function RestaurantResults({
           <div className="mb-12">
             <h3 className="text-3xl font-bold text-gray-800 mb-8 text-center">
               Other Great Options
+              <span className="block text-sm font-normal text-gray-500 mt-2">Click any restaurant to view in Google Maps</span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {alternativeRestaurants.slice(0, 6).map((restaurant) => (
                 <Card 
                   key={restaurant.place_id} 
-                  className="group overflow-hidden hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white/90 backdrop-blur-sm border border-orange-100 hover:scale-105 hover:border-orange-300"
+                  className="group overflow-hidden hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white/90 backdrop-blur-sm border border-orange-100 hover:scale-105 hover:border-orange-300 relative"
                   onClick={() => handleAlternativeClick(restaurant)}
                 >
+                  {/* Google Maps indicator */}
+                  <div className="absolute top-2 left-2 z-10 bg-blue-600 text-white p-1.5 rounded-full shadow-lg text-xs">
+                    🗺️
+                  </div>
                   <div className="relative">
                     <img
                       src={getPhotoUrl(restaurant)}
