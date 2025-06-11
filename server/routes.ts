@@ -84,6 +84,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // POST endpoint for restaurant search with preferences
+  app.post("/api/places/search", async (req, res) => {
+    try {
+      const { location, radius, cuisine, priceLevel } = req.body;
+      const apiKey = process.env.GOOGLE_PLACES_API_KEY || process.env.VITE_GOOGLE_PLACES_API_KEY;
+      
+      if (!apiKey) {
+        return res.status(500).json({ error: "Google Places API key not configured" });
+      }
+
+      if (!location) {
+        return res.status(400).json({ error: "Location is required" });
+      }
+
+      // Search for restaurants with multiple API calls to get comprehensive results
+      const searchQueries = [
+        { type: "restaurant", keyword: cuisine },
+        { type: "restaurant", keyword: cuisine === "japanese" ? "sushi" : cuisine },
+        { type: "restaurant", keyword: cuisine },
+        { type: "meal_takeaway" },
+        { type: "meal_delivery" },
+        { type: "food" }
+      ];
+
+      const allRestaurants = new Set();
+      const restaurantMap = new Map();
+
+      for (const query of searchQueries) {
+        const url = new URL("https://maps.googleapis.com/maps/api/place/nearbysearch/json");
+        url.searchParams.append("location", location);
+        url.searchParams.append("radius", radius?.toString() || "5000");
+        url.searchParams.append("type", query.type);
+        if (query.keyword) url.searchParams.append("keyword", query.keyword);
+        url.searchParams.append("key", apiKey);
+
+        console.log(`Requesting Places API: ${url.toString().replace(apiKey, '[API_KEY]')}`);
+
+        const response = await fetch(url.toString());
+        const data = await response.json();
+        
+        console.log(`Places API response status: ${data.status}, results: ${data.results?.length || 0}`);
+        
+        if (data.status === 'OK' && data.results) {
+          data.results.forEach((restaurant: any) => {
+            if (!allRestaurants.has(restaurant.place_id)) {
+              allRestaurants.add(restaurant.place_id);
+              restaurantMap.set(restaurant.place_id, restaurant);
+            }
+          });
+        }
+      }
+
+      const restaurants = Array.from(restaurantMap.values());
+      
+      res.json({
+        status: "OK",
+        restaurants: restaurants,
+        total: restaurants.length
+      });
+    } catch (error) {
+      console.error("Places search error:", error);
+      res.status(500).json({ error: "Failed to search places" });
+    }
+  });
+
   // Geocoding API for address to coordinates
   app.get("/api/geocode", async (req, res) => {
     try {
