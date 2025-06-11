@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useGooglePlaces } from "@/hooks/use-google-places";
 import { googlePlacesService } from "@/lib/google-places";
+import { SocialShare } from "@/components/social-share";
 
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 
@@ -176,31 +177,31 @@ export function RestaurantResults({
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
-      <div className="max-w-7xl mx-auto p-6 pt-12">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 pt-8 sm:pt-12">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center bg-green-100 text-green-800 px-8 py-4 rounded-full font-bold text-lg mb-6 shadow-lg">
+        <div className="text-center mb-8 sm:mb-12">
+          <div className="inline-flex items-center bg-green-100 text-green-800 px-4 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg mb-4 sm:mb-6 shadow-lg">
             ✓ Perfect Match Found!
           </div>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-800 mb-4 leading-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-gray-800 mb-4 leading-tight px-4">
             Your Restaurant <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Recommendation</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto px-4">
             The wheel has spoken! Here's your personalized dining destination.
           </p>
         </div>
 
         {/* Winner Restaurant Card */}
         <Card className="shadow-2xl mb-12 overflow-hidden bg-white/90 backdrop-blur-sm border border-orange-100">
-          <div className="md:flex">
-            <div className="md:w-1/2">
+          <div className="flex flex-col lg:flex-row">
+            <div className="lg:w-1/2">
               <img
                 src={getPhotoUrl(selectedRestaurant)}
                 alt={selectedRestaurant.name}
-                className="w-full h-64 md:h-full object-cover"
+                className="w-full h-64 lg:h-full object-cover"
               />
             </div>
-            <div className="md:w-1/2 p-8">
+            <div className="lg:w-1/2 p-6 lg:p-8">
               <div className="flex items-start justify-between mb-6">
                 <div>
                   <div className="flex items-center mb-4">
@@ -392,32 +393,39 @@ export function RestaurantResults({
           </div>
         )}
 
+        {/* Social Share Section */}
+        <div className="text-center mb-8">
+          <h3 className="text-2xl font-bold text-gray-800 mb-4">Share Your Discovery</h3>
+          <p className="text-gray-600 mb-6">Let your friends know about this amazing restaurant!</p>
+          <div className="flex justify-center">
+            <SocialShare restaurant={selectedRestaurant} />
+          </div>
+        </div>
+
         {/* Action Buttons */}
         <div className="text-center space-y-6">
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 px-4">
             <Button
               onClick={onSpinAgain}
-              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
             >
               🎲 Spin Again
             </Button>
             <Button
               variant="outline"
               onClick={onEditPreferences}
-              className="border-2 border-blue-200 hover:border-purple-500 hover:bg-blue-50 font-bold text-lg px-8 py-4 rounded-xl"
+              className="border-2 border-blue-200 hover:border-purple-500 hover:bg-blue-50 font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto"
             >
               ⚙️ Edit Preferences
             </Button>
             <Button
               variant="ghost"
               onClick={onReturnHome}
-              className="text-gray-600 hover:text-gray-800 hover:bg-gray-100 font-bold text-lg px-8 py-4 rounded-xl"
+              className="text-gray-600 hover:text-gray-800 hover:bg-gray-100 font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto"
             >
               🏠 Return to Home
             </Button>
           </div>
-          
-
         </div>
       </div>
     </div>
