@@ -360,8 +360,8 @@ export default function Home() {
               </div>
             </TechCard>
             
-            <h1 className="text-5xl md:text-6xl font-bold text-slate-800 mb-6 leading-tight">
-              Choose Your <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Cuisine</span>
+            <h1 className="text-5xl md:text-6xl font-black text-slate-800 mb-6 leading-tight tracking-tight">
+              Choose Your <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent drop-shadow-sm">Cuisine</span>
             </h1>
             
             <p className="text-xl text-slate-600 mb-16 max-w-3xl mx-auto leading-relaxed">

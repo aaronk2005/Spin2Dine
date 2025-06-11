@@ -53,20 +53,34 @@ export class GooglePlacesService {
 
       console.log(`Found ${restaurants.length} restaurants from API`);
 
-      // Apply basic quality filtering
-      const filteredRestaurants = restaurants.filter((restaurant: Restaurant) => {
+      // Apply enhanced quality filtering with fallback
+      const highQualityRestaurants = restaurants.filter((restaurant: Restaurant) => {
+        const rating = restaurant.rating || 0;
+        const totalRatings = restaurant.user_ratings_total || 0;
+        return rating >= 3.0 && totalRatings >= 10;
+      });
+
+      const moderateQualityRestaurants = restaurants.filter((restaurant: Restaurant) => {
         const rating = restaurant.rating || 0;
         const totalRatings = restaurant.user_ratings_total || 0;
         return rating >= 2.5 && totalRatings >= 5;
       });
 
-      console.log(`After filtering: ${filteredRestaurants.length} restaurants`);
+      console.log(`High quality: ${highQualityRestaurants.length}, Moderate: ${moderateQualityRestaurants.length}, Total: ${restaurants.length}`);
 
-      // Ensure we have at least some restaurants
-      const finalRestaurants = filteredRestaurants.length >= 4 ? 
-        filteredRestaurants : restaurants;
+      // Priority system: prefer high quality, fallback to moderate, then all
+      let finalRestaurants = highQualityRestaurants.length >= 4 ? 
+        highQualityRestaurants : 
+        moderateQualityRestaurants.length >= 4 ? 
+        moderateQualityRestaurants : 
+        restaurants;
 
-      return finalRestaurants.slice(0, 12); // Limit to 12 for spinning wheel
+      // Ensure minimum variety for spinning wheel
+      if (finalRestaurants.length < 4 && restaurants.length >= 4) {
+        finalRestaurants = restaurants;
+      }
+
+      return finalRestaurants.slice(0, 12); // Limit to 12 for optimal wheel performance
       
     } catch (error) {
       console.error("Restaurant search error:", error);

@@ -98,13 +98,17 @@ export function CanvasSpinningWheel({
       ctx.translate(textX, textY);
       ctx.rotate(textAngle + Math.PI / 2);
       
-      // Enhanced text styling with better contrast
+      // Enhanced text styling with better contrast and premium font
       ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = 'rgba(0,0,0,0.8)';
-      ctx.lineWidth = 3;
-      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+      ctx.lineWidth = 2.5;
+      ctx.font = 'bold 16px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0,0,0,0.7)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetX = 1;
+      ctx.shadowOffsetY = 1;
       
       const maxWidth = Math.max(80, (radius * 1.2) / wheelItems.length); // Better adaptive width
       let text = typeof item === 'string' ? item : item.name;
@@ -132,7 +136,7 @@ export function CanvasSpinningWheel({
           ctx.fillText(secondLine, 0, 10);
         } else {
           // Single word or already truncated: use smaller font with stroke
-          ctx.font = 'bold 10px Inter, sans-serif';
+          ctx.font = 'bold 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
           ctx.strokeText(text, 0, 0);
           ctx.fillText(text, 0, 0);
         }

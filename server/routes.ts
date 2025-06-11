@@ -157,7 +157,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
 
-      const restaurants = Array.from(restaurantMap.values());
+      let restaurants = Array.from(restaurantMap.values());
+      
+      // Fallback system: if fewer than 4 restaurants, expand search without price filters
+      if (restaurants.length < 4) {
+        console.log(`Only ${restaurants.length} restaurants found, expanding search...`);
+        
+        const fallbackQueries = [
+          { type: "restaurant", keyword: cuisine },
+          { type: "meal_takeaway", keyword: cuisine },
+          { type: "food", keyword: cuisine }
+        ];
+        
+        for (const query of fallbackQueries) {
+          const url = new URL("https://maps.googleapis.com/maps/api/place/nearbysearch/json");
+          url.searchParams.append("location", location);
+          url.searchParams.append("radius", (radius * 2)?.toString() || "10000"); // Expand radius
+          url.searchParams.append("type", query.type);
+          if (query.keyword) url.searchParams.append("keyword", query.keyword);
+          url.searchParams.append("key", apiKey);
+
+          const response = await fetch(url.toString());
+          const data = await response.json();
+          
+          if (data.status === 'OK' && data.results) {
+            data.results.forEach((restaurant: any) => {
+              if (!allRestaurants.has(restaurant.place_id)) {
+                allRestaurants.add(restaurant.place_id);
+                restaurantMap.set(restaurant.place_id, restaurant);
+              }
+            });
+          }
+          
+          // Stop if we have enough restaurants
+          if (restaurantMap.size >= 8) break;
+        }
+        
+        restaurants = Array.from(restaurantMap.values());
+        console.log(`Expanded search found ${restaurants.length} total restaurants`);
+      }
       
       res.json({
         status: "OK",
