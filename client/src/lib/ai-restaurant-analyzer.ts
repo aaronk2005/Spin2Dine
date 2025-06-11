@@ -49,28 +49,19 @@ export class AIRestaurantAnalyzer {
       const name = restaurant.name.toLowerCase();
       const types = restaurant.types?.join(" ").toLowerCase() || "";
       
-      // Exclude obvious non-restaurants
+      // Only exclude obvious non-restaurants
       const excludeKeywords = [
         'theater', 'theatre', 'cinema', 'movie', 'amc', 'regal', 'cineplex',
         'mall', 'hospital', 'bank', 'pharmacy', 'gas station', 'hotel', 'motel',
-        'casino', 'spa', 'gym', 'school', 'university', 'library'
+        'casino', 'spa', 'gym', 'school', 'university', 'library', 'store'
       ];
       
       const isExcluded = excludeKeywords.some(keyword => 
         name.includes(keyword) || types.includes(keyword)
       );
       
-      // Include clear restaurant indicators
-      const includeKeywords = [
-        'restaurant', 'cafe', 'bistro', 'grill', 'kitchen', 'eatery', 'diner',
-        'pizzeria', 'steakhouse', 'tavern', 'food', 'dining', 'pizza', 'burger'
-      ];
-      
-      const hasRestaurantIndicator = includeKeywords.some(keyword => 
-        name.includes(keyword) || types.includes(keyword)
-      );
-      
-      return !isExcluded && hasRestaurantIndicator;
+      // Accept anything that isn't explicitly excluded
+      return !isExcluded;
     });
   }
 
@@ -148,9 +139,13 @@ export class AIRestaurantAnalyzer {
 
   async analyzeRestaurants(restaurants: Restaurant[], preferences: UserPreferences): Promise<Restaurant[]> {
     try {
+      console.log(`Starting analysis with ${restaurants.length} restaurants`);
+      console.log(`First 3 restaurant names:`, restaurants.slice(0, 3).map(r => r.name));
+      
       // Use basic validation to filter out obvious non-restaurants
       const validatedRestaurants = this.localRestaurantFilter(restaurants);
       console.log(`Local validation complete: ${validatedRestaurants.length} authentic restaurants found`);
+      console.log(`After validation, first 3 names:`, validatedRestaurants.slice(0, 3).map(r => r.name));
       
       // Filter by cuisine type to ensure accuracy
       const cuisineFiltered = this.filterByCuisineType(validatedRestaurants, preferences.cuisineType || 'any');
