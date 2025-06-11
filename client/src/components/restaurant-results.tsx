@@ -313,8 +313,8 @@ export function RestaurantResults({
                   className="group overflow-hidden hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white/90 backdrop-blur-sm border border-orange-100 hover:scale-105 hover:border-orange-300 relative"
                   onClick={() => handleAlternativeClick(restaurant)}
                 >
-                  {/* Google Maps indicator */}
-                  <div className="absolute top-2 left-2 z-10 bg-blue-600 text-white p-1.5 rounded-full shadow-lg text-xs">
+                  {/* Google Maps indicator - hover only */}
+                  <div className="absolute bottom-2 right-2 z-10 bg-blue-600 text-white p-2 rounded-full shadow-lg text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     🗺️
                   </div>
                   <div className="relative">
