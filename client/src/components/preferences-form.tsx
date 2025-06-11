@@ -201,7 +201,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                       variant="outline"
                       onClick={handleUseCurrentLocation}
                       disabled={geoLoading}
-                      className="w-full border-blue-300 text-blue-700 hover:bg-blue-50 py-3 text-lg font-semibold rounded-xl"
+                      className="w-full border-2 border-blue-300 text-blue-700 hover:bg-blue-50 py-4 text-base sm:text-lg font-semibold rounded-xl min-h-[52px] touch-manipulation"
                     >
                       {geoLoading ? "Getting location..." : "📍 Use Current Location"}
                     </Button>
@@ -276,12 +276,12 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
 
 
             {/* Navigation Buttons */}
-            <div className="flex justify-between mt-12 pt-8 border-t border-gray-200">
+            <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 mt-12 pt-8 border-t border-gray-200">
               <Button
                 variant="outline"
                 onClick={prevStep}
                 disabled={currentStep === 1}
-                className="px-8 py-3 text-lg font-semibold border-gray-300 text-gray-700 hover:bg-gray-50 rounded-xl"
+                className="w-full sm:w-auto px-6 sm:px-8 py-4 text-base sm:text-lg font-semibold border-2 border-gray-300 text-gray-700 hover:bg-gray-50 rounded-xl min-h-[52px] touch-manipulation"
               >
                 ← Previous
               </Button>
@@ -290,7 +290,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                 <Button
                   onClick={nextStep}
                   disabled={!canProceed()}
-                  className="px-8 py-3 text-lg font-semibold bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white rounded-xl shadow-lg"
+                  className="w-full sm:w-auto px-6 sm:px-8 py-4 text-base sm:text-lg font-semibold bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white rounded-xl shadow-lg min-h-[52px] touch-manipulation"
                 >
                   Next →
                 </Button>
@@ -298,7 +298,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                 <Button
                   onClick={handleSubmit}
                   disabled={!canProceed()}
-                  className="px-12 py-3 text-xl font-bold bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white rounded-xl shadow-2xl transform hover:scale-105 transition-all duration-300"
+                  className="w-full sm:w-auto px-8 sm:px-12 py-4 text-lg sm:text-xl font-bold bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white rounded-xl shadow-2xl transform hover:scale-105 transition-all duration-300 min-h-[56px] touch-manipulation"
                 >
                   Let's Spin! 🎯
                 </Button>

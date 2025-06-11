@@ -303,13 +303,14 @@ export function HighTechWheel({
           <button
             onClick={spin}
             disabled={isAnimating || wheelRestaurants.length === 0}
-            className="group relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-12 py-6 text-xl font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50"
+            className="group relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-8 sm:px-12 py-5 sm:py-6 text-lg sm:text-xl font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50 min-h-[60px] touch-manipulation w-full max-w-sm mx-auto"
           >
             <div className="absolute inset-0 shimmer" />
-            <span className="relative z-10 flex items-center gap-3">
-              <Target className="w-6 h-6" />
-              SPIN TO DISCOVER
-              <Sparkles className="w-6 h-6 group-hover:animate-pulse" />
+            <span className="relative z-10 flex items-center justify-center gap-2 sm:gap-3">
+              <Target className="w-5 h-5 sm:w-6 sm:h-6" />
+              <span className="hidden xs:inline">SPIN TO DISCOVER</span>
+              <span className="xs:hidden">SPIN</span>
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 group-hover:animate-pulse" />
             </span>
           </button>
         )}

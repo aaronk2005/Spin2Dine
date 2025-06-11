@@ -328,31 +328,35 @@ export function CanvasSpinningWheel({
       </div>
 
       {/* Wheel */}
-      <div className="relative">
+      <div className="relative w-full max-w-md mx-auto px-4">
         <canvas
           ref={canvasRef}
-          width={500}
-          height={500}
-          className="rounded-full shadow-2xl cursor-pointer border-4 border-white"
+          width={400}
+          height={400}
+          className="w-full h-auto max-w-[400px] rounded-full shadow-2xl cursor-pointer border-4 border-white touch-manipulation"
           onClick={spin}
+          onTouchStart={spin}
+          style={{ touchAction: 'manipulation' }}
         />
 
       </div>
 
-      <Button
-        onClick={spin}
-        disabled={isAnimating || wheelItems.length === 0}
-        className="px-12 py-4 text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full shadow-lg transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:scale-100"
-      >
-        {isAnimating ? (
-          <div className="flex items-center space-x-3">
-            <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
-            <span>Spinning...</span>
-          </div>
-        ) : (
-          "🎯 SPIN THE WHEEL"
-        )}
-      </Button>
+      <div className="w-full max-w-sm mx-auto px-4">
+        <Button
+          onClick={spin}
+          disabled={isAnimating || wheelItems.length === 0}
+          className="w-full px-8 py-4 text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-2xl shadow-lg transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:scale-100 min-h-[56px] touch-manipulation"
+        >
+          {isAnimating ? (
+            <div className="flex items-center justify-center space-x-3">
+              <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
+              <span>Spinning...</span>
+            </div>
+          ) : (
+            "🎯 SPIN THE WHEEL"
+          )}
+        </Button>
+      </div>
 
       {selectedIndex >= 0 && (
         <div className="text-center animate-bounce">
