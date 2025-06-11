@@ -432,9 +432,12 @@ export default function Home() {
         <div className="text-center relative z-10">
           <TechCard variant="gradient" className="p-12 max-w-xl mx-auto">
             <div className="space-y-6">
-              <div className="flex justify-center">
-                <div className="text-8xl animate-bounce filter drop-shadow-lg">
-                  {cuisineEmoji}
+              <div className="flex justify-center items-center">
+                <div className="relative w-32 h-32 flex items-center justify-center">
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 opacity-20 animate-spin-slow"></div>
+                  <div className="text-8xl animate-bounce filter drop-shadow-lg z-10 flex items-center justify-center">
+                    {cuisineEmoji}
+                  </div>
                 </div>
               </div>
               
