@@ -3,8 +3,10 @@ import type { Restaurant, UserPreferences } from "@/types/restaurant";
 export class AIRestaurantAnalyzer {
   private baseUrl = "/api";
 
-  async validateRestaurants(restaurants: Restaurant[]): Promise<Restaurant[]> {
+  async validateRestaurants(restaurants: Restaurant[], targetCuisine?: string): Promise<Restaurant[]> {
     try {
+      console.log(`Validating ${restaurants.length} establishments with strict AI filtering for ${targetCuisine || 'any'} cuisine...`);
+      
       const response = await fetch(`${this.baseUrl}/ai/validate-restaurants`, {
         method: 'POST',
         headers: {
@@ -13,10 +15,14 @@ export class AIRestaurantAnalyzer {
         body: JSON.stringify({
           restaurants: restaurants.map((r, index) => ({
             id: index,
+            place_id: r.place_id,
             name: r.name,
             types: r.types?.join(", ") || "",
-            vicinity: r.vicinity || ""
-          }))
+            vicinity: r.vicinity || "",
+            rating: r.rating,
+            price_level: r.price_level
+          })),
+          targetCuisine: targetCuisine
         })
       });
 
@@ -68,10 +74,48 @@ export class AIRestaurantAnalyzer {
     });
   }
 
+  private isHighQualityRestaurant(restaurant: Restaurant, targetCuisine?: string): boolean {
+    const name = restaurant.name.toLowerCase();
+    
+    // Blacklist of generic restaurants that appear across all cuisine types
+    const genericRestaurantBlacklist = [
+      'sneaky dee', 'mandarin restaurant', 'mandarin', 'swiss chalet',
+      'kelsey', 'montana', 'boston pizza', 'the keg', 'milestones',
+      'earls', 'jack astor', 'shoeless joe', 'tim hortons', 'subway',
+      'mcdonald', 'burger king', 'wendy', 'a&w', 'kfc', 'pizza hut',
+      'domino', 'pizza pizza', 'mr. sub', 'quizno', 'harvey'
+    ];
+    
+    // Check if this is a blacklisted generic restaurant
+    const isGeneric = genericRestaurantBlacklist.some(blacklisted => 
+      name.includes(blacklisted)
+    );
+    
+    if (isGeneric) {
+      console.log(`Filtering out generic restaurant: ${restaurant.name}`);
+      return false;
+    }
+    
+    // For targeted cuisine searches, be more selective
+    if (targetCuisine) {
+      const rating = restaurant.rating || 0;
+      const totalRatings = restaurant.user_ratings_total || 0;
+      
+      // Require higher standards for supplementary restaurants
+      return rating >= 3.8 && totalRatings >= 50;
+    }
+    
+    return true;
+  }
+
   async analyzeRestaurants(restaurants: Restaurant[], preferences: UserPreferences): Promise<Restaurant[]> {
     try {
-      // First filter by cuisine type to ensure accuracy
-      const cuisineFiltered = this.filterByCuisineType(restaurants, preferences.cuisineType);
+      // First validate restaurants with strict cuisine filtering
+      const validatedRestaurants = await this.validateRestaurants(restaurants, preferences.cuisineType);
+      console.log(`AI validation complete: ${validatedRestaurants.length} authentic restaurants found`);
+      
+      // Then filter by cuisine type to ensure accuracy
+      const cuisineFiltered = this.filterByCuisineType(validatedRestaurants, preferences.cuisineType);
       
       // If we have fewer than 4 cuisine-specific restaurants, supplement with general restaurants
       let finalRestaurants = cuisineFiltered;
@@ -79,8 +123,9 @@ export class AIRestaurantAnalyzer {
         console.log(`Only ${cuisineFiltered.length} cuisine-specific restaurants found, supplementing with general results`);
         
         // Add non-cuisine specific restaurants to reach at least 8 total for better diversity
-        const remainingRestaurants = restaurants.filter(r => !cuisineFiltered.includes(r));
+        const remainingRestaurants = validatedRestaurants.filter(r => !cuisineFiltered.includes(r));
         const supplementary = remainingRestaurants
+          .filter(r => this.isHighQualityRestaurant(r, preferences.cuisineType))
           .sort((a, b) => (b.rating || 0) - (a.rating || 0))
           .slice(0, Math.max(8 - cuisineFiltered.length, 6));
         

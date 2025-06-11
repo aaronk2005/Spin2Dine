@@ -585,16 +585,23 @@ Return JSON in this exact format:
 
       const openai = new OpenAI({ apiKey: openaiKey });
 
-      const validationPrompt = `Analyze these establishments and determine which ones are authentic restaurants or food establishments. Exclude movie theaters, entertainment venues, hotels, banks, or any non-food businesses.
+      const validationPrompt = `You are a strict restaurant validator. Analyze these establishments and determine:
+1. Which ones are authentic restaurants/food establishments
+2. Exclude: movie theaters, entertainment venues, hotels, banks, non-food businesses
+3. CRITICAL: Also exclude restaurants that don't match the target cuisine or are too generic
+
+TARGET CUISINE: ${req.body.targetCuisine || 'Any'}
 
 ESTABLISHMENTS TO VALIDATE:
-${JSON.stringify(restaurants, null, 2)}
+${JSON.stringify(restaurants.slice(0, 20), null, 2)}
 
-Return JSON with only the valid restaurants:
+Be very strict - only include restaurants that truly serve the target cuisine or are high-quality general restaurants.
+
+Return JSON:
 {
   "validRestaurants": [
     {
-      "restaurantId": 0,
+      "restaurantId": "place_id_here",
       "isValid": true,
       "reason": "Authentic restaurant serving food"
     }
