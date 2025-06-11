@@ -117,7 +117,7 @@ export function HighTechWheel({
       let fontSize = Math.min(16, maxTextWidth / (restaurant.name.length * 0.5));
       fontSize = Math.max(10, fontSize);
       
-      ctx.font = `bold ${fontSize}px Inter`;
+      ctx.font = `${fontSize}px Arial, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       
@@ -156,7 +156,7 @@ export function HighTechWheel({
 
     // Draw center icon
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 16px Inter';
+    ctx.font = '16px Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(isAnimating ? '⚡' : '🎯', centerX, centerY);

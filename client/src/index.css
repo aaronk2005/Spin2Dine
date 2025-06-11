@@ -49,6 +49,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior: none;
+    overscroll-behavior-y: none;
+    -webkit-overscroll-behavior: none;
+    -webkit-overscroll-behavior-y: none;
   }
   
   * {
@@ -72,12 +75,40 @@
   html, body {
     overflow-x: hidden;
     position: relative;
+    height: 100%;
+  }
+  
+  /* Completely disable bounce/rubber band scrolling on iOS */
+  html {
+    position: fixed;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  body {
+    width: 100vw;
+    height: 100vh;
+    overflow: auto;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
   }
   
   /* Fix viewport issues on mobile browsers */
   .mobile-viewport-fix {
     min-height: 100vh;
     min-height: -webkit-fill-available;
+    overscroll-behavior: none;
+    -webkit-overscroll-behavior: none;
+  }
+  
+  /* Additional iOS Safari fixes */
+  #root {
+    height: 100%;
+    overscroll-behavior: none;
+    -webkit-overscroll-behavior: none;
   }
 }
 

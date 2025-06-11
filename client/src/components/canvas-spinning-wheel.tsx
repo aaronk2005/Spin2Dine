@@ -107,16 +107,16 @@ export function CanvasSpinningWheel({
       
       ctx.rotate(textRotation);
       
-      // Enhanced text styling with better contrast and premium font
+      // Simple, clean text styling
       ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = 'rgba(0,0,0,0.9)';
-      ctx.lineWidth = 2.5;
-      ctx.font = 'bold 16px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+      ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+      ctx.lineWidth = 1.5;
+      ctx.font = '14px Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.shadowColor = 'rgba(0,0,0,0.7)';
-      ctx.shadowBlur = 4;
-      ctx.shadowOffsetX = 1;
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 2;
+      ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = 1;
       
       // Increased width for radial text layout
