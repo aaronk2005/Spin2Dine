@@ -88,15 +88,24 @@ export function CanvasSpinningWheel({
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Draw text with proper wrapping
+      // Draw text perpendicular to segment for better fit
       const textAngle = startAngle + anglePerSegment / 2;
-      const textRadius = radius * 0.7;
+      const textRadius = radius * 0.65;
       const textX = centerX + Math.cos(textAngle) * textRadius;
       const textY = centerY + Math.sin(textAngle) * textRadius;
 
       ctx.save();
       ctx.translate(textX, textY);
-      ctx.rotate(textAngle + Math.PI / 2);
+      
+      // Make text perpendicular to the radius (radial orientation)
+      let textRotation = textAngle;
+      
+      // Flip text if it would be upside down (bottom half of wheel)
+      if (textAngle > Math.PI / 2 && textAngle < 3 * Math.PI / 2) {
+        textRotation += Math.PI;
+      }
+      
+      ctx.rotate(textRotation);
       
       // Enhanced text styling with better contrast and premium font
       ctx.fillStyle = '#FFFFFF';
@@ -110,11 +119,12 @@ export function CanvasSpinningWheel({
       ctx.shadowOffsetX = 1;
       ctx.shadowOffsetY = 1;
       
-      const maxWidth = Math.max(80, (radius * 1.2) / wheelItems.length); // Better adaptive width
+      // Increased width for radial text layout
+      const maxWidth = Math.max(120, (radius * 1.5) / wheelItems.length);
       let text = typeof item === 'string' ? item : item.name;
       
-      // Truncate long names with ellipsis
-      const maxLength = 15; // Maximum characters before truncation
+      // More generous truncation for perpendicular text
+      const maxLength = 20; // Increased maximum characters
       if (text.length > maxLength) {
         text = text.substring(0, maxLength - 3) + "...";
       }
