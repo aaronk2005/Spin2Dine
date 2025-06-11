@@ -480,6 +480,70 @@ Suggest new cuisines to try and search keywords. Return ONLY valid JSON:
     }
   });
 
+  // Smart Restaurant Discovery with GPT-4o
+  app.post("/api/ai/discover-restaurants", async (req, res) => {
+    try {
+      const { cuisine, location, radius, priceLevel } = req.body;
+      const openaiKey = process.env.OPENAI_API_KEY;
+      
+      if (!openaiKey) {
+        throw new Error("OpenAI API key not configured");
+      }
+
+      // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+      const openai = new OpenAI({ apiKey: openaiKey });
+
+      const discoveryPrompt = `You are an expert restaurant discovery assistant. Based on the selected cuisine type, help find the best restaurant search terms for Google Places API.
+
+SELECTED CUISINE: ${cuisine}
+LOCATION: ${location}
+SEARCH RADIUS: ${radius} meters
+PRICE LEVEL: ${priceLevel}
+
+Provide specific restaurant names, chain names, and search keywords that would find authentic ${cuisine} restaurants in this area. Include both well-known establishments and local gems.
+
+Return JSON with search strategies:
+{
+  "primarySearchTerms": ["term1", "term2", "term3"],
+  "chainRestaurants": ["chain1", "chain2"],
+  "localKeywords": ["keyword1", "keyword2"],
+  "cuisineVariations": ["variation1", "variation2"]
+}`;
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o",
+        messages: [
+          {
+            role: "system",
+            content: "You are an expert at finding authentic restaurants by cuisine type. Always respond with valid JSON only."
+          },
+          {
+            role: "user",
+            content: discoveryPrompt
+          }
+        ],
+        response_format: { type: "json_object" },
+        max_tokens: 1000,
+        temperature: 0.7
+      });
+
+      const searchStrategy = JSON.parse(response.choices[0].message.content || "{}");
+      res.json(searchStrategy);
+    } catch (error) {
+      console.error("GPT restaurant discovery error:", error);
+      
+      // Fallback search strategy
+      const fallbackStrategy = {
+        primarySearchTerms: [req.body.cuisine, "restaurant", "food"],
+        chainRestaurants: [],
+        localKeywords: [req.body.cuisine],
+        cuisineVariations: [req.body.cuisine]
+      };
+      
+      res.json(fallbackStrategy);
+    }
+  });
+
   // OpenAI AI Restaurant Analysis
   app.post("/api/ai/analyze-restaurants", async (req, res) => {
     try {
@@ -585,17 +649,16 @@ Return JSON in this exact format:
 
       const openai = new OpenAI({ apiKey: openaiKey });
 
-      const validationPrompt = `You are a strict restaurant validator. Analyze these establishments and determine:
-1. Which ones are authentic restaurants/food establishments
-2. Exclude: movie theaters, entertainment venues, hotels, banks, non-food businesses
-3. CRITICAL: Also exclude restaurants that don't match the target cuisine or are too generic
+      const validationPrompt = `You are a restaurant validator. Analyze these establishments and determine which ones are genuine restaurants or food establishments.
+
+EXCLUDE ONLY: movie theaters, entertainment venues, hotels, banks, pharmacies, gas stations, malls, non-food businesses
 
 TARGET CUISINE: ${req.body.targetCuisine || 'Any'}
 
 ESTABLISHMENTS TO VALIDATE:
 ${JSON.stringify(restaurants.slice(0, 20), null, 2)}
 
-Be very strict - only include restaurants that truly serve the target cuisine or are high-quality general restaurants.
+Include ALL authentic restaurants regardless of cuisine type - we will filter by cuisine later.
 
 Return JSON:
 {

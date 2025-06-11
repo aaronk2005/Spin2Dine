@@ -75,46 +75,84 @@ export class AIRestaurantAnalyzer {
   }
 
   private isHighQualityRestaurant(restaurant: Restaurant, targetCuisine?: string): boolean {
-    const name = restaurant.name.toLowerCase();
+    const rating = restaurant.rating || 0;
+    const totalRatings = restaurant.user_ratings_total || 0;
     
-    // Blacklist of generic restaurants that appear across all cuisine types
-    const genericRestaurantBlacklist = [
-      'sneaky dee', 'mandarin restaurant', 'mandarin', 'swiss chalet',
-      'kelsey', 'montana', 'boston pizza', 'the keg', 'milestones',
-      'earls', 'jack astor', 'shoeless joe', 'tim hortons', 'subway',
-      'mcdonald', 'burger king', 'wendy', 'a&w', 'kfc', 'pizza hut',
-      'domino', 'pizza pizza', 'mr. sub', 'quizno', 'harvey'
-    ];
-    
-    // Check if this is a blacklisted generic restaurant
-    const isGeneric = genericRestaurantBlacklist.some(blacklisted => 
-      name.includes(blacklisted)
-    );
-    
-    if (isGeneric) {
-      console.log(`Filtering out generic restaurant: ${restaurant.name}`);
-      return false;
+    // Basic quality requirements - not too strict
+    return rating >= 3.0 && totalRatings >= 10;
+  }
+
+  async getSearchStrategy(cuisine: string, location: string, radius: number): Promise<any> {
+    try {
+      const response = await fetch(`${this.baseUrl}/ai/discover-restaurants`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          cuisine,
+          location,
+          radius,
+          priceLevel: 2
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Strategy request failed: ${response.statusText}`);
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.warn("GPT search strategy failed, using fallback:", error);
+      return {
+        primarySearchTerms: [cuisine, "restaurant", "food"],
+        chainRestaurants: [],
+        localKeywords: [cuisine],
+        cuisineVariations: [cuisine]
+      };
     }
-    
-    // For targeted cuisine searches, be more selective
-    if (targetCuisine) {
-      const rating = restaurant.rating || 0;
-      const totalRatings = restaurant.user_ratings_total || 0;
-      
-      // Require higher standards for supplementary restaurants
-      return rating >= 3.8 && totalRatings >= 50;
+  }
+
+  async searchWithStrategy(strategy: any, preferences: UserPreferences): Promise<Restaurant[]> {
+    try {
+      const searchTerms = [
+        ...strategy.primarySearchTerms || [],
+        ...strategy.chainRestaurants || [],
+        ...strategy.localKeywords || []
+      ].slice(0, 5); // Limit to avoid too many API calls
+
+      const allResults: Restaurant[] = [];
+
+      for (const term of searchTerms) {
+        const response = await fetch(`${this.baseUrl}/places/search?location=${preferences.location}&radius=${preferences.radius}&type=restaurant&keyword=${encodeURIComponent(term)}`);
+        
+        if (response.ok) {
+          const data = await response.json();
+          if (data.results) {
+            allResults.push(...data.results);
+          }
+        }
+      }
+
+      // Remove duplicates by place_id
+      const uniqueRestaurants = allResults.filter((restaurant, index, self) => 
+        index === self.findIndex(r => r.place_id === restaurant.place_id)
+      );
+
+      return uniqueRestaurants;
+    } catch (error) {
+      console.warn("Strategy-based search failed:", error);
+      return [];
     }
-    
-    return true;
   }
 
   async analyzeRestaurants(restaurants: Restaurant[], preferences: UserPreferences): Promise<Restaurant[]> {
     try {
-      // First validate restaurants with strict cuisine filtering
-      const validatedRestaurants = await this.validateRestaurants(restaurants, preferences.cuisineType);
-      console.log(`AI validation complete: ${validatedRestaurants.length} authentic restaurants found`);
+      // Use basic validation to filter out obvious non-restaurants
+      const validatedRestaurants = this.localRestaurantFilter(restaurants);
+      console.log(`Local validation complete: ${validatedRestaurants.length} authentic restaurants found`);
       
-      // Then filter by cuisine type to ensure accuracy
+      // Filter by cuisine type to ensure accuracy
       const cuisineFiltered = this.filterByCuisineType(validatedRestaurants, preferences.cuisineType);
       
       // If we have fewer than 4 cuisine-specific restaurants, supplement with general restaurants
