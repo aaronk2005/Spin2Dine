@@ -173,7 +173,7 @@ export default function Home() {
   // Hero Section
   if (currentState === "hero") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-700 tech-grid">
         <div className="max-w-7xl mx-auto px-6 pt-16 pb-20">
           {/* Theme Toggle - Top Right */}
           <div className="fixed top-6 right-6 z-50">
@@ -186,7 +186,7 @@ export default function Home() {
               <Logo size="2xl" showText={true} variant="glow" className="scale-150" />
             </div>
             
-            <p className="text-2xl md:text-3xl text-slate-600 mb-12 max-w-4xl mx-auto leading-relaxed font-light">
+            <p className="text-2xl md:text-3xl text-slate-600 dark:text-slate-300 mb-12 max-w-4xl mx-auto leading-relaxed font-light">
               AI-powered restaurant discovery meets the thrill of chance
             </p>
             
