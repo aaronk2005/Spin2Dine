@@ -173,49 +173,50 @@ export default function Home() {
   // Hero Section
   if (currentState === "hero") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid">
-        <div className="max-w-7xl mx-auto px-6 pt-16 pb-20">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid safe-area-inset">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-16 sm:pb-20">
           {/* Floating Header */}
           <div className="text-center mb-20">
             <div className="flex justify-center mb-8 animate-float">
               <Logo size="2xl" showText={true} variant="glow" className="scale-150" />
             </div>
             
-            <p className="text-2xl md:text-3xl text-slate-600 mb-12 max-w-4xl mx-auto leading-relaxed font-light">
+            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-slate-600 mb-8 sm:mb-12 max-w-4xl mx-auto leading-relaxed font-light px-4">
               AI-powered restaurant discovery meets the thrill of chance
             </p>
             
             {/* Tech feature badges */}
-            <div className="mb-16 flex flex-wrap justify-center gap-6">
-              <TechCard variant="glass" className="px-6 py-4">
-                <div className="flex items-center gap-3">
-                  <Sparkles className="w-6 h-6 text-orange-500" />
-                  <span className="text-slate-700 font-semibold">AI-Powered Matching</span>
+            <div className="mb-12 sm:mb-16 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-6 px-4">
+              <TechCard variant="glass" className="px-4 sm:px-6 py-3 sm:py-4 w-full sm:w-auto">
+                <div className="flex items-center justify-center sm:justify-start gap-3">
+                  <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-orange-500" />
+                  <span className="text-slate-700 font-semibold text-sm sm:text-base">AI-Powered Matching</span>
                 </div>
               </TechCard>
-              <TechCard variant="glass" className="px-6 py-4">
-                <div className="flex items-center gap-3">
-                  <Zap className="w-6 h-6 text-blue-500" />
-                  <span className="text-slate-700 font-semibold">Instant Results</span>
+              <TechCard variant="glass" className="px-4 sm:px-6 py-3 sm:py-4 w-full sm:w-auto">
+                <div className="flex items-center justify-center sm:justify-start gap-3">
+                  <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-blue-500" />
+                  <span className="text-slate-700 font-semibold text-sm sm:text-base">Instant Results</span>
                 </div>
               </TechCard>
-              <TechCard variant="glass" className="px-6 py-4">
-                <div className="flex items-center gap-3">
-                  <Star className="w-6 h-6 text-yellow-500" />
-                  <span className="text-slate-700 font-semibold">Verified Reviews</span>
+              <TechCard variant="glass" className="px-4 sm:px-6 py-3 sm:py-4 w-full sm:w-auto">
+                <div className="flex items-center justify-center sm:justify-start gap-3">
+                  <Star className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-500" />
+                  <span className="text-slate-700 font-semibold text-sm sm:text-base">Verified Reviews</span>
                 </div>
               </TechCard>
             </div>
             
             <Button
               onClick={handleStartExperience}
-              className="group relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-16 py-8 text-2xl font-bold rounded-3xl shadow-2xl transform hover:scale-105 transition-all duration-300 mb-6"
+              className="group relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-8 sm:px-12 lg:px-16 py-4 sm:py-6 lg:py-8 text-lg sm:text-xl lg:text-2xl font-bold rounded-2xl sm:rounded-3xl shadow-2xl transform hover:scale-105 transition-all duration-300 mb-6 touch-manipulation"
             >
               <div className="absolute inset-0 shimmer" />
-              <span className="relative z-10 flex items-center gap-3">
-                <Sparkles className="w-6 h-6" />
-                Launch Discovery
-                <Zap className="w-6 h-6 group-hover:animate-pulse" />
+              <span className="relative z-10 flex items-center gap-2 sm:gap-3">
+                <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
+                <span className="hidden xs:inline">Launch Discovery</span>
+                <span className="xs:hidden">Start</span>
+                <Zap className="w-5 h-5 sm:w-6 sm:h-6 group-hover:animate-pulse" />
               </span>
             </Button>
             
