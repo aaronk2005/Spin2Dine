@@ -176,8 +176,8 @@ export function RestaurantResults({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
-      <div className="max-w-7xl mx-auto p-4 sm:p-6 pt-8 sm:pt-12">
+    <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
+      <div className="max-w-7xl mx-auto p-3 sm:p-6 pt-6 sm:pt-12">
         {/* Header */}
         <div className="text-center mb-8 sm:mb-12">
           <div className="inline-flex items-center bg-green-100 text-green-800 px-4 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg mb-4 sm:mb-6 shadow-lg">
@@ -403,25 +403,25 @@ export function RestaurantResults({
         </div>
 
         {/* Action Buttons */}
-        <div className="px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div className="px-3 sm:px-6 lg:px-8">
+          <div className="flex flex-col space-y-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:space-y-0 max-w-5xl mx-auto">
             <Button
               onClick={onSpinAgain}
-              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-sm sm:text-base lg:text-lg px-4 sm:px-6 lg:px-8 py-3 sm:py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 w-full"
+              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-base sm:text-base lg:text-lg px-6 py-4 sm:py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 w-full min-h-[52px] touch-manipulation"
             >
               🎲 Spin Again
             </Button>
             <Button
               variant="outline"
               onClick={onEditPreferences}
-              className="border-2 border-blue-200 hover:border-purple-500 hover:bg-blue-50 font-bold text-sm sm:text-base lg:text-lg px-4 sm:px-6 lg:px-8 py-3 sm:py-4 rounded-xl w-full"
+              className="border-2 border-blue-200 hover:border-purple-500 hover:bg-blue-50 font-bold text-base sm:text-base lg:text-lg px-6 py-4 sm:py-4 rounded-xl w-full min-h-[52px] touch-manipulation"
             >
               ⚙️ Edit Preferences
             </Button>
             <Button
               variant="outline"
               onClick={onReturnHome}
-              className="border-2 border-gray-200 hover:border-gray-500 hover:bg-gray-50 text-gray-600 hover:text-gray-800 font-bold text-sm sm:text-base lg:text-lg px-4 sm:px-6 lg:px-8 py-3 sm:py-4 rounded-xl w-full"
+              className="border-2 border-gray-200 hover:border-gray-500 hover:bg-gray-50 text-gray-600 hover:text-gray-800 font-bold text-base sm:text-base lg:text-lg px-6 py-4 sm:py-4 rounded-xl w-full min-h-[52px] touch-manipulation"
             >
               🏠 Return to Home
             </Button>

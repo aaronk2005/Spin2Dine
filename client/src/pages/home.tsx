@@ -173,8 +173,8 @@ export default function Home() {
   // Hero Section
   if (currentState === "hero") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid safe-area-inset">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-16 sm:pb-20">
+      <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid safe-area-inset">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 pt-8 sm:pt-16 pb-12 sm:pb-20">
           {/* Floating Header */}
           <div className="text-center mb-20">
             <div className="flex justify-center mb-8 animate-float">
@@ -207,18 +207,19 @@ export default function Home() {
               </TechCard>
             </div>
             
-            <Button
-              onClick={handleStartExperience}
-              className="group relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-8 sm:px-12 lg:px-16 py-4 sm:py-6 lg:py-8 text-lg sm:text-xl lg:text-2xl font-bold rounded-2xl sm:rounded-3xl shadow-2xl transform hover:scale-105 transition-all duration-300 mb-6 touch-manipulation"
-            >
-              <div className="absolute inset-0 shimmer" />
-              <span className="relative z-10 flex items-center gap-2 sm:gap-3">
-                <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
-                <span className="hidden xs:inline">Launch Discovery</span>
-                <span className="xs:hidden">Start</span>
-                <Zap className="w-5 h-5 sm:w-6 sm:h-6 group-hover:animate-pulse" />
-              </span>
-            </Button>
+            <div className="w-full max-w-md mx-auto px-4">
+              <Button
+                onClick={handleStartExperience}
+                className="group relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-8 py-5 text-lg font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300 mb-6 touch-manipulation w-full min-h-[60px]"
+              >
+                <div className="absolute inset-0 shimmer" />
+                <span className="relative z-10 flex items-center justify-center gap-3">
+                  <Sparkles className="w-6 h-6" />
+                  Launch Discovery
+                  <Zap className="w-6 h-6 group-hover:animate-pulse" />
+                </span>
+              </Button>
+            </div>
             
             <div className="flex items-center justify-center gap-2 text-slate-500 font-mono text-sm">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
