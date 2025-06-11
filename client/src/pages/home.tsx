@@ -578,9 +578,9 @@ export default function Home() {
               <Logo size="xl" showText={false} variant="glow" />
             </div>
             
-            <h2 className="text-3xl font-bold text-slate-800 mb-6">No Restaurants Found</h2>
+            <h2 className="text-3xl font-bold text-slate-800 mb-6">Search Results Limited</h2>
             <p className="text-slate-600 mb-8 leading-relaxed">
-              We couldn't find any {selectedCuisine} restaurants matching your preferences. Try expanding your search area or selecting a different cuisine type.
+              We found very few {selectedCuisine} restaurants matching your exact preferences. Try adjusting your price range or location radius for more options.
             </p>
             
             <div className="space-y-4">
