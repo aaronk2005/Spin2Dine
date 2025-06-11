@@ -98,32 +98,40 @@ export function CanvasSpinningWheel({
       ctx.translate(textX, textY);
       ctx.rotate(textAngle + Math.PI / 2);
       
+      // Enhanced text styling with better contrast
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+      ctx.lineWidth = 3;
+      ctx.font = 'bold 14px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.shadowColor = 'rgba(0,0,0,0.5)';
-      ctx.shadowBlur = 2;
       
-      const maxWidth = (radius * 0.8) / wheelItems.length; // Adaptive width based on segment count
+      const maxWidth = Math.max(80, (radius * 1.2) / wheelItems.length); // Better adaptive width
       const text = typeof item === 'string' ? item : item.name;
       const textWidth = ctx.measureText(text).width;
       
       if (textWidth > maxWidth) {
         const words = text.split(' ');
         if (words.length > 1) {
-          // Multi-word: split into two lines
+          // Multi-word: split into two lines with better spacing
           const midPoint = Math.ceil(words.length / 2);
           const firstLine = words.slice(0, midPoint).join(' ');
           const secondLine = words.slice(midPoint).join(' ');
-          ctx.fillText(firstLine, 0, -8);
-          ctx.fillText(secondLine, 0, 8);
+          
+          // Add text stroke for better readability
+          ctx.strokeText(firstLine, 0, -10);
+          ctx.fillText(firstLine, 0, -10);
+          ctx.strokeText(secondLine, 0, 10);
+          ctx.fillText(secondLine, 0, 10);
         } else {
-          // Single long word: use smaller font
-          ctx.font = 'bold 9px Inter, sans-serif';
+          // Single long word: use smaller font with stroke
+          ctx.font = 'bold 10px Inter, sans-serif';
+          ctx.strokeText(text, 0, 0);
           ctx.fillText(text, 0, 0);
         }
       } else {
+        // Normal text with stroke for better visibility
+        ctx.strokeText(text, 0, 0);
         ctx.fillText(text, 0, 0);
       }
       ctx.restore();
@@ -307,13 +315,7 @@ export function CanvasSpinningWheel({
           className="rounded-full shadow-2xl cursor-pointer border-4 border-white"
           onClick={spin}
         />
-        {!isAnimating && wheelItems.length > 0 && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="bg-black bg-opacity-60 text-white px-6 py-3 rounded-full text-sm font-bold backdrop-blur-sm">
-              Click to spin!
-            </div>
-          </div>
-        )}
+
       </div>
 
       <Button
