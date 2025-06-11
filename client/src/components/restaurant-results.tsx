@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useGooglePlaces } from "@/hooks/use-google-places";
-import { googlePlacesService } from "@/lib/google-places";
+import { googlePlacesService } from "@/lib/google-places-simple";
 
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 

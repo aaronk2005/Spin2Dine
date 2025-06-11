@@ -206,24 +206,13 @@ export class GooglePlacesService {
         // Ensure variety by diversifying cuisine types
         const diversifiedRestaurants = this.diversifyRestaurantSelection(restaurants);
         
-        // Apply LLM-powered restaurant validation first
+        // Skip AI validation and use restaurants directly
         let validatedRestaurants = diversifiedRestaurants;
-        try {
-          console.log(`Validating ${diversifiedRestaurants.length} establishments with AI...`);
-          validatedRestaurants = await aiRestaurantAnalyzer.validateRestaurants(diversifiedRestaurants);
-          console.log(`AI validation complete: ${validatedRestaurants.length} authentic restaurants found`);
-        } catch (error) {
-          console.warn("AI validation failed, using local filtering:", error);
-        }
+        console.log(`Using ${validatedRestaurants.length} restaurants without AI validation`);
 
-        // Apply AI-powered restaurant analysis with GPT-4
-        try {
-          console.log(`Analyzing ${validatedRestaurants.length} validated restaurants with AI...`);
-          const aiAnalyzedRestaurants = await aiRestaurantAnalyzer.analyzeRestaurants(validatedRestaurants, preferences);
-          console.log(`AI analysis complete:`, aiAnalyzedRestaurants.length, aiAnalyzedRestaurants);
-          return aiAnalyzedRestaurants;
-        } catch (error) {
-          console.warn("AI analysis failed, using fallback:", error);
+        // Return restaurants directly without AI analysis to ensure we get results
+        console.log(`Returning ${validatedRestaurants.length} restaurants directly`);
+        return validatedRestaurants.slice(0, 12); // Limit to 12 for spinning wheel
           // Fallback to local intelligence if AI fails
           const intelligentlyEnhanced = intelligentSearch.enhanceRestaurantSearch(
             validatedRestaurants, 

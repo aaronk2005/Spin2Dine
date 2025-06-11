@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { googlePlacesService } from "@/lib/google-places";
+import { googlePlacesService } from "@/lib/google-places-simple";
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 import { apiRequest } from "@/lib/queryClient";
 
