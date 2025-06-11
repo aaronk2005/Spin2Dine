@@ -153,7 +153,7 @@ export class AIRestaurantAnalyzer {
       console.log(`Local validation complete: ${validatedRestaurants.length} authentic restaurants found`);
       
       // Filter by cuisine type to ensure accuracy
-      const cuisineFiltered = this.filterByCuisineType(validatedRestaurants, preferences.cuisineType);
+      const cuisineFiltered = this.filterByCuisineType(validatedRestaurants, preferences.cuisineType || 'any');
       
       // If we have fewer than 4 cuisine-specific restaurants, supplement with general restaurants
       let finalRestaurants = cuisineFiltered;
@@ -336,7 +336,9 @@ Return JSON in this exact format:
   }
 
   private filterByCuisineType(restaurants: Restaurant[], cuisineType?: string): Restaurant[] {
-    if (!cuisineType) return restaurants;
+    if (!cuisineType || cuisineType.toLowerCase() === 'any') {
+      return restaurants;
+    }
 
     // Normalize cuisine type to title case for lookup
     const normalizedCuisine = cuisineType.charAt(0).toUpperCase() + cuisineType.slice(1).toLowerCase();
@@ -383,6 +385,13 @@ Return JSON in this exact format:
     });
     
     console.log(`Filtered ${restaurants.length} restaurants to ${filtered.length} for ${normalizedCuisine}`);
+    
+    // If we found fewer than 4 cuisine-specific restaurants, include all restaurants
+    if (filtered.length < 4) {
+      console.log(`Only ${filtered.length} cuisine-specific found, including all ${restaurants.length} restaurants`);
+      return restaurants;
+    }
+    
     return filtered;
   }
 
