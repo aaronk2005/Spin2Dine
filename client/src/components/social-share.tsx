@@ -95,15 +95,16 @@ export function SocialShare({ restaurant }: SocialShareProps) {
     <div className="relative">
       <Button
         onClick={shareViaNative}
-        className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-6 py-3 rounded-full shadow-lg transition-all duration-300 flex items-center gap-2"
+        className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-full shadow-lg transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
       >
-        <Share2 className="w-5 h-5" />
-        Share Discovery
+        <Share2 className="w-4 h-4 sm:w-5 sm:h-5" />
+        <span className="hidden xs:inline">Share Discovery</span>
+        <span className="xs:hidden">Share</span>
       </Button>
 
       {/* Share Menu (for browsers without native share) */}
       {showShareMenu && !navigator.share && (
-        <Card className="absolute top-full mt-2 right-0 z-50 w-80 shadow-xl border-2 border-blue-200">
+        <Card className="absolute top-full mt-2 right-0 sm:left-1/2 sm:-translate-x-1/2 z-50 w-72 sm:w-80 shadow-xl border-2 border-blue-200">
           <CardContent className="p-4">
             <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
               <Share2 className="w-4 h-4" />

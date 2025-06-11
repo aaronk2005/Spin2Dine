@@ -4,6 +4,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Mobile-first responsive utilities */
+@layer utilities {
+  .xs:hidden {
+    display: none;
+  }
+  
+  @media (min-width: 475px) {
+    .xs:inline {
+      display: inline;
+    }
+    .xs:hidden {
+      display: none;
+    }
+  }
+  
+  .safe-area-inset {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+  
+  .text-size-adjust-none {
+    -webkit-text-size-adjust: none;
+    -moz-text-size-adjust: none;
+    -ms-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+}
+
 :root {
   /* Light theme colors */
   --background: 0 0% 100%;

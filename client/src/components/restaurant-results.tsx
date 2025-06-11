@@ -302,12 +302,12 @@ export function RestaurantResults({
 
         {/* Alternative Options */}
         {alternativeRestaurants.length > 0 && (
-          <div className="mb-12">
-            <h3 className="text-3xl font-bold text-gray-800 mb-8 text-center">
+          <div className="mb-12 px-4">
+            <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 sm:mb-8 text-center">
               Other Great Options
-              <span className="block text-sm font-normal text-gray-500 mt-2">Click any restaurant to view in Google Maps</span>
+              <span className="block text-xs sm:text-sm font-normal text-gray-500 mt-2">Click any restaurant to view in Google Maps</span>
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-7xl mx-auto">
               {alternativeRestaurants.slice(0, 6).map((restaurant) => (
                 <Card 
                   key={restaurant.place_id} 
@@ -394,34 +394,34 @@ export function RestaurantResults({
         )}
 
         {/* Social Share Section */}
-        <div className="text-center mb-8">
-          <h3 className="text-2xl font-bold text-gray-800 mb-4">Share Your Discovery</h3>
-          <p className="text-gray-600 mb-6">Let your friends know about this amazing restaurant!</p>
+        <div className="text-center mb-8 px-4">
+          <h3 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3 sm:mb-4">Share Your Discovery</h3>
+          <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">Let your friends know about this amazing restaurant!</p>
           <div className="flex justify-center">
             <SocialShare restaurant={selectedRestaurant} />
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="text-center space-y-6">
-          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 px-4">
+        <div className="px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
             <Button
               onClick={onSpinAgain}
-              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
+              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-sm sm:text-base lg:text-lg px-4 sm:px-6 lg:px-8 py-3 sm:py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 w-full"
             >
               🎲 Spin Again
             </Button>
             <Button
               variant="outline"
               onClick={onEditPreferences}
-              className="border-2 border-blue-200 hover:border-purple-500 hover:bg-blue-50 font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto"
+              className="border-2 border-blue-200 hover:border-purple-500 hover:bg-blue-50 font-bold text-sm sm:text-base lg:text-lg px-4 sm:px-6 lg:px-8 py-3 sm:py-4 rounded-xl w-full"
             >
               ⚙️ Edit Preferences
             </Button>
             <Button
               variant="outline"
               onClick={onReturnHome}
-              className="border-2 border-gray-200 hover:border-gray-500 hover:bg-gray-50 text-gray-600 hover:text-gray-800 font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto"
+              className="border-2 border-gray-200 hover:border-gray-500 hover:bg-gray-50 text-gray-600 hover:text-gray-800 font-bold text-sm sm:text-base lg:text-lg px-4 sm:px-6 lg:px-8 py-3 sm:py-4 rounded-xl w-full"
             >
               🏠 Return to Home
             </Button>
