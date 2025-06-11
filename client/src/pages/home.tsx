@@ -433,10 +433,16 @@ export default function Home() {
           <TechCard variant="gradient" className="p-12 max-w-xl mx-auto">
             <div className="space-y-6">
               <div className="flex justify-center items-center">
-                <div className="relative w-32 h-32 flex items-center justify-center">
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 opacity-20 animate-spin-slow"></div>
-                  <div className="text-8xl animate-bounce filter drop-shadow-lg z-10 flex items-center justify-center">
-                    {cuisineEmoji}
+                <div className="relative w-40 h-40 flex items-center justify-center">
+                  {/* Outer rotating ring */}
+                  <div className="absolute inset-0 rounded-full border-4 border-blue-300 opacity-30 animate-spin-slow"></div>
+                  {/* Inner rotating ring - opposite direction */}
+                  <div className="absolute inset-2 rounded-full border-2 border-purple-300 opacity-40 animate-spin" style={{animationDirection: 'reverse', animationDuration: '4s'}}></div>
+                  {/* Center emoji with perfect centering */}
+                  <div className="absolute inset-0 flex items-center justify-center z-10">
+                    <div className="text-8xl animate-bounce filter drop-shadow-lg leading-none" style={{lineHeight: '1', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                      {cuisineEmoji}
+                    </div>
                   </div>
                 </div>
               </div>
