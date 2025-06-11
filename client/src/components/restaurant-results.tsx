@@ -313,16 +313,20 @@ export function RestaurantResults({
                   className="group overflow-hidden hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white/90 backdrop-blur-sm border border-orange-100 hover:scale-105 hover:border-orange-300 relative"
                   onClick={() => handleAlternativeClick(restaurant)}
                 >
-                  {/* Google Maps indicator - hover only */}
-                  <div className="absolute bottom-2 right-2 z-10 bg-blue-600 text-white p-2 rounded-full shadow-lg text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    🗺️
-                  </div>
+
                   <div className="relative">
                     <img
                       src={getPhotoUrl(restaurant)}
                       alt={restaurant.name}
                       className="w-full h-48 object-cover group-hover:brightness-110 transition-all duration-300"
                     />
+
+                    {/* Google Maps Icon - Bottom Right of Image */}
+                    <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full shadow-lg transition-colors duration-200">
+                        🗺️
+                      </div>
+                    </div>
                     
                     {/* Rating Badge */}
                     {restaurant.rating && (
@@ -338,9 +342,16 @@ export function RestaurantResults({
                       </Badge>
                     </div>
 
-                    {/* Quick Action Buttons */}
-                    <div className="absolute bottom-3 right-3 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      {restaurant.website && (
+                    {/* Google Maps Icon - Bottom Right of Image */}
+                    <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full shadow-lg transition-colors duration-200">
+                        🗺️
+                      </div>
+                    </div>
+
+                    {/* Website Button - Keep if exists */}
+                    {restaurant.website && (
+                      <div className="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <button
                           onClick={(e) => handleWebsiteClick(e, restaurant.website)}
                           className="bg-green-600 hover:bg-green-700 text-white p-2 rounded-full shadow-lg transition-colors duration-200"
@@ -348,15 +359,8 @@ export function RestaurantResults({
                         >
                           🌐
                         </button>
-                      )}
-                      <button
-                        onClick={(e) => handleLocationClick(e, restaurant)}
-                        className="bg-red-600 hover:bg-red-700 text-white p-2 rounded-full shadow-lg transition-colors duration-200"
-                        title="View on Google Maps"
-                      >
-                        📍
-                      </button>
-                    </div>
+                      </div>
+                    )}
                   </div>
                   
                   <CardContent className="p-6">
