@@ -313,11 +313,16 @@ export default function Home() {
     return <PreferencesForm onComplete={handlePreferencesComplete} />;
   }
 
-  // Loading State
+  // Loading State - wait until restaurants are loaded
   if (currentState === "loading") {
     return (
       <RestaurantLoading 
-        onComplete={() => setCurrentState("restaurant-spinning")}
+        onComplete={() => {
+          // Only advance if we have restaurants loaded
+          if (restaurants && restaurants.length > 0) {
+            setCurrentState("restaurant-spinning");
+          }
+        }}
       />
     );
   }

@@ -98,14 +98,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Location is required" });
       }
 
-      // Search for restaurants with multiple API calls to get comprehensive results
+      // Enhanced search queries with cuisine-specific keywords
+      const getCuisineKeywords = (cuisine: string) => {
+        const keywordMap: { [key: string]: string[] } = {
+          'french': ['french', 'bistro', 'brasserie', 'continental', 'fine dining'],
+          'italian': ['italian', 'pizza', 'pasta', 'pizzeria'],
+          'japanese': ['japanese', 'sushi', 'ramen', 'hibachi'],
+          'chinese': ['chinese', 'dim sum', 'wok', 'asian'],
+          'mexican': ['mexican', 'taco', 'burrito', 'tex-mex'],
+          'indian': ['indian', 'curry', 'tandoori', 'masala'],
+          'thai': ['thai', 'pad thai', 'tom yum', 'asian'],
+          'american': ['american', 'burger', 'steakhouse', 'grill'],
+          'korean': ['korean', 'bbq', 'kimchi', 'asian'],
+          'vietnamese': ['vietnamese', 'pho', 'banh mi', 'asian']
+        };
+        return keywordMap[cuisine.toLowerCase()] || [cuisine];
+      };
+
+      const keywords = getCuisineKeywords(cuisine);
       const searchQueries = [
-        { type: "restaurant", keyword: cuisine },
-        { type: "restaurant", keyword: cuisine === "japanese" ? "sushi" : cuisine },
-        { type: "restaurant", keyword: cuisine },
-        { type: "meal_takeaway" },
-        { type: "meal_delivery" },
-        { type: "food" }
+        { type: "restaurant", keyword: keywords[0] },
+        { type: "restaurant", keyword: keywords[1] || cuisine },
+        { type: "restaurant", keyword: keywords[2] || cuisine },
+        { type: "meal_takeaway", keyword: keywords[0] },
+        { type: "meal_delivery", keyword: keywords[0] },
+        { type: "food", keyword: cuisine }
       ];
 
       const allRestaurants = new Set();

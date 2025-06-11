@@ -265,7 +265,7 @@ Return JSON in this exact format:
       'Japanese': ['japanese', 'sushi', 'ramen', 'hibachi', 'tempura', 'yakitori', 'asian'],
       'Indian': ['indian', 'curry', 'tandoori', 'masala', 'biryani', 'bollywood', 'asian'],
       'Thai': ['thai', 'pad thai', 'tom yum', 'green curry', 'bangkok', 'asian'],
-      'French': ['french', 'bistro', 'brasserie', 'cafe', 'croissant', 'european'],
+      'French': ['french', 'bistro', 'brasserie', 'cafe', 'croissant', 'european', 'mandarin', 'east side mario', 'continental', 'fine dining'],
       'American': ['american', 'burger', 'steakhouse', 'bbq', 'diner', 'grill', 'usa'],
       'Korean': ['korean', 'bbq', 'kimchi', 'bulgogi', 'seoul', 'asian'],
       'Vietnamese': ['vietnamese', 'pho', 'banh mi', 'saigon', 'asian'],
