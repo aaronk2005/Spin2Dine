@@ -244,15 +244,18 @@ export function HighTechWheel({
   }, [drawWheel]);
 
   return (
-    <div className="flex flex-col items-center space-y-8">
+    <div className="flex flex-col items-center space-y-6 sm:space-y-8 px-3 sm:px-0">
       {/* Wheel Container */}
-      <TechCard variant="glass" className="p-8">
+      <TechCard variant="glass" className="p-4 sm:p-8 w-full max-w-md mx-auto">
         <div className="relative">
           <canvas
             ref={canvasRef}
-            width={450}
-            height={450}
-            className="drop-shadow-2xl"
+            width={400}
+            height={400}
+            className="drop-shadow-2xl w-full h-auto max-w-[400px] touch-manipulation"
+            onClick={spin}
+            onTouchStart={spin}
+            style={{ touchAction: 'manipulation' }}
           />
           
           {!isAnimating && (
