@@ -68,11 +68,11 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
         </motion.div>
 
         {/* Animated Food Icons */}
-        <div className="relative mb-12 h-24 flex items-center justify-center">
+        <div className="mb-12 h-24 flex items-center justify-center gap-8">
           {["🍕", "🍔", "🍜", "🌮", "🍣"].map((emoji, index) => (
             <motion.div
               key={emoji}
-              className="absolute text-4xl"
+              className="text-4xl flex items-center justify-center w-12 h-12"
               animate={{
                 rotate: 360,
                 scale: [1, 1.2, 1],
@@ -82,8 +82,10 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
                 scale: { duration: 2, repeat: Infinity, delay: index * 0.2 }
               }}
               style={{
-                left: `${20 + index * 15}%`,
-                transform: `translateX(-50%)`
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                lineHeight: '1'
               }}
             >
               {emoji}
