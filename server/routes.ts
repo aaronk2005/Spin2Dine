@@ -135,8 +135,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         url.searchParams.append("type", query.type);
         if (query.keyword) url.searchParams.append("keyword", query.keyword);
         if (priceLevel && priceLevel >= 1 && priceLevel <= 4) {
-          url.searchParams.append("minprice", Math.max(1, priceLevel - 1).toString());
-          url.searchParams.append("maxprice", Math.min(4, priceLevel + 1).toString());
+          url.searchParams.append("minprice", priceLevel.toString());
+          url.searchParams.append("maxprice", priceLevel.toString());
         }
         url.searchParams.append("key", apiKey);
 

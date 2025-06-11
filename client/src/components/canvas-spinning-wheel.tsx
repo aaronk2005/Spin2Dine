@@ -107,12 +107,19 @@ export function CanvasSpinningWheel({
       ctx.textBaseline = 'middle';
       
       const maxWidth = Math.max(80, (radius * 1.2) / wheelItems.length); // Better adaptive width
-      const text = typeof item === 'string' ? item : item.name;
+      let text = typeof item === 'string' ? item : item.name;
+      
+      // Truncate long names with ellipsis
+      const maxLength = 15; // Maximum characters before truncation
+      if (text.length > maxLength) {
+        text = text.substring(0, maxLength - 3) + "...";
+      }
+      
       const textWidth = ctx.measureText(text).width;
       
       if (textWidth > maxWidth) {
         const words = text.split(' ');
-        if (words.length > 1) {
+        if (words.length > 1 && !text.includes('...')) {
           // Multi-word: split into two lines with better spacing
           const midPoint = Math.ceil(words.length / 2);
           const firstLine = words.slice(0, midPoint).join(' ');
@@ -124,7 +131,7 @@ export function CanvasSpinningWheel({
           ctx.strokeText(secondLine, 0, 10);
           ctx.fillText(secondLine, 0, 10);
         } else {
-          // Single long word: use smaller font with stroke
+          // Single word or already truncated: use smaller font with stroke
           ctx.font = 'bold 10px Inter, sans-serif';
           ctx.strokeText(text, 0, 0);
           ctx.fillText(text, 0, 0);

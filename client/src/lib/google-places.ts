@@ -40,7 +40,7 @@ export class GooglePlacesService {
           location,
           radius: baseRadius,
           cuisine: preferences.cuisineType,
-          priceLevel: preferences.priceRanges[0] || 2
+          priceLevel: preferences.priceRanges && preferences.priceRanges.length > 0 ? preferences.priceRanges[0] : 2
         })
       });
 
