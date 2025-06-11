@@ -419,9 +419,9 @@ export function RestaurantResults({
               ⚙️ Edit Preferences
             </Button>
             <Button
-              variant="ghost"
+              variant="outline"
               onClick={onReturnHome}
-              className="text-gray-600 hover:text-gray-800 hover:bg-gray-100 font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto"
+              className="border-2 border-gray-200 hover:border-gray-500 hover:bg-gray-50 text-gray-600 hover:text-gray-800 font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto"
             >
               🏠 Return to Home
             </Button>
