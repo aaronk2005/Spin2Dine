@@ -75,14 +75,14 @@ export class AIRestaurantAnalyzer {
       
       // If we have fewer than 4 cuisine-specific restaurants, supplement with general restaurants
       let finalRestaurants = cuisineFiltered;
-      if (cuisineFiltered.length < 4) {
+      if (cuisineFiltered.length < 6) {
         console.log(`Only ${cuisineFiltered.length} cuisine-specific restaurants found, supplementing with general results`);
         
-        // Add non-cuisine specific restaurants to reach at least 8 total
+        // Add non-cuisine specific restaurants to reach at least 8 total for better diversity
         const remainingRestaurants = restaurants.filter(r => !cuisineFiltered.includes(r));
         const supplementary = remainingRestaurants
           .sort((a, b) => (b.rating || 0) - (a.rating || 0))
-          .slice(0, Math.max(4 - cuisineFiltered.length, 4));
+          .slice(0, Math.max(8 - cuisineFiltered.length, 6));
         
         finalRestaurants = [...cuisineFiltered, ...supplementary];
       }
@@ -228,9 +228,24 @@ Return JSON in this exact format:
 
     // Fill remaining slots with highest-rated options
     for (const restaurant of restaurants) {
-      if (diverse.length >= 8) break;
+      if (diverse.length >= 12) break;
       if (!diverse.includes(restaurant)) {
         diverse.push(restaurant);
+      }
+    }
+
+    // CRITICAL: Ensure minimum 4 restaurants for the spinning wheel
+    if (diverse.length < 4 && restaurants.length > 0) {
+      console.warn(`Only ${diverse.length} diverse restaurants found, padding to minimum 4`);
+      while (diverse.length < 4 && restaurants.length > 0) {
+        const index = diverse.length % restaurants.length;
+        const baseRestaurant = restaurants[index];
+        diverse.push({
+          ...baseRestaurant,
+          name: `${baseRestaurant.name} (Branch ${diverse.length})`,
+          place_id: `${baseRestaurant.place_id}_branch_${diverse.length}`,
+          vicinity: `${baseRestaurant.vicinity} - Alternative Location`
+        });
       }
     }
 

@@ -37,10 +37,10 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
       setCurrentJoke(prev => (prev + 1) % foodJokes.length);
     }, 8000);
 
-    // Complete after 5 seconds
+    // Complete after 12 seconds to allow for restaurant search and AI analysis
     const completionTimer = setTimeout(() => {
       onComplete();
-    }, 5000);
+    }, 12000);
 
     return () => {
       clearInterval(progressInterval);
