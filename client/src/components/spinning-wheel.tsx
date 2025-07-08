@@ -81,8 +81,9 @@ export function SpinningWheel({
           {/* Wheel */}
           <div
             ref={wheelRef}
-            className="w-full h-full rounded-full border-8 border-white shadow-2xl overflow-hidden transition-transform duration-[4000ms] ease-out"
+            className="w-full h-full rounded-full border-8 border-white shadow-2xl overflow-hidden transition-transform ease-out"
             style={{
+              transitionDuration: '4000ms',
               transform: `rotate(${rotation}deg)`,
               background: `conic-gradient(from 0deg, ${segments
                 .map((_, index) => {

@@ -182,7 +182,7 @@ export default function Home() {
             </div>
             
             <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-slate-600 mb-8 sm:mb-12 max-w-4xl mx-auto leading-relaxed font-light px-4">
-              AI-powered restaurant discovery meets the thrill of chance
+              Turn restaurant decisions into an exciting spinning wheel game
             </p>
             
             {/* Tech feature badges */}
@@ -190,7 +190,7 @@ export default function Home() {
               <TechCard variant="glass" className="px-4 sm:px-6 py-3 sm:py-4 w-full sm:w-auto">
                 <div className="flex items-center justify-center sm:justify-start gap-3">
                   <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-orange-500" />
-                  <span className="text-slate-700 font-semibold text-sm sm:text-base">AI-Powered Matching</span>
+                  <span className="text-slate-700 font-semibold text-sm sm:text-base">Smart Restaurant Matching</span>
                 </div>
               </TechCard>
               <TechCard variant="glass" className="px-4 sm:px-6 py-3 sm:py-4 w-full sm:w-auto">
@@ -223,7 +223,7 @@ export default function Home() {
             
             <div className="flex items-center justify-center gap-2 text-slate-500 font-mono text-sm">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              <span>50,000+ restaurants analyzed</span>
+              <span>Powered by Google Places API</span>
             </div>
           </div>
 
@@ -239,8 +239,8 @@ export default function Home() {
                   <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-8 text-white text-4xl shadow-2xl">
                     🎰
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-800 mb-6">Interactive Gaming</h3>
-                  <p className="text-slate-600 leading-relaxed">Experience the thrill of a game show with professional spinning wheels and dramatic reveal animations</p>
+                  <h3 className="text-2xl font-bold text-slate-800 mb-6">Two-Stage Spinning</h3>
+                  <p className="text-slate-600 leading-relaxed">First wheel picks cuisine type, second wheel selects your restaurant - making decisions fun and fair</p>
                 </div>
               </TechCard>
               
@@ -249,8 +249,8 @@ export default function Home() {
                   <div className="w-20 h-20 bg-gradient-to-br from-green-500 to-teal-600 rounded-3xl flex items-center justify-center mx-auto mb-8 text-white text-4xl shadow-2xl">
                     🧠
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-800 mb-6">AI Intelligence</h3>
-                  <p className="text-slate-600 leading-relaxed">Advanced algorithms analyze your preferences, dietary needs, and location for perfect matches</p>
+                  <h3 className="text-2xl font-bold text-slate-800 mb-6">Location-Based Search</h3>
+                  <p className="text-slate-600 leading-relaxed">Find restaurants near you based on your budget, preferences, and chosen cuisine type</p>
                 </div>
               </TechCard>
               
@@ -277,32 +277,32 @@ export default function Home() {
                 <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg">
                   1
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Set Preferences</h3>
-                <p className="text-gray-600">Tell us your location, dietary needs, and budget in just 3 steps</p>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Set Location & Budget</h3>
+                <p className="text-gray-600">Enter your location and choose your price range to get started</p>
               </div>
               
               <div className="text-center">
                 <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg">
                   2
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Spin for Cuisine</h3>
-                <p className="text-gray-600">First wheel picks your cuisine type from 12 delicious options</p>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">First Spin: Cuisine</h3>
+                <p className="text-gray-600">Spin the wheel to randomly select from 12 different cuisine types</p>
               </div>
               
               <div className="text-center">
                 <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg">
                   3
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Spin for Restaurant</h3>
-                <p className="text-gray-600">Second wheel selects the perfect restaurant from curated matches</p>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Second Spin: Restaurant</h3>
+                <p className="text-gray-600">Spin again to choose from nearby restaurants matching your cuisine and budget</p>
               </div>
               
               <div className="text-center">
                 <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg">
                   4
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Discover & Enjoy</h3>
-                <p className="text-gray-600">Get directions, view photos, and discover your new favorite spot</p>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Get Results & Go</h3>
+                <p className="text-gray-600">View restaurant details, photos, ratings, and get directions to your chosen spot</p>
               </div>
             </div>
           </div>

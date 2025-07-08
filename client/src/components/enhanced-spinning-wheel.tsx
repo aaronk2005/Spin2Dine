@@ -55,7 +55,7 @@ export function EnhancedSpinningWheel({
   const drawWheel = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas || segments.length === 0) {
-      console.log("Cannot draw wheel - canvas:", !!canvas, "segments:", segments.length);
+      // Cannot draw wheel - missing canvas or segments
       return;
     }
 
@@ -237,9 +237,9 @@ export function EnhancedSpinningWheel({
   };
 
   const handleSpin = async () => {
-    console.log("Spin button clicked, segments:", segments.length, segments);
+    // Spin button clicked
     if (isSpinning || segments.length === 0) {
-      console.log("Cannot spin - isSpinning:", isSpinning, "segments length:", segments.length);
+      // Cannot spin - already spinning or no segments
       return;
     }
 
@@ -276,7 +276,7 @@ export function EnhancedSpinningWheel({
       if (progress < 1) {
         animationFrameRef.current = requestAnimationFrame(animate);
       } else {
-        console.log("Animation complete - selected restaurant:", segments[selectedIndex]);
+        // Animation complete - calling onSpinComplete
         setCurrentRotation(finalRotation);
         setAnimationSpeed(0);
         setWinningSegment(selectedIndex);

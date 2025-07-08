@@ -30,8 +30,7 @@ export function RestaurantSpinningWheel({
   const segmentAngle = wheelRestaurants.length > 0 ? (2 * Math.PI) / wheelRestaurants.length : 0;
 
   // Debug logging
-  console.log("Spinning wheel - restaurants:", restaurants.length, restaurants);
-  console.log("Spinning wheel - wheelRestaurants:", wheelRestaurants.length, wheelRestaurants);
+  // Restaurant wheel component initialized
 
   // Vibrant restaurant-themed colors
   const restaurantColors = [

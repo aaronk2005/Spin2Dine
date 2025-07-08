@@ -306,7 +306,7 @@ export function HighTechWheel({
           <button
             onClick={spin}
             disabled={isAnimating || wheelRestaurants.length === 0}
-            className="group relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-8 sm:px-12 py-5 sm:py-6 text-lg sm:text-xl font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50 min-h-[60px] touch-manipulation w-full max-w-sm mx-auto"
+            className="mobile-touch-target group relative overflow-hidden bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-6 sm:px-12 py-4 sm:py-6 responsive-text-base sm:text-xl font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50 w-full max-w-sm mx-auto"
           >
             <div className="absolute inset-0 shimmer" />
             <span className="relative z-10 flex items-center justify-center gap-2 sm:gap-3">

@@ -176,17 +176,17 @@ export function RestaurantResults({
   };
 
   return (
-    <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
-      <div className="max-w-7xl mx-auto p-3 sm:p-6 pt-6 sm:pt-12">
+    <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 safe-area-inset mobile-scroll">
+      <div className="max-w-7xl mx-auto responsive-p-sm sm:p-6 pt-6 sm:pt-12">
         {/* Header */}
         <div className="text-center mb-8 sm:mb-12">
           <div className="inline-flex items-center bg-green-100 text-green-800 px-4 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg mb-4 sm:mb-6 shadow-lg">
             ✓ Perfect Match Found!
           </div>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-gray-800 mb-4 leading-tight px-4">
+          <h2 className="responsive-text-2xl sm:text-4xl md:text-5xl font-black text-gray-800 mb-4 leading-tight px-4">
             Your Restaurant <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Recommendation</span>
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto px-4">
+          <p className="responsive-text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto px-4">
             The wheel has spoken! Here's your personalized dining destination.
           </p>
         </div>
@@ -256,10 +256,10 @@ export function RestaurantResults({
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3 sm:gap-4">
                 <Button
                   onClick={handleGetDirections}
-                  className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg"
+                  className="mobile-touch-target bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold px-4 sm:px-6 py-3 rounded-xl shadow-lg text-sm sm:text-base"
                 >
                   🗺️ Get Directions
                 </Button>
@@ -341,13 +341,6 @@ export function RestaurantResults({
                       <Badge className={`${getOpenStatus(restaurant).className} text-xs font-medium border shadow-lg`}>
                         {getOpenStatus(restaurant).text}
                       </Badge>
-                    </div>
-
-                    {/* Google Maps Icon - Bottom Right of Image */}
-                    <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full shadow-lg transition-colors duration-200">
-                        🗺️
-                      </div>
                     </div>
 
                     {/* Website Button - Keep if exists */}

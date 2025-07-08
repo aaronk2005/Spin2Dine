@@ -50,7 +50,7 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
   }, [onComplete, foodJokes.length]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center p-4">
+    <div className="mobile-viewport-fix bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center safe-area-inset responsive-p-md">
       <div className="text-center max-w-lg w-full">
         {/* Main Title */}
         <motion.div
@@ -59,10 +59,10 @@ export function RestaurantLoading({ onComplete }: RestaurantLoadingProps) {
           transition={{ duration: 0.6 }}
           className="mb-12"
         >
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-4">
+          <h1 className="responsive-text-3xl sm:text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-4">
             Finding Your Perfect Meal
           </h1>
-          <p className="text-gray-600 text-lg">
+          <p className="text-gray-600 responsive-text-base sm:text-lg">
             Searching restaurants in your area...
           </p>
         </motion.div>

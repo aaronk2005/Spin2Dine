@@ -59,7 +59,7 @@ export default function Home() {
       // Search for restaurants based on preferences and selected cuisine
       const foundRestaurants = await searchRestaurants.mutateAsync(updatedPreferences);
       
-      console.log("Found restaurants:", foundRestaurants.length, foundRestaurants);
+      // Found restaurants for selected cuisine
       
       if (foundRestaurants.length === 0) {
         setCurrentState("no-matches");

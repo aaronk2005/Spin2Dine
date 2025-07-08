@@ -142,14 +142,14 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
-      <div className="max-w-4xl mx-auto p-6 pt-12">
+    <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 safe-area-inset">
+      <div className="max-w-4xl mx-auto responsive-p-md pt-8 sm:pt-12">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-black text-gray-800 mb-4 leading-tight">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="responsive-text-3xl md:text-5xl font-black text-gray-800 mb-4 leading-tight px-4">
             Tell Us Your <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Preferences</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="responsive-text-base sm:text-xl text-gray-600 max-w-2xl mx-auto px-4">
             Help us find the perfect restaurant for your taste and budget
           </p>
         </div>

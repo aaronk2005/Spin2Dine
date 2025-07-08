@@ -44,19 +44,16 @@ export function MenuTastePredictor({ restaurant, preferences }: MenuTastePredict
   const predictTaste = useMutation({
     mutationFn: async (dishName: string) => {
       const response = await apiRequest('/api/ai/taste-predictor', {
-        method: 'POST',
-        body: JSON.stringify({
-          dishName,
-          restaurant: {
-            name: restaurant.name,
-            cuisineTypes: restaurant.types?.filter(type => 
-              !['establishment', 'point_of_interest', 'food'].includes(type)
-            ) || [],
-            priceLevel: restaurant.price_level
-          },
-          userPreferences: preferences
-        })
-      });
+        dishName,
+        restaurant: {
+          name: restaurant.name,
+          cuisineTypes: restaurant.types?.filter(type => 
+            !['establishment', 'point_of_interest', 'food'].includes(type)
+          ) || [],
+          priceLevel: restaurant.price_level
+        },
+        userPreferences: preferences
+      }, 'POST');
       return response;
     },
     onSuccess: (data) => {

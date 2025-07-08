@@ -255,16 +255,8 @@ export function CanvasSpinningWheel({
     const adjustedRotation = (2 * Math.PI - normalizedRotation) % (2 * Math.PI);
     const selectedIdx = Math.floor(adjustedRotation / anglePerSegment) % wheelItems.length;
     
-    console.log('Wheel Debug:', {
-      finalRotation: finalRotation,
-      normalizedRotation: normalizedRotation,
-      adjustedRotation: adjustedRotation,
-      anglePerSegment: anglePerSegment,
-      selectedIdx: selectedIdx,
-      totalSegments: wheelItems.length,
-      selectedItem: wheelItems[selectedIdx]?.name || wheelItems[selectedIdx],
-      allItems: wheelItems.map((item, i) => ({ index: i, name: item.name || item }))
-    });
+    // Debug info for development - remove in production
+    // console.log('Wheel Debug:', { selectedIdx, selectedItem: wheelItems[selectedIdx]?.name });
 
     // Animate the wheel
     const startTime = Date.now();
@@ -345,7 +337,7 @@ export function CanvasSpinningWheel({
         <Button
           onClick={spin}
           disabled={isAnimating || wheelItems.length === 0}
-          className="w-full px-8 py-4 text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-2xl shadow-lg transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:scale-100 min-h-[56px] touch-manipulation"
+          className="mobile-touch-target w-full px-6 sm:px-8 py-4 responsive-text-base sm:text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-2xl shadow-lg transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:scale-100"
         >
           {isAnimating ? (
             <div className="flex items-center justify-center space-x-3">

@@ -17,12 +17,12 @@ export function RestaurantFavorites({ onSelectFavorite, preferences }: Restauran
   
   const { data: favorites = [], isLoading } = useQuery({
     queryKey: ['/api/favorites', 1],
-    queryFn: () => apiRequest('/api/favorites/1')
+    queryFn: () => apiRequest('/api/favorites/1', undefined, 'GET')
   });
 
   const removeFavorite = useMutation({
     mutationFn: (restaurantId: string) => 
-      apiRequest(`/api/favorites/1/${restaurantId}`, { method: 'DELETE' }),
+      apiRequest(`/api/favorites/1/${restaurantId}`, undefined, 'DELETE'),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/favorites', 1] });
     }
@@ -52,7 +52,7 @@ export function RestaurantFavorites({ onSelectFavorite, preferences }: Restauran
     );
   }
 
-  if (favorites.length === 0) {
+  if (!Array.isArray(favorites) || favorites.length === 0) {
     return (
       <div className="p-12 text-center">
         <Heart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
@@ -70,7 +70,7 @@ export function RestaurantFavorites({ onSelectFavorite, preferences }: Restauran
       </h2>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {favorites.map((favorite: any) => {
+        {Array.isArray(favorites) && favorites.map((favorite: any) => {
           const restaurant = favorite.restaurant;
           return (
             <Card key={restaurant.place_id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white border border-orange-100">
