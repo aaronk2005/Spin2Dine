@@ -118,7 +118,6 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
           finalPreferences.coordinates = coords;
         }
       } catch (error) {
-        console.error("Geocoding failed:", error);
       }
     }
 

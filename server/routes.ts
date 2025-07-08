@@ -22,19 +22,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (keyword) url.searchParams.append("keyword", keyword as string);
       url.searchParams.append("key", apiKey);
 
-      console.log(`Requesting Places API: ${url.toString().replace(apiKey, '[API_KEY]')}`);
-
       const response = await fetch(url.toString());
       const data = await response.json();
-      
-      console.log(`Places API response status: ${data.status}, results: ${data.results?.length || 0}`);
       if (data.status !== 'OK' && data.status !== 'ZERO_RESULTS') {
-        console.error('Places API error:', data.error_message || data.status);
+
       }
       
       res.json(data);
     } catch (error) {
-      console.error("Places search error:", error);
       res.status(500).json({ error: "Failed to search places" });
     }
   });
@@ -58,7 +53,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(data);
     } catch (error) {
-      console.error("Place details error:", error);
       res.status(500).json({ error: "Failed to get place details" });
     }
   });
@@ -79,7 +73,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.redirect(url.toString());
     } catch (error) {
-      console.error("Photo fetch error:", error);
       res.status(500).json({ error: "Failed to fetch photo" });
     }
   });
@@ -140,12 +133,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
         url.searchParams.append("key", apiKey);
 
-        console.log(`Requesting Places API: ${url.toString().replace(apiKey, '[API_KEY]')}`);
 
         const response = await fetch(url.toString());
         const data = await response.json();
         
-        console.log(`Places API response status: ${data.status}, results: ${data.results?.length || 0}`);
         
         if (data.status === 'OK' && data.results) {
           data.results.forEach((restaurant: any) => {
@@ -161,7 +152,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Fallback system: if fewer than 4 restaurants, expand search without price filters
       if (restaurants.length < 4) {
-        console.log(`Only ${restaurants.length} restaurants found, expanding search...`);
         
         const fallbackQueries = [
           { type: "restaurant", keyword: cuisine },
@@ -194,7 +184,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
         
         restaurants = Array.from(restaurantMap.values());
-        console.log(`Expanded search found ${restaurants.length} total restaurants`);
       }
       
       res.json({
@@ -203,7 +192,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         total: restaurants.length
       });
     } catch (error) {
-      console.error("Places search error:", error);
       res.status(500).json({ error: "Failed to search places" });
     }
   });
@@ -227,7 +215,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(data);
     } catch (error) {
-      console.error("Geocoding error:", error);
       res.status(500).json({ error: "Failed to geocode address" });
     }
   });
@@ -256,7 +243,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(data);
     } catch (error) {
-      console.error("Autocomplete error:", error);
       res.status(500).json({ error: "Failed to get autocomplete suggestions" });
     }
   });
@@ -285,7 +271,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(data);
     } catch (error) {
-      console.error("Place details error:", error);
       res.status(500).json({ error: "Failed to get place details" });
     }
   });
@@ -297,7 +282,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const preferences = await storage.getUserPreferences(userId);
       res.json(preferences);
     } catch (error) {
-      console.error("Get preferences error:", error);
       res.status(500).json({ error: "Failed to get preferences" });
     }
   });
@@ -308,7 +292,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const preferences = await storage.saveUserPreferences(validatedData);
       res.json(preferences);
     } catch (error) {
-      console.error("Save preferences error:", error);
       res.status(400).json({ error: "Invalid preferences data" });
     }
   });
@@ -319,7 +302,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const preferences = await storage.updateUserPreferences(userId, req.body);
       res.json(preferences);
     } catch (error) {
-      console.error("Update preferences error:", error);
       res.status(500).json({ error: "Failed to update preferences" });
     }
   });
@@ -331,7 +313,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const history = await storage.saveSpinHistory(validatedData);
       res.json(history);
     } catch (error) {
-      console.error("Save spin history error:", error);
       res.status(400).json({ error: "Invalid spin history data" });
     }
   });
@@ -343,7 +324,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const history = await storage.getSpinHistory(userId, limit);
       res.json(history);
     } catch (error) {
-      console.error("Get spin history error:", error);
       res.status(500).json({ error: "Failed to get spin history" });
     }
   });
@@ -355,7 +335,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const favorite = await storage.saveFavoriteRestaurant(validatedData);
       res.json(favorite);
     } catch (error) {
-      console.error("Save favorite error:", error);
       res.status(400).json({ error: "Invalid favorite data" });
     }
   });
@@ -366,7 +345,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const favorites = await storage.getFavoriteRestaurants(userId);
       res.json(favorites);
     } catch (error) {
-      console.error("Get favorites error:", error);
       res.status(500).json({ error: "Failed to get favorites" });
     }
   });
@@ -378,7 +356,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const success = await storage.removeFavoriteRestaurant(userId, restaurantId);
       res.json({ success });
     } catch (error) {
-      console.error("Remove favorite error:", error);
       res.status(500).json({ error: "Failed to remove favorite" });
     }
   });
@@ -425,7 +402,6 @@ Return only JSON:
             return res.json(aiResult);
           }
         } catch (parseError) {
-          console.warn("AI parsing failed:", parseError);
         }
       }
 
@@ -438,7 +414,6 @@ Return only JSON:
 
       res.json({ enhancedRestaurants });
     } catch (error) {
-      console.error("AI enhancement error:", error);
       
       // Always provide enhanced results with local intelligence
       const enhancedRestaurants = req.body.restaurants.map((restaurant: any, index: number) => ({
@@ -513,7 +488,7 @@ Suggest new cuisines to try and search keywords. Return ONLY valid JSON:
         });
       }
     } catch (error) {
-      console.error("AI recommendations error:", error);
+
       res.json({
         suggestedCuisines: [],
         preferenceInsights: "",
@@ -572,7 +547,6 @@ Return JSON with search strategies:
       const searchStrategy = JSON.parse(response.choices[0].message.content || "{}");
       res.json(searchStrategy);
     } catch (error) {
-      console.error("GPT restaurant discovery error:", error);
       
       // Fallback search strategy
       const fallbackStrategy = {
@@ -654,7 +628,7 @@ Return JSON in this exact format:
       const analysis = JSON.parse(response.choices[0].message.content || "{}");
       res.json(analysis);
     } catch (error) {
-      console.error("OpenAI analysis error:", error);
+
       
       // Fallback to intelligent local analysis
       const fallbackRankings = req.body.restaurants.map((restaurant: any, index: number) => ({
@@ -735,7 +709,6 @@ Only include establishments that clearly serve food or beverages. Exclude any en
       const validation = JSON.parse(response.choices[0].message.content || "{}");
       res.json(validation);
     } catch (error) {
-      console.error("Restaurant validation error:", error);
       
       // Fallback validation using local logic
       const validRestaurants = req.body.restaurants

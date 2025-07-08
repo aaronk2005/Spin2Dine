@@ -142,7 +142,6 @@ export default function Home() {
         preferences: preferences!,
       });
     } catch (error) {
-      console.error("Error saving spin history:", error);
     }
   };
 

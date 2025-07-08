@@ -36,7 +36,6 @@ export function SocialShare({ restaurant }: SocialShareProps) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error('Failed to copy text: ', err);
     }
   };
 
@@ -84,7 +83,6 @@ export function SocialShare({ restaurant }: SocialShareProps) {
           url: shareUrl,
         });
       } catch (err) {
-        console.error('Error sharing: ', err);
       }
     } else {
       setShowShareMenu(!showShareMenu);

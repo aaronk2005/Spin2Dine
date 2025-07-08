@@ -5,7 +5,6 @@ export class AIRestaurantAnalyzer {
 
   async validateRestaurants(restaurants: Restaurant[], targetCuisine?: string): Promise<Restaurant[]> {
     try {
-      console.log(`Validating ${restaurants.length} establishments with strict AI filtering for ${targetCuisine || 'any'} cuisine...`);
       
       const response = await fetch(`${this.baseUrl}/ai/validate-restaurants`, {
         method: 'POST',
@@ -39,7 +38,6 @@ export class AIRestaurantAnalyzer {
       
       return restaurants;
     } catch (error) {
-      console.warn("AI validation failed, using local filtering:", error);
       return this.localRestaurantFilter(restaurants);
     }
   }
@@ -94,7 +92,6 @@ export class AIRestaurantAnalyzer {
 
       return await response.json();
     } catch (error) {
-      console.warn("GPT search strategy failed, using fallback:", error);
       return {
         primarySearchTerms: [cuisine, "restaurant", "food"],
         chainRestaurants: [],
@@ -132,20 +129,15 @@ export class AIRestaurantAnalyzer {
 
       return uniqueRestaurants;
     } catch (error) {
-      console.warn("Strategy-based search failed:", error);
       return [];
     }
   }
 
   async analyzeRestaurants(restaurants: Restaurant[], preferences: UserPreferences): Promise<Restaurant[]> {
     try {
-      console.log(`Starting analysis with ${restaurants.length} restaurants`);
-      console.log(`First 3 restaurant names:`, restaurants.slice(0, 3).map(r => r.name));
       
       // Use basic validation to filter out obvious non-restaurants
       const validatedRestaurants = this.localRestaurantFilter(restaurants);
-      console.log(`Local validation complete: ${validatedRestaurants.length} authentic restaurants found`);
-      console.log(`After validation, first 3 names:`, validatedRestaurants.slice(0, 3).map(r => r.name));
       
       // Filter by cuisine type to ensure accuracy
       const cuisineFiltered = this.filterByCuisineType(validatedRestaurants, preferences.cuisineType || 'any');
@@ -314,7 +306,6 @@ Return JSON in this exact format:
 
     // CRITICAL: Ensure minimum 4 restaurants for the spinning wheel
     if (diverse.length < 4 && restaurants.length > 0) {
-      console.warn(`Only ${diverse.length} diverse restaurants found, padding to minimum 4`);
       while (diverse.length < 4 && restaurants.length > 0) {
         const index = diverse.length % restaurants.length;
         const baseRestaurant = restaurants[index];
@@ -358,7 +349,6 @@ Return JSON in this exact format:
 
     const keywords = cuisineKeywords[normalizedCuisine as keyof typeof cuisineKeywords] || [cuisineType.toLowerCase()];
     
-    console.log(`Filtering for cuisine: ${normalizedCuisine}, keywords: ${keywords.join(', ')}`);
     
     const filtered = restaurants.filter(restaurant => {
       const name = restaurant.name.toLowerCase();
@@ -373,17 +363,14 @@ Return JSON in this exact format:
       );
       
       if (matches) {
-        console.log(`Match found: ${restaurant.name} - ${types}`);
       }
       
       return matches;
     });
     
-    console.log(`Filtered ${restaurants.length} restaurants to ${filtered.length} for ${normalizedCuisine}`);
     
     // If we found fewer than 4 cuisine-specific restaurants, include all restaurants
     if (filtered.length < 4) {
-      console.log(`Only ${filtered.length} cuisine-specific found, including all ${restaurants.length} restaurants`);
       return restaurants;
     }
     

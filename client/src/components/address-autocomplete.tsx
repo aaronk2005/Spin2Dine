@@ -48,7 +48,6 @@ export function AddressAutocomplete({
         setShowSuggestions(true);
       }
     } catch (error) {
-      console.error('Error fetching place predictions:', error);
     } finally {
       setLoading(false);
     }
@@ -79,7 +78,6 @@ export function AddressAutocomplete({
         const data = await response.json();
         onSelect(data.result);
       } catch (error) {
-        console.error('Error fetching place details:', error);
         onSelect(prediction);
       }
     }

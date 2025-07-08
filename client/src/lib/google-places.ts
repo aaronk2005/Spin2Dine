@@ -15,7 +15,6 @@ export class GooglePlacesService {
       
       return null;
     } catch (error) {
-      console.error("Geocoding error:", error);
       return null;
     }
   }
@@ -51,7 +50,6 @@ export class GooglePlacesService {
       const data = await response.json();
       const restaurants = data.restaurants || [];
 
-      console.log(`Found ${restaurants.length} restaurants from API`);
 
       // Apply enhanced quality filtering with fallback
       const highQualityRestaurants = restaurants.filter((restaurant: Restaurant) => {
@@ -66,7 +64,6 @@ export class GooglePlacesService {
         return rating >= 2.5 && totalRatings >= 5;
       });
 
-      console.log(`High quality: ${highQualityRestaurants.length}, Moderate: ${moderateQualityRestaurants.length}, Total: ${restaurants.length}`);
 
       // Priority system: prefer high quality, fallback to moderate, then all
       let finalRestaurants = highQualityRestaurants.length >= 4 ? 
@@ -83,7 +80,6 @@ export class GooglePlacesService {
       return finalRestaurants.slice(0, 12); // Limit to 12 for optimal wheel performance
       
     } catch (error) {
-      console.error("Restaurant search error:", error);
       throw error;
     }
   }
@@ -99,7 +95,6 @@ export class GooglePlacesService {
       
       return null;
     } catch (error) {
-      console.error("Restaurant details error:", error);
       return null;
     }
   }

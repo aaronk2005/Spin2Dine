@@ -11,7 +11,6 @@ export class SoundEffectsService {
     try {
       this.audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
     } catch (error) {
-      console.warn("Audio context not supported:", error);
     }
   }
 
@@ -54,7 +53,6 @@ export class SoundEffectsService {
       oscillator.stop(this.audioContext.currentTime + 4);
 
     } catch (error) {
-      console.warn("Could not play spin sound:", error);
     }
   }
 
@@ -97,7 +95,6 @@ export class SoundEffectsService {
       oscillator2.stop(this.audioContext.currentTime + 0.5);
 
     } catch (error) {
-      console.warn("Could not play success sound:", error);
     }
   }
 
@@ -133,7 +130,6 @@ export class SoundEffectsService {
       oscillator.stop(this.audioContext.currentTime + 0.1);
 
     } catch (error) {
-      console.warn("Could not play click sound:", error);
     }
   }
 
