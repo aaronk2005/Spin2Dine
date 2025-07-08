@@ -440,9 +440,9 @@ export default function Home() {
               <div className="flex justify-center items-center">
                 <div className="relative w-40 h-40 flex items-center justify-center">
                   {/* Outer rotating ring */}
-                  <div className="absolute inset-0 rounded-full border-4 border-blue-300 opacity-30 animate-spin-slow"></div>
-                  {/* Inner rotating ring - opposite direction */}
-                  <div className="absolute inset-2 rounded-full border-2 border-purple-300 opacity-40 animate-spin" style={{animationDirection: 'reverse', animationDuration: '4s'}}></div>
+                  <div className="absolute inset-0 rounded-full border-4 border-blue-300 opacity-30"></div>
+                  {/* Inner ring */}
+                  <div className="absolute inset-2 rounded-full border-2 border-purple-300 opacity-40"></div>
                   {/* Center emoji with perfect centering */}
                   <div className="absolute inset-0 flex items-center justify-center z-10">
                     <div className="text-8xl animate-bounce filter drop-shadow-lg leading-none" style={{lineHeight: '1', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
@@ -553,7 +553,7 @@ export default function Home() {
       return (
         <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <div className="rounded-full h-12 w-12 bg-blue-600 mx-auto mb-4"></div>
             <p className="text-slate-600">Loading your restaurant...</p>
           </div>
         </div>

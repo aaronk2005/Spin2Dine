@@ -171,11 +171,8 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
         {/* Form Steps */}
         <Card className="shadow-2xl bg-white/90 backdrop-blur-sm border border-orange-100">
           <CardHeader className="text-center bg-gradient-to-r from-orange-50 to-red-50 rounded-t-lg">
-            <div className="w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg relative">
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-orange-400 to-red-500 opacity-30 animate-spin-slow"></div>
-              <div className="flex items-center justify-center w-full h-full z-10">
-                <span className="text-3xl leading-none">{currentStep === 1 ? '📍' : currentStep === 2 ? '💰' : '🥗'}</span>
-              </div>
+            <div className="w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <span className="text-3xl leading-none">{currentStep === 1 ? '📍' : currentStep === 2 ? '💰' : '🥗'}</span>
             </div>
             <CardTitle className="text-3xl font-bold text-gray-800">{getStepTitle()}</CardTitle>
           </CardHeader>

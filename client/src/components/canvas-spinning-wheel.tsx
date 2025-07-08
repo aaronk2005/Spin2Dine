@@ -341,7 +341,7 @@ export function CanvasSpinningWheel({
         >
           {isAnimating ? (
             <div className="flex items-center justify-center space-x-3">
-              <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
+              <div className="rounded-full h-6 w-6 bg-white"></div>
               <span>Spinning...</span>
             </div>
           ) : (
