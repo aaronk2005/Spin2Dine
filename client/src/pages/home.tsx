@@ -182,7 +182,7 @@ export default function Home() {
             </div>
             
             <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-slate-600 mb-8 sm:mb-12 max-w-4xl mx-auto leading-relaxed font-light px-4">
-              Turn restaurant decisions into an exciting spinning wheel game
+              Tired of asking "What should we eat?" Let AI and spinning wheels decide for you
             </p>
             
             {/* Tech feature badges */}
@@ -190,7 +190,7 @@ export default function Home() {
               <TechCard variant="glass" className="px-4 sm:px-6 py-3 sm:py-4 w-full sm:w-auto">
                 <div className="flex items-center justify-center sm:justify-start gap-3">
                   <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-orange-500" />
-                  <span className="text-slate-700 font-semibold text-sm sm:text-base">Smart Restaurant Matching</span>
+                  <span className="text-slate-700 font-semibold text-sm sm:text-base">AI-Powered Discovery</span>
                 </div>
               </TechCard>
               <TechCard variant="glass" className="px-4 sm:px-6 py-3 sm:py-4 w-full sm:w-auto">
@@ -223,44 +223,46 @@ export default function Home() {
             
             <div className="flex items-center justify-center gap-2 text-slate-500 font-mono text-sm">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              <span>Powered by Google Places API</span>
+              <span>AI-Enhanced • Google Places • Real Reviews</span>
             </div>
           </div>
 
-          {/* Enhanced Features Section */}
-          <div className="max-w-6xl mx-auto mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold text-center text-slate-800 mb-16">
-              Why Choose <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Spin2Dine</span>
+          {/* Why Use This Platform Section */}
+          <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 sm:p-12 mb-16 sm:mb-20 shadow-xl border border-orange-100">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-center text-gray-800 mb-6 sm:mb-8">
+              Solve <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Decision Fatigue</span>
             </h2>
-            
-            <div className="grid md:grid-cols-3 gap-10">
-              <TechCard variant="gradient" glow={true} className="p-10">
+            <p className="text-lg sm:text-xl text-center text-gray-600 mb-8 sm:mb-12 max-w-3xl mx-auto px-4">
+              Stop spending 20 minutes deciding where to eat. Our AI-powered spinning wheels eliminate choice paralysis and make restaurant selection fun again.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12">
+              <TechCard variant="gradient" glow={true} className="p-8 sm:p-10">
                 <div className="text-center">
-                  <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-8 text-white text-4xl shadow-2xl">
-                    🎰
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8 text-white text-3xl sm:text-4xl shadow-2xl">
+                    🤔
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-800 mb-6">Two-Stage Spinning</h3>
-                  <p className="text-slate-600 leading-relaxed">First wheel picks cuisine type, second wheel selects your restaurant - making decisions fun and fair</p>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-800 mb-4 sm:mb-6">End "What to Eat?"</h3>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base">No more endless scrolling through apps. Let chance and AI decide so you can focus on enjoying your meal</p>
                 </div>
               </TechCard>
               
-              <TechCard variant="gradient" glow={true} className="p-10">
+              <TechCard variant="gradient" glow={true} className="p-8 sm:p-10">
                 <div className="text-center">
-                  <div className="w-20 h-20 bg-gradient-to-br from-green-500 to-teal-600 rounded-3xl flex items-center justify-center mx-auto mb-8 text-white text-4xl shadow-2xl">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-green-500 to-teal-600 rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8 text-white text-3xl sm:text-4xl shadow-2xl">
                     🧠
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-800 mb-6">Location-Based Search</h3>
-                  <p className="text-slate-600 leading-relaxed">Find restaurants near you based on your budget, preferences, and chosen cuisine type</p>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-800 mb-4 sm:mb-6">AI-Powered Matching</h3>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base">GPT-4o analyzes your preferences and validates restaurants to ensure quality matches every time</p>
                 </div>
               </TechCard>
               
-              <TechCard variant="gradient" glow={true} className="p-10">
+              <TechCard variant="gradient" glow={true} className="p-8 sm:p-10">
                 <div className="text-center">
-                  <div className="w-20 h-20 bg-gradient-to-br from-red-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-8 text-white text-4xl shadow-2xl">
-                    📍
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8 text-white text-3xl sm:text-4xl shadow-2xl">
+                    🎯
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-800 mb-6">Real-Time Data</h3>
-                  <p className="text-slate-600 leading-relaxed">Live restaurant information with current hours, ratings, photos, and instant navigation</p>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-800 mb-4 sm:mb-6">Fair & Fun Selection</h3>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base">Two-stage spinning ensures everyone gets a say - pick cuisine first, then let fate choose the restaurant</p>
                 </div>
               </TechCard>
             </div>

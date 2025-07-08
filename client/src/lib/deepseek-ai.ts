@@ -22,7 +22,7 @@ export class DeepSeekAI {
       const data = await response.json();
       return data.enhancedRestaurants || restaurants;
     } catch (error) {
-      console.warn("AI enhancement failed, using original results:", error);
+
       return restaurants;
     }
   }
@@ -50,7 +50,7 @@ export class DeepSeekAI {
       const data = await response.json();
       return data;
     } catch (error) {
-      console.warn("AI recommendations failed:", error);
+
       return {
         suggestedCuisines: [],
         preferenceInsights: "",
@@ -82,7 +82,7 @@ export class DeepSeekAI {
       const data = await response.json();
       return data;
     } catch (error) {
-      console.warn("AI analysis failed:", error);
+
       return {
         matchScore: 0.5,
         reasoning: "Unable to analyze match",

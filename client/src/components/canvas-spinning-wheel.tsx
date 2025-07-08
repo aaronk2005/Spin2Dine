@@ -256,7 +256,7 @@ export function CanvasSpinningWheel({
     const selectedIdx = Math.floor(adjustedRotation / anglePerSegment) % wheelItems.length;
     
     // Debug info for development - remove in production
-    // console.log('Wheel Debug:', { selectedIdx, selectedItem: wheelItems[selectedIdx]?.name });
+    // 
 
     // Animate the wheel
     const startTime = Date.now();

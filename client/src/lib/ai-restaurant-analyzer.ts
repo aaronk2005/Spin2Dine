@@ -153,7 +153,7 @@ export class AIRestaurantAnalyzer {
       // If we have fewer than 4 cuisine-specific restaurants, supplement with general restaurants
       let finalRestaurants = cuisineFiltered;
       if (cuisineFiltered.length < 6) {
-        console.log(`Only ${cuisineFiltered.length} cuisine-specific restaurants found, supplementing with general results`);
+
         
         // Add non-cuisine specific restaurants to reach at least 8 total for better diversity
         const remainingRestaurants = validatedRestaurants.filter(r => !cuisineFiltered.includes(r));
@@ -165,7 +165,7 @@ export class AIRestaurantAnalyzer {
         finalRestaurants = [...cuisineFiltered, ...supplementary];
       }
 
-      console.log(`Using ${finalRestaurants.length} restaurants (${cuisineFiltered.length} cuisine-specific + ${finalRestaurants.length - cuisineFiltered.length} general)`);
+
 
       const analysisPrompt = this.buildAnalysisPrompt(finalRestaurants, preferences);
       
@@ -196,7 +196,7 @@ export class AIRestaurantAnalyzer {
       const analysis = await response.json();
       return this.processAIAnalysis(finalRestaurants, analysis);
     } catch (error) {
-      console.error("AI analysis failed, falling back to cuisine-specific matching:", error);
+
       return this.fallbackAnalysis(restaurants, preferences);
     }
   }
