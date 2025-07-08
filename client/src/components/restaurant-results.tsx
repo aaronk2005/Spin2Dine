@@ -115,7 +115,7 @@ export function RestaurantResults({
       restaurant.geometry.location.lng
     );
 
-    return `${distance.toFixed(1)} miles away`;
+    return `${distance.toFixed(1)} km away`;
   };
 
   const getPriceDisplay = (priceLevel?: number): string => {

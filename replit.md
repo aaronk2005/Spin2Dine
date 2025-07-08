@@ -93,6 +93,7 @@ Spin2Dine is a gamified restaurant discovery application that helps users elimin
 ## Changelog
 ```
 Changelog:
+- July 8, 2025: Updated platform to use kilometers instead of miles for distance measurements and search radius
 - July 8, 2025: Final production cleanup - removed all console.log statements, testing scripts, and unnecessary files for deployment
 - July 8, 2025: Removed all spinning animations from location pin and loading states for cleaner interface
 - July 8, 2025: Enhanced main page messaging to focus on solving decision fatigue with AI-powered restaurant discovery

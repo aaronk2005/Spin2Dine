@@ -26,7 +26,7 @@ export class GooglePlacesService {
       }
 
       const { lat, lng } = preferences.coordinates;
-      const baseRadius = preferences.radius * 1609.34; // Convert miles to meters
+      const baseRadius = preferences.radius * 1000; // Convert kilometers to meters
       const location = `${lat},${lng}`;
 
       // Get restaurants from the API
@@ -120,7 +120,7 @@ export class GooglePlacesService {
   }
 
   calculateDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
-    const R = 3959; // Earth's radius in miles
+    const R = 6371; // Earth's radius in kilometers
     const dLat = this.toRadians(lat2 - lat1);
     const dLng = this.toRadians(lng2 - lng1);
     

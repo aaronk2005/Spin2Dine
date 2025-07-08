@@ -51,7 +51,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
   const [preferences, setPreferences] = useState<UserPreferences>({
     location: "",
-    radius: 10,
+    radius: 15,
     cuisines: [],
     priceRanges: [1, 2],
   });
@@ -211,19 +211,19 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
 
                 <div>
                   <Label className="text-lg font-semibold text-gray-700 mb-4 block">
-                    Search Radius: {preferences.radius} miles
+                    Search Radius: {preferences.radius} km
                   </Label>
                   <Slider
                     value={[preferences.radius]}
                     onValueChange={(value) => setPreferences(prev => ({ ...prev, radius: value[0] }))}
-                    max={25}
-                    min={1}
+                    max={40}
+                    min={2}
                     step={1}
                     className="w-full"
                   />
                   <div className="flex justify-between text-sm text-gray-500 mt-2">
-                    <span>1 mile</span>
-                    <span>25 miles</span>
+                    <span>2 km</span>
+                    <span>40 km</span>
                   </div>
                 </div>
               </div>
