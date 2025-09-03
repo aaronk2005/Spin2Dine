@@ -66,9 +66,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(500).json({ error: "Google Places API key not configured" });
       }
 
+      if (!photoReference) {
+        return res.status(400).json({ error: "Photo reference is required" });
+      }
+
       const url = new URL("https://maps.googleapis.com/maps/api/place/photo");
       url.searchParams.append("photo_reference", photoReference as string);
-      url.searchParams.append("maxwidth", maxWidth as string || "400");
+      url.searchParams.append("maxwidth", maxWidth as string || "600");
       url.searchParams.append("key", apiKey);
 
       res.redirect(url.toString());

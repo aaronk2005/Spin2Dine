@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Important pages
+Sitemap: https://spin2dine.com/sitemap.xml
+
+# Block any potential admin or API routes from being indexed
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_next/
+Disallow: /node_modules/
+
+# Allow search engines to crawl images
+Allow: /images/
+Allow: /photos/
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.gif$
+Allow: /*.webp$
+Allow: /*.svg$
+
+# Crawl-delay for better server performance
+Crawl-delay: 1

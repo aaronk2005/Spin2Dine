@@ -54,6 +54,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
     radius: 15,
     cuisines: [],
     priceRanges: [1, 2],
+    dietaryRestrictions: [],
   });
 
   const { coordinates, loading: geoLoading, getCurrentLocation } = useGeolocation();
@@ -141,7 +142,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
   };
 
   return (
-    <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 safe-area-inset">
+    <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 safe-area-inset">
       <div className="max-w-4xl mx-auto responsive-p-md pt-8 sm:pt-12">
         {/* Header */}
         <div className="text-center mb-8 sm:mb-12">
@@ -197,7 +198,7 @@ export function PreferencesForm({ onComplete }: PreferencesFormProps) {
                       variant="outline"
                       onClick={handleUseCurrentLocation}
                       disabled={geoLoading}
-                      className="w-full border-2 border-blue-300 text-blue-700 hover:bg-blue-50 py-4 text-base sm:text-lg font-semibold rounded-xl min-h-[52px] touch-manipulation"
+                      className="w-full border-2 border-orange-300 text-orange-700 hover:bg-orange-50 py-4 text-base sm:text-lg font-semibold rounded-xl min-h-[52px] touch-manipulation"
                     >
                       {geoLoading ? "Getting location..." : "📍 Use Current Location"}
                     </Button>

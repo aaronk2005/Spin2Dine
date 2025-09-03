@@ -81,9 +81,31 @@ export function RestaurantResults({
   };
 
   const getPhotoUrl = (restaurant: Restaurant): string => {
-    if (restaurant.photos && restaurant.photos.length > 0) {
+    if (restaurant.photos && restaurant.photos.length > 0 && restaurant.photos[0].photo_reference) {
       return googlePlacesService.getPhotoUrl(restaurant.photos[0].photo_reference, 600);
     }
+    // Enhanced fallback images for different cuisines
+    const cuisineImages = {
+      'italian': 'photo-1565299624946-b28f40a0ca4b',
+      'chinese': 'photo-1525755662778-989d0524087e',
+      'mexican': 'photo-1565299507177-b0ac66763f30',
+      'japanese': 'photo-1567620905732-2d1ec7ab7445',
+      'indian': 'photo-1585937421612-70a008356fbe',
+      'thai': 'photo-1559314809-0f31657faf33',
+      'french': 'photo-1414235077428-338989a2e8c0',
+      'american': 'photo-1571091718767-18b5b1457add',
+    };
+    
+    const restaurantName = restaurant.name.toLowerCase();
+    const restaurantTypes = restaurant.types?.join(' ').toLowerCase() || '';
+    
+    // Try to match cuisine type from name or types
+    for (const [cuisine, imageId] of Object.entries(cuisineImages)) {
+      if (restaurantName.includes(cuisine) || restaurantTypes.includes(cuisine)) {
+        return `https://images.unsplash.com/${imageId}?w=600&h=400&fit=crop&crop=center`;
+      }
+    }
+    
     return `https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop&crop=center`;
   };
 
@@ -176,7 +198,7 @@ export function RestaurantResults({
   };
 
   return (
-    <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 safe-area-inset mobile-scroll">
+    <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 safe-area-inset mobile-scroll">
       <div className="max-w-7xl mx-auto responsive-p-sm sm:p-6 pt-6 sm:pt-12">
         {/* Header */}
         <div className="text-center mb-8 sm:mb-12">
@@ -199,6 +221,9 @@ export function RestaurantResults({
                 src={getPhotoUrl(selectedRestaurant)}
                 alt={selectedRestaurant.name}
                 className="w-full h-64 lg:h-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.src = `https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop&crop=center`;
+                }}
               />
             </div>
             <div className="lg:w-1/2 p-6 lg:p-8">
@@ -259,7 +284,7 @@ export function RestaurantResults({
               <div className="flex flex-wrap gap-3 sm:gap-4">
                 <Button
                   onClick={handleGetDirections}
-                  className="mobile-touch-target bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold px-4 sm:px-6 py-3 rounded-xl shadow-lg text-sm sm:text-base"
+                  className="mobile-touch-target bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold px-4 sm:px-6 py-3 rounded-xl shadow-lg text-sm sm:text-base"
                 >
                   🗺️ Get Directions
                 </Button>
@@ -278,7 +303,7 @@ export function RestaurantResults({
               <div className="bg-green-50 rounded-2xl p-6 text-center border border-green-200">
                 <span className="text-green-600 text-4xl mb-4 block">📍</span>
                 <p className="font-bold text-green-800 text-lg">Perfect Location</p>
-                <p className="text-green-600">Within your {preferences.radius} mile radius</p>
+                <p className="text-green-600">Within your {preferences.radius} km radius</p>
               </div>
               
               {preferences.cuisines.length > 0 && (
@@ -320,6 +345,9 @@ export function RestaurantResults({
                       src={getPhotoUrl(restaurant)}
                       alt={restaurant.name}
                       className="w-full h-48 object-cover group-hover:brightness-110 transition-all duration-300"
+                      onError={(e) => {
+                        e.currentTarget.src = `https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop&crop=center`;
+                      }}
                     />
 
                     {/* Google Maps Icon - Bottom Right of Image */}
@@ -400,14 +428,14 @@ export function RestaurantResults({
           <div className="flex flex-col space-y-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:space-y-0 max-w-5xl mx-auto">
             <Button
               onClick={onSpinAgain}
-              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-base sm:text-base lg:text-lg px-6 py-4 sm:py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 w-full min-h-[52px] touch-manipulation"
+              className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-base sm:text-base lg:text-lg px-6 py-4 sm:py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 w-full min-h-[52px] touch-manipulation"
             >
               🎲 Spin Again
             </Button>
             <Button
               variant="outline"
               onClick={onEditPreferences}
-              className="border-2 border-blue-200 hover:border-purple-500 hover:bg-blue-50 font-bold text-base sm:text-base lg:text-lg px-6 py-4 sm:py-4 rounded-xl w-full min-h-[52px] touch-manipulation"
+              className="border-2 border-orange-200 hover:border-orange-500 hover:bg-orange-50 font-bold text-base sm:text-base lg:text-lg px-6 py-4 sm:py-4 rounded-xl w-full min-h-[52px] touch-manipulation"
             >
               ⚙️ Edit Preferences
             </Button>

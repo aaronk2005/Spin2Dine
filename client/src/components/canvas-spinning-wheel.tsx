@@ -306,13 +306,13 @@ export function CanvasSpinningWheel({
           {restaurants.slice(0, 8).map((restaurant, index) => (
             <span
               key={restaurant.place_id || index}
-              className="text-xs px-3 py-1 rounded-full bg-blue-100 text-blue-600 font-medium"
+              className="text-xs px-3 py-1 rounded-full bg-orange-100 text-orange-600 font-medium"
             >
               {restaurant.name.length > 12 ? restaurant.name.slice(0, 12) + '...' : restaurant.name}
             </span>
           ))}
           {restaurants.length > 8 && (
-            <span className="text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-600 font-medium">
+            <span className="text-xs px-3 py-1 rounded-full bg-red-100 text-red-600 font-medium">
               +{restaurants.length - 8} more
             </span>
           )}
@@ -337,7 +337,7 @@ export function CanvasSpinningWheel({
         <Button
           onClick={spin}
           disabled={isAnimating || wheelItems.length === 0}
-          className="mobile-touch-target w-full px-6 sm:px-8 py-4 responsive-text-base sm:text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-2xl shadow-lg transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:scale-100"
+          className="mobile-touch-target w-full px-6 sm:px-8 py-4 responsive-text-base sm:text-lg font-bold bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white rounded-2xl shadow-lg transform transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:scale-100"
         >
           {isAnimating ? (
             <div className="flex items-center justify-center space-x-3">

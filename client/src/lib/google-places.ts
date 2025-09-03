@@ -100,7 +100,7 @@ export class GooglePlacesService {
   }
 
   getPhotoUrl(photoReference: string, maxWidth = 400): string {
-    return `${this.baseUrl}/places/photo?photoReference=${photoReference}&maxWidth=${maxWidth}`;
+    return `${this.baseUrl}/places/photo?photoReference=${encodeURIComponent(photoReference)}&maxWidth=${maxWidth}`;
   }
 
   formatPriceLevel(priceLevel?: number): string {

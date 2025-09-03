@@ -172,7 +172,7 @@ export default function Home() {
   // Hero Section
   if (currentState === "hero") {
     return (
-      <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid safe-area-inset">
+      <div className="mobile-viewport-fix bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 tech-grid safe-area-inset">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 pt-8 sm:pt-16 pb-12 sm:pb-20">
           {/* Floating Header */}
           <div className="text-center mb-20">
@@ -257,11 +257,11 @@ export default function Home() {
               
               <TechCard variant="gradient" glow={true} className="p-8 sm:p-10">
                 <div className="text-center">
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8 text-white text-3xl sm:text-4xl shadow-2xl">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8 text-white text-3xl sm:text-4xl shadow-2xl">
                     🎯
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-800 mb-4 sm:mb-6">Fair & Fun Selection</h3>
-                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base">Two-stage spinning ensures everyone gets a say - pick cuisine first, then let fate choose the restaurant</p>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-800 mb-4 sm:mb-6">Eliminates Choice Paralysis</h3>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base">Double-spin system removes decision stress - choose your cuisine type, then let the wheel pick your perfect restaurant</p>
                 </div>
               </TechCard>
             </div>
@@ -348,7 +348,7 @@ export default function Home() {
     })) as Restaurant[];
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 tech-grid">
         <div className="max-w-6xl mx-auto px-6 pt-16">
           {/* Enhanced Header */}
           <div className="text-center mb-16">
@@ -411,40 +411,19 @@ export default function Home() {
     const foodEmojis = ['🍕', '🍔', '🍜', '🍣', '🥗', '🍝', '🌮', '🍲', '🥘', '🍱', '🥙', '🌯', '🍛', '🥟', '🍳', '🍰', '🧁', '🍪', '🥐', '🥞', '🧇', '🍗', '🍖', '🥓', '🌭', '🥪', '🥨', '🧀', '🥚', '🍤', '🦐', '🦞', '🦀', '🐟', '🥑', '🍅', '🥒', '🌶️', '🫒', '🥕', '🌽', '🥦', '🥬', '🫑', '🍄', '🧄', '🧅', '🍓', '🫐', '🍇', '🍈', '🍉', '🍊', '🍋', '🍌', '🥭', '🍍', '🥝', '🍑', '🍒', '🥥', '🌰', '🥜'];
     
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 flex items-center justify-center relative overflow-hidden">
-        {/* Animated Food Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {Array.from({ length: 50 }, (_, index) => {
-            const emoji = foodEmojis[Math.floor(Math.random() * foodEmojis.length)];
-            return (
-              <div
-                key={index}
-                className="absolute text-2xl opacity-20 animate-float-random"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 5}s`,
-                  animationDuration: `${3 + Math.random() * 4}s`
-                }}
-              >
-                {emoji}
-              </div>
-            );
-          })}
-        </div>
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 flex items-center justify-center">
         
         <div className="text-center relative z-10">
           <TechCard variant="gradient" className="p-12 max-w-xl mx-auto">
             <div className="space-y-6">
               <div className="flex justify-center items-center">
                 <div className="relative w-40 h-40 flex items-center justify-center">
-                  {/* Outer rotating ring */}
-                  <div className="absolute inset-0 rounded-full border-4 border-blue-300 opacity-30"></div>
-                  {/* Inner ring */}
-                  <div className="absolute inset-2 rounded-full border-2 border-purple-300 opacity-40"></div>
+                  {/* Static rings */}
+                  <div className="absolute inset-0 rounded-full border-4 border-orange-300 opacity-30"></div>
+                  <div className="absolute inset-2 rounded-full border-2 border-orange-400 opacity-40"></div>
                   {/* Center emoji with perfect centering */}
                   <div className="absolute inset-0 flex items-center justify-center z-10">
-                    <div className="text-8xl animate-bounce filter drop-shadow-lg leading-none" style={{lineHeight: '1', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                    <div className="text-8xl filter drop-shadow-lg leading-none" style={{lineHeight: '1', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                       {cuisineEmoji}
                     </div>
                   </div>
@@ -456,7 +435,7 @@ export default function Home() {
                   Perfect Choice!
                 </h2>
                 <div className="text-2xl font-semibold">
-                  You landed on <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">{cuisineName}</span>!
+                  You landed on <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">{cuisineName}</span>!
                 </div>
               </div>
               
@@ -467,7 +446,7 @@ export default function Home() {
                 
                 {/* Simple Progress Bar */}
                 <div className="w-full bg-slate-200 rounded-full h-3">
-                  <div className="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full animate-pulse" style={{ width: '60%' }}></div>
+                  <div className="bg-gradient-to-r from-orange-500 to-red-600 h-3 rounded-full" style={{ width: '60%' }}></div>
                 </div>
               </div>
             </div>
@@ -482,7 +461,7 @@ export default function Home() {
   // Restaurant Spinning Wheel
   if (currentState === "restaurant-spinning") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 tech-grid">
         <div className="max-w-6xl mx-auto px-6 pt-16">
           {/* Enhanced Header */}
           <div className="text-center mb-16">
@@ -550,7 +529,7 @@ export default function Home() {
   if (currentState === "results") {
     if (!selectedRestaurant || !preferences) {
       return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 tech-grid flex items-center justify-center">
           <div className="text-center">
             <div className="rounded-full h-12 w-12 bg-blue-600 mx-auto mb-4"></div>
             <p className="text-slate-600">Loading your restaurant...</p>
@@ -562,7 +541,7 @@ export default function Home() {
     return (
       <RestaurantResults
         selectedRestaurant={selectedRestaurant}
-        alternativeRestaurants={restaurants.filter(r => r.place_id !== selectedRestaurant.place_id).slice(0, 5)}
+        alternativeRestaurants={restaurants.filter(r => r.place_id !== selectedRestaurant.place_id).slice(0, 6)}
         preferences={preferences}
         onSpinAgain={handleSpinAgain}
         onEditPreferences={handleEditPreferences}
@@ -575,7 +554,7 @@ export default function Home() {
   // No Matches
   if (currentState === "no-matches") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 tech-grid flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 tech-grid flex items-center justify-center">
         <div className="max-w-lg mx-auto text-center p-8">
           <TechCard variant="glass" className="p-12">
             <div className="flex justify-center mb-8">

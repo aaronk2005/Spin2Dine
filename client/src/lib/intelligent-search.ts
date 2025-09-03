@@ -274,7 +274,7 @@ export class IntelligentSearchEngine {
     });
 
     // Add dietary keywords
-    preferences.dietaryRestrictions.forEach(dietary => {
+    preferences.dietaryRestrictions.forEach((dietary: string) => {
       const dietaryKeys = this.dietaryKeywords[dietary as keyof typeof this.dietaryKeywords] || [];
       keywords.push(...dietaryKeys.slice(0, 2));
     });
@@ -287,7 +287,7 @@ export class IntelligentSearchEngine {
       keywords.push("fine dining", "upscale", "gourmet");
     }
 
-    return [...new Set(keywords)]; // Remove duplicates
+    return Array.from(new Set(keywords)); // Remove duplicates
   }
 
   suggestComplementaryCuisines(currentCuisines: string[]): string[] {
@@ -315,7 +315,7 @@ export class IntelligentSearchEngine {
       });
     });
 
-    return [...suggestions].slice(0, 3);
+    return Array.from(suggestions).slice(0, 3);
   }
 
   private calculateAdvancedPersonalityMatch(restaurant: Restaurant, preferences: UserPreferences): number {
