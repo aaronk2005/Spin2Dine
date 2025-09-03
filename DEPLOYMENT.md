@@ -47,7 +47,7 @@ DEEPSEEK_API_KEY=your_deepseek_api_key
 1. **Add Domain in Vercel:**
    - Go to your project settings
    - Navigate to "Domains"
-   - Add `spin2dine.com`
+   - Add `spin2dine.org`
 
 2. **DNS Configuration:**
    ```

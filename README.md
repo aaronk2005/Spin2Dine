@@ -26,7 +26,7 @@ Spin2Dine transforms the "What should we eat?" question into an engaging experie
 
 ## 🚀 Live Demo
 
-Visit **[spin2dine.com](https://spin2dine.com)** to try it now!
+Visit **[spin2dine.org](https://spin2dine.org)** to try it now!
 
 ## 🛠️ Tech Stack
 
@@ -177,4 +177,4 @@ Built with ❤️ for food lovers who hate decision fatigue!
 
 **Ready to spin your way to delicious discoveries?** 🎲✨
 
-Visit **[spin2dine.com](https://spin2dine.com)** and never ask "where should we eat?" again!
+Visit **[spin2dine.org](https://spin2dine.org)** and never ask "where should we eat?" again!
