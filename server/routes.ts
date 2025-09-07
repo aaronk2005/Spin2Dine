@@ -676,7 +676,7 @@ EXCLUDE ONLY: movie theaters, entertainment venues, hotels, banks, pharmacies, g
 TARGET CUISINE: ${req.body.targetCuisine || 'Any'}
 
 ESTABLISHMENTS TO VALIDATE:
-${JSON.stringify(restaurants.slice(0, 20), null, 2)}
+${JSON.stringify(restaurants.slice(0, 20).map((r: any, idx: number) => ({ ...r, arrayIndex: idx })), null, 2)}
 
 Include ALL authentic restaurants regardless of cuisine type - we will filter by cuisine later.
 
@@ -684,13 +684,14 @@ Return JSON:
 {
   "validRestaurants": [
     {
-      "restaurantId": "place_id_here",
+      "restaurantId": 0,
       "isValid": true,
       "reason": "Authentic restaurant serving food"
     }
   ]
 }
 
+IMPORTANT: Use the arrayIndex (0, 1, 2, etc.) as the restaurantId in your response, not the place_id.
 Only include establishments that clearly serve food or beverages. Exclude any entertainment venues, hotels, or non-food businesses.`;
 
       const response = await openai.chat.completions.create({
@@ -718,7 +719,7 @@ Only include establishments that clearly serve food or beverages. Exclude any en
       const validRestaurants = req.body.restaurants
         .map((restaurant: any, index: number) => {
           const name = restaurant.name.toLowerCase();
-          const types = restaurant.types?.toLowerCase() || "";
+          const types = restaurant.types?.join(" ").toLowerCase() || "";
           
           // Exclude obvious non-restaurants
           const excludeKeywords = ['theater', 'theatre', 'cinema', 'movie', 'amc', 'regal', 'mall', 'hotel', 'bank'];
@@ -729,7 +730,7 @@ Only include establishments that clearly serve food or beverages. Exclude any en
           const hasRestaurantIndicator = includeKeywords.some(keyword => name.includes(keyword) || types.includes(keyword));
           
           return {
-            restaurantId: index,
+            restaurantId: index, // Use index consistently for fallback
             isValid: !isExcluded && hasRestaurantIndicator,
             reason: !isExcluded && hasRestaurantIndicator ? "Food establishment" : "Non-restaurant venue"
           };

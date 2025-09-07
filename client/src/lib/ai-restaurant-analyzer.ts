@@ -32,8 +32,18 @@ export class AIRestaurantAnalyzer {
       const validation = await response.json();
       
       if (validation.validRestaurants && Array.isArray(validation.validRestaurants)) {
-        const validIds = new Set(validation.validRestaurants.map((v: any) => v.restaurantId));
-        return restaurants.filter((_, index) => validIds.has(index));
+        // Create a set of valid restaurant indices (not place_ids)
+        const validIndices = new Set();
+        validation.validRestaurants.forEach((v: any) => {
+          // Find the index of the restaurant with matching place_id or index
+          const restaurantIndex = restaurants.findIndex((r, idx) => 
+            r.place_id === v.restaurantId || idx === v.restaurantId
+          );
+          if (restaurantIndex !== -1) {
+            validIndices.add(restaurantIndex);
+          }
+        });
+        return restaurants.filter((_, index) => validIndices.has(index));
       }
       
       return restaurants;

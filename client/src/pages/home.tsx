@@ -85,7 +85,8 @@ export default function Home() {
       const matchingRestaurants = foundRestaurants.filter(restaurant => {
         const restaurantText = restaurant.name.toLowerCase();
         const restaurantTypes = restaurant.types?.join(' ').toLowerCase() || '';
-        const fullText = `${restaurantText} ${restaurantTypes}`;
+        const vicinity = restaurant.vicinity?.toLowerCase() || '';
+        const fullText = `${restaurantText} ${restaurantTypes} ${vicinity}`;
         
         const cuisineKeywords = {
           'italian': ['pizza', 'pasta', 'trattoria', 'pizzeria', 'italian', 'ristorante', 'osteria', 'capocaccia', 'mercatto', 'diplomatico', 'paisano', 'scaddabush', 'fusaro'],
@@ -101,7 +102,8 @@ export default function Home() {
           'greek': ['greek', 'gyro', 'souvlaki', 'mediterranean'],
           'spanish': ['tapas', 'paella', 'spanish'],
           'lebanese': ['lebanese', 'shawarma', 'hummus', 'falafel'],
-          'turkish': ['turkish', 'kebab', 'doner']
+          'turkish': ['turkish', 'kebab', 'doner'],
+          'mediterranean': ['mediterranean', 'greek', 'falafel', 'hummus', 'shawarma', 'olive']
         };
         
         const keywords = cuisineKeywords[cuisine as keyof typeof cuisineKeywords] || [cuisine];
@@ -214,7 +216,7 @@ export default function Home() {
                 <div className="absolute inset-0 shimmer" />
                 <span className="relative z-10 flex items-center justify-center gap-3">
                   <Sparkles className="w-6 h-6" />
-                  Launch Discovery
+                  Start Spinning
                   <Zap className="w-6 h-6 group-hover:animate-pulse" />
                 </span>
               </Button>
@@ -314,7 +316,11 @@ export default function Home() {
 
   // Preferences Form
   if (currentState === "preferences") {
-    return <PreferencesForm onComplete={handlePreferencesComplete} />;
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 flex flex-col">
+        <PreferencesForm onComplete={handlePreferencesComplete} />
+      </div>
+    );
   }
 
   // Loading State - wait until restaurants are loaded
@@ -348,8 +354,8 @@ export default function Home() {
     })) as Restaurant[];
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 tech-grid">
-        <div className="max-w-6xl mx-auto px-6 pt-16">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 flex flex-col tech-grid">
+        <div className="max-w-6xl mx-auto px-6 pt-16 flex-grow">
           {/* Enhanced Header */}
           <div className="text-center mb-16">
             <div className="flex justify-center mb-8 animate-float">
@@ -411,7 +417,7 @@ export default function Home() {
     const foodEmojis = ['🍕', '🍔', '🍜', '🍣', '🥗', '🍝', '🌮', '🍲', '🥘', '🍱', '🥙', '🌯', '🍛', '🥟', '🍳', '🍰', '🧁', '🍪', '🥐', '🥞', '🧇', '🍗', '🍖', '🥓', '🌭', '🥪', '🥨', '🧀', '🥚', '🍤', '🦐', '🦞', '🦀', '🐟', '🥑', '🍅', '🥒', '🌶️', '🫒', '🥕', '🌽', '🥦', '🥬', '🫑', '🍄', '🧄', '🧅', '🍓', '🫐', '🍇', '🍈', '🍉', '🍊', '🍋', '🍌', '🥭', '🍍', '🥝', '🍑', '🍒', '🥥', '🌰', '🥜'];
     
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 flex flex-col items-center justify-center">
         
         <div className="text-center relative z-10">
           <TechCard variant="gradient" className="p-12 max-w-xl mx-auto">
@@ -461,8 +467,8 @@ export default function Home() {
   // Restaurant Spinning Wheel
   if (currentState === "restaurant-spinning") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 tech-grid">
-        <div className="max-w-6xl mx-auto px-6 pt-16">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 flex flex-col tech-grid">
+        <div className="max-w-6xl mx-auto px-6 pt-16 flex-grow">
           {/* Enhanced Header */}
           <div className="text-center mb-16">
             <div className="flex justify-center mb-8 animate-float">
@@ -529,7 +535,7 @@ export default function Home() {
   if (currentState === "results") {
     if (!selectedRestaurant || !preferences) {
       return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 tech-grid flex items-center justify-center">
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 flex flex-col items-center justify-center tech-grid">
           <div className="text-center">
             <div className="rounded-full h-12 w-12 bg-blue-600 mx-auto mb-4"></div>
             <p className="text-slate-600">Loading your restaurant...</p>
@@ -554,7 +560,7 @@ export default function Home() {
   // No Matches
   if (currentState === "no-matches") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 tech-grid flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-red-50 flex flex-col items-center justify-center tech-grid">
         <div className="max-w-lg mx-auto text-center p-8">
           <TechCard variant="glass" className="p-12">
             <div className="flex justify-center mb-8">
