@@ -8,6 +8,7 @@ export interface Restaurant {
   formatted_address?: string;
   formatted_phone_number?: string;
   website?: string;
+  url?: string;
   opening_hours?: {
     open_now?: boolean;
     weekday_text?: string[];
@@ -16,6 +17,7 @@ export interface Restaurant {
     photo_reference: string;
     height: number;
     width: number;
+    html_attributions?: string[];
   }>;
   reviews?: Array<{
     author_name: string;
@@ -43,6 +45,7 @@ export interface UserPreferences {
   cuisineType?: string;
   priceRanges: number[];
   dietaryRestrictions: string[];
+  openNow?: boolean;
 }
 
 export interface CuisineOption {

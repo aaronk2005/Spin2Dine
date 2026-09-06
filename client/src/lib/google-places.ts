@@ -1,140 +1,51 @@
 import type { Restaurant, UserPreferences } from "@/types/restaurant";
 
+export async function requestJson(url: string, init: RequestInit = {}) {
+  const timeout = AbortSignal.timeout(20000);
+  let response: Response;
+  try {
+    response = await fetch(url, { ...init, signal: init.signal ? AbortSignal.any([init.signal, timeout]) : timeout });
+  } catch (error) {
+    if (timeout.aborted) throw new Error("This is taking longer than expected. Please try again.");
+    if (init.signal?.aborted) throw error;
+    throw new Error("Couldn't connect to restaurant search. Check your connection and try again.");
+  }
+  const data = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(data?.error || data?.message || "Something went wrong. Please try again.");
+  if (!data) throw new Error("The restaurant service returned an unexpected response.");
+  return data;
+}
 export class GooglePlacesService {
-  private baseUrl = "/api";
-
-  async geocodeAddress(address: string): Promise<{ lat: number; lng: number } | null> {
-    try {
-      const response = await fetch(`${this.baseUrl}/geocode?address=${encodeURIComponent(address)}`);
-      const data = await response.json();
-      
-      if (data.results && data.results.length > 0) {
-        const location = data.results[0].geometry.location;
-        return { lat: location.lat, lng: location.lng };
-      }
-      
-      return null;
-    } catch (error) {
-      return null;
-    }
+  async geocodeAddress(address: string, signal?: AbortSignal): Promise<{ lat: number; lng: number } | null> {
+    const data = await requestJson(`/api/geocode?address=${encodeURIComponent(address)}`, { signal });
+    return data.results?.[0]?.geometry?.location ?? null;
   }
-
-  async searchRestaurants(preferences: UserPreferences): Promise<Restaurant[]> {
-    try {
-      if (!preferences.coordinates) {
-        throw new Error("Location coordinates required");
-      }
-
-      const { lat, lng } = preferences.coordinates;
-      const baseRadius = preferences.radius * 1000; // Convert kilometers to meters
-      const location = `${lat},${lng}`;
-
-      // Get restaurants from the API
-      const response = await fetch('/api/places/search', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          location,
-          radius: baseRadius,
-          cuisine: preferences.cuisineType,
-          priceLevel: preferences.priceRanges && preferences.priceRanges.length > 0 ? preferences.priceRanges[0] : 2
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error(`Search failed: ${response.statusText}`);
-      }
-
-      const data = await response.json();
-      const restaurants = data.restaurants || [];
-
-
-      // Apply enhanced quality filtering with fallback
-      const highQualityRestaurants = restaurants.filter((restaurant: Restaurant) => {
-        const rating = restaurant.rating || 0;
-        const totalRatings = restaurant.user_ratings_total || 0;
-        return rating >= 3.0 && totalRatings >= 10;
-      });
-
-      const moderateQualityRestaurants = restaurants.filter((restaurant: Restaurant) => {
-        const rating = restaurant.rating || 0;
-        const totalRatings = restaurant.user_ratings_total || 0;
-        return rating >= 2.5 && totalRatings >= 5;
-      });
-
-
-      // Priority system: prefer high quality, fallback to moderate, then all
-      let finalRestaurants = highQualityRestaurants.length >= 4 ? 
-        highQualityRestaurants : 
-        moderateQualityRestaurants.length >= 4 ? 
-        moderateQualityRestaurants : 
-        restaurants;
-
-      // Ensure minimum variety for spinning wheel
-      if (finalRestaurants.length < 4 && restaurants.length >= 4) {
-        finalRestaurants = restaurants;
-      }
-
-      return finalRestaurants.slice(0, 12); // Limit to 12 for optimal wheel performance
-      
-    } catch (error) {
-      throw error;
-    }
+  async searchRestaurants(preferences: UserPreferences, signal?: AbortSignal): Promise<Restaurant[]> {
+    if (!preferences.coordinates) throw new Error("Choose a location to find nearby restaurants.");
+    const {lat, lng} = preferences.coordinates;
+    const data = await requestJson("/api/places/search", {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal,
+      body: JSON.stringify({ location: `${lat},${lng}`, radius: preferences.radius * 1000,
+        cuisine: preferences.cuisineType || preferences.cuisines.join(" "),
+        priceRanges: preferences.priceRanges, dietaryRestrictions: preferences.dietaryRestrictions,
+        openNow: preferences.openNow ?? false }),
+    });
+    if (!Array.isArray(data.restaurants)) throw new Error("The restaurant service returned an unexpected response.");
+    return data.restaurants;
   }
-
-  async getRestaurantDetails(placeId: string): Promise<Restaurant | null> {
-    try {
-      const response = await fetch(`${this.baseUrl}/places/details/${placeId}`);
-      const data = await response.json();
-      
-      if (data.result) {
-        return data.result as Restaurant;
-      }
-      
-      return null;
-    } catch (error) {
-      return null;
-    }
+  async getRestaurantDetails(placeId: string, signal?: AbortSignal): Promise<Restaurant | null> {
+    const data = await requestJson(`/api/places/details/${encodeURIComponent(placeId)}`, { signal });
+    return data.result ? { ...data.result, place_id: placeId } : null;
   }
-
-  getPhotoUrl(photoReference: string, maxWidth = 400): string {
-    return `${this.baseUrl}/places/photo?photoReference=${encodeURIComponent(photoReference)}&maxWidth=${maxWidth}`;
+  getPhotoUrl(reference: string, width = 600) {
+    return `/api/places/photo?photoReference=${encodeURIComponent(reference)}&maxWidth=${width}`;
   }
-
-  formatPriceLevel(priceLevel?: number): string {
-    if (priceLevel === undefined) return "Price not available";
-    
-    const symbols = ["", "$", "$$", "$$$", "$$$$"];
-    return symbols[priceLevel] || "Unknown";
-  }
-
-  formatRating(rating?: number, totalRatings?: number): string {
-    if (!rating) return "No rating";
-    
-    const stars = "★".repeat(Math.floor(rating)) + "☆".repeat(5 - Math.floor(rating));
-    const totalText = totalRatings ? ` (${totalRatings} reviews)` : "";
-    
-    return `${rating}/5 ${stars}${totalText}`;
-  }
-
-  calculateDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
-    const R = 6371; // Earth's radius in kilometers
-    const dLat = this.toRadians(lat2 - lat1);
-    const dLng = this.toRadians(lng2 - lng1);
-    
-    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-              Math.cos(this.toRadians(lat1)) * Math.cos(this.toRadians(lat2)) *
-              Math.sin(dLng/2) * Math.sin(dLng/2);
-    
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    return R * c;
-  }
-
-  private toRadians(degrees: number): number {
-    return degrees * (Math.PI/180);
+  formatPriceLevel(price?: number) { return price === undefined ? "Price unavailable" : price === 0 ? "Free" : "$".repeat(price); }
+  formatRating(rating?: number, reviews?: number) { return rating ? `${rating.toFixed(1)} (${reviews ?? 0} reviews)` : "Not yet rated"; }
+  calculateDistance(lat1: number, lng1: number, lat2: number, lng2: number) {
+    const rad = Math.PI / 180;
+    const h = Math.sin((lat2-lat1)*rad/2)**2 + Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin((lng2-lng1)*rad/2)**2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0,1-h)));
   }
 }
-
 export const googlePlacesService = new GooglePlacesService();

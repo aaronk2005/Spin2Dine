@@ -13,6 +13,8 @@ export default defineConfig({
     },
   },
   root: path.resolve(import.meta.dirname, "client"),
+  // Keep browser configuration in the same root .env used by the local server.
+  envDir: import.meta.dirname,
   build: {
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
@@ -28,10 +30,10 @@ export default defineConfig({
   server: {
     port: 5173,
     host: "localhost",
-    open: true,
+    open: false,
     proxy: {
       "/api": {
-        target: "http://localhost:5001",
+        target: "http://localhost:3000",
         changeOrigin: true,
         secure: false,
       },

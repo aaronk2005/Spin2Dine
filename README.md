@@ -1,180 +1,36 @@
-# 🍕 Spin2Dine - AI-Powered Restaurant Discovery
+# Spin2Dine
 
-**Eliminate decision fatigue with AI-powered restaurant discovery through fun spinning wheels!**
+Restaurant discovery with a two-stage cuisine/restaurant wheel, direct browsing, budget and distance filters, location suggestions, and a personal shortlist.
 
-Spin2Dine transforms the "What should we eat?" question into an engaging experience. Our platform uses Google Places API and OpenAI GPT-4o to curate personalized restaurant recommendations, then lets you discover your perfect meal through interactive spinning wheels.
+See [PROJECT_STATUS.md](PROJECT_STATUS.md) for implemented features, validation, and remaining live-account setup.
 
-## ✨ Features
+## Develop
 
-### 🎯 Core Experience
-- **Two-Stage Selection:** First spin for cuisine, then spin for restaurant
-- **AI-Powered Matching:** GPT-4o analyzes and validates restaurant quality
-- **Smart Filtering:** Location, price, dietary restrictions, and preferences
-- **Real-Time Data:** Live restaurant information via Google Places API
+Use Node 22 or later. Install with `npm ci`, copy `.env.example` to `.env`, set `GOOGLE_PLACES_API_KEY`, then run `npm run dev`. The app and API use http://localhost:3000. Set `PORT` to choose another port. A plain city or address works even if autocomplete or GPS is unavailable.
 
-### 🧠 Intelligence Features
-- **Advanced Cuisine Matching:** Intelligent keyword analysis for authentic results
-- **Preference Learning:** Adapts to user behavior and preferences
-- **Quality Validation:** AI filters out non-restaurants and poor matches
-- **Fallback Systems:** Multiple search strategies ensure results
+If the checkout is inside OneDrive and dependency loading is slow, keep the runtime on a normal local disk. Source changes belong in this repository.
 
-### 🎨 User Experience
-- **Responsive Design:** Perfect on mobile, tablet, and desktop
-- **Smooth Animations:** Framer Motion powered interactions
-- **Intuitive Flow:** Clear step-by-step process
-- **Accessibility:** WCAG compliant interface
+## Validate
 
-## 🚀 Live Demo
+- `npm run check` checks the client, server, and Vercel entry point.
+- `npm test` checks filtering, provider errors, photo proxying, browser request contracts, wheel selection math, and the shared Vercel routes with mocked upstream data.
+- `npx playwright install chromium` installs the browser for UI tests; `npm run test:e2e` checks responsive layouts, the spin flow, and account interactions. Its Supabase service is simulated; it does not validate a live database or send emails.
+- `npm run build` builds the web app into `dist`.
+- `npm run build:server` builds the local Node server into `build-server`.
+- `npm start` serves those production builds. Run both builds before starting.
 
-Visit **[spin2dine.org](https://spin2dine.org)** to try it now!
+## Behavior
 
-## 🛠️ Tech Stack
+Search respects the requested radius, all selected price levels, cuisine, and open-now setting. It never silently widens the radius or removes budget constraints. Missing price data is resolved from Place Details only when a budget is selected; places whose price remains unknown are excluded from a budget-constrained search. Nearby search returns up to one page of provider results; this is a shortlist rather than an exhaustive directory.
 
-### Frontend
-- **React 18** + **TypeScript** for type-safe UI
-- **Vite** for fast development and optimized builds
-- **Tailwind CSS** + **Radix UI** for consistent styling
-- **Framer Motion** for smooth animations
-- **Wouter** for lightweight routing
+Dietary terms guide the provider search, but do not certify ingredients, preparation, or allergen safety. The interface asks users to confirm these directly with the restaurant.
 
-### Backend
-- **Express** server with TypeScript
-- **Google Places API** for restaurant data
-- **OpenAI GPT-4o** for intelligent analysis
-- **In-memory storage** for user preferences
+The wheel chooses uniformly from its displayed options and its pointer matches the selected segment. Users can customize their cuisine choices, spin with the center button, and enable optional ticking/chime sounds (off by default). Restaurant respins exclude the last pick whenever another option exists. The reveal includes a brief confetti animation; reduced-motion mode skips the spinning motion and confetti. Search and details requests can be cancelled, and provider failures are distinct from empty results.
 
-### Deployment
-- **Vercel** for hosting and serverless functions
-- **Edge caching** for fast global performance
-- **Security headers** and CORS protection
+Guests save places on this device. Once Supabase is configured, email signup, login, password recovery, and per-user saved places use Supabase Auth and a table protected by row-level security. Device saves can be explicitly imported after login. Recently viewed places stay on the device, separated by account. Opening a restaurant fetches current details. Existing experimental AI and in-memory API routes are retained for compatibility; the redesigned discovery flow does not rely on them or pretend to perform AI verification.
 
-## 🏗️ Architecture
+See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) to activate accounts. Without configuration, restaurant discovery and guest saves continue to work; the login dialog explains that accounts are not yet available.
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   React Client  │    │  Express API    │    │  External APIs  │
-│                 │    │                 │    │                 │
-│ • Spinning UI   │◄──►│ • Places Proxy  │◄──►│ • Google Places │
-│ • Preferences   │    │ • AI Analysis   │    │ • OpenAI GPT-4o │
-│ • Results       │    │ • User Storage  │    │ • DeepSeek AI   │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-```
+## Deploy
 
-## 🎮 How It Works
-
-1. **Set Preferences:** Location, budget, dietary needs
-2. **Spin for Cuisine:** Interactive wheel selects cuisine type  
-3. **AI Discovery:** Smart search finds matching restaurants
-4. **Spin for Restaurant:** Final wheel picks your dining destination
-5. **Get Results:** View details, photos, reviews, and directions
-
-## 🔧 Development
-
-### Prerequisites
-- Node.js 18+
-- Google Places API key
-
-### Setup
-```bash
-# Clone repository
-git clone <repository-url>
-cd SpinDineDiscovery
-
-# Install dependencies
-npm install
-
-# Set environment variables
-cp .env.example .env
-# Add your API keys to .env
-
-# Start development server
-npm run dev
-```
-
-### Environment Variables
-```bash
-# Required
-GOOGLE_PLACES_API_KEY=your_google_places_api_key
-VITE_GOOGLE_PLACES_API_KEY=your_google_places_api_key
-
-# Optional (enhanced AI features)
-OPENAI_API_KEY=your_openai_api_key
-DEEPSEEK_API_KEY=your_deepseek_api_key
-```
-
-### Scripts
-```bash
-npm run dev      # Development server
-npm run build    # Production build  
-npm run check    # TypeScript check
-npm run start    # Production server
-```
-
-## 📦 Deployment
-
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
-
-**Quick Deploy to Vercel:**
-1. Fork this repo
-2. Connect to Vercel
-3. Add environment variables
-4. Deploy!
-
-## 🎯 SEO Optimization
-
-The app includes comprehensive SEO features:
-
-- **Meta Tags:** Optimized titles, descriptions, keywords
-- **Open Graph:** Social media sharing cards  
-- **Structured Data:** Schema.org markup for search engines
-- **Sitemap & Robots.txt:** Search engine directives
-- **Performance:** Core Web Vitals optimized
-
-## 🔒 Security & Privacy
-
-- **API Security:** All keys server-side only
-- **CORS Protection:** Proper cross-origin policies
-- **Data Privacy:** No personal data stored permanently
-- **Security Headers:** XSS, CSRF, clickjacking protection
-
-## 🧪 Key Components
-
-### `CanvasSpinningWheel`
-Interactive spinning wheel with realistic physics and animations.
-
-### `PreferencesForm`
-Multi-step form with location autocomplete and preference selection.
-
-### `RestaurantResults`
-Comprehensive restaurant display with photos, reviews, and actions.
-
-### `IntelligentSearchEngine`
-AI-powered restaurant matching and quality analysis.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push to branch: `git push origin feature/amazing-feature`
-5. Open Pull Request
-
-## 📄 License
-
-MIT License - see [LICENSE](LICENSE) for details.
-
-## 🎉 Credits
-
-Built with ❤️ for food lovers who hate decision fatigue!
-
-- **AI Models:** OpenAI GPT-4o, DeepSeek
-- **Data:** Google Places API  
-- **UI:** Radix UI, Tailwind CSS
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
-
----
-
-**Ready to spin your way to delicious discoveries?** 🎲✨
-
-Visit **[spin2dine.org](https://spin2dine.org)** and never ask "where should we eat?" again!
+See [DEPLOYMENT.md](DEPLOYMENT.md). Local development and Vercel share the same route implementation. API credentials remain on the server, including for image requests.

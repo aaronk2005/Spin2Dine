@@ -1,140 +1,30 @@
-# Spin2Dine Deployment Guide
+# Deploy Spin2Dine
 
-## 🚀 Deploy to Vercel
+The app retains its React/Vite + Express architecture and Vercel deployment configuration.
 
-### Prerequisites
-- Node.js 18+ installed
-- Vercel account
-- Google Places API key
+## Vercel
 
-### Environment Variables
-Set these environment variables in your Vercel dashboard:
+Import the repository into Vercel and set `GOOGLE_PLACES_API_KEY` as a server environment variable. The existing `vercel.json` builds the static app from `package.json`, builds `api/index.ts` as the function, routes `/api/*` to that function, serves static files, and falls back to `index.html` for client routes.
 
-```bash
-# Required
-GOOGLE_PLACES_API_KEY=your_google_places_api_key
-VITE_GOOGLE_PLACES_API_KEY=your_google_places_api_key
+`api/index.ts` and the local server both use `registerRoutes`, including the shared Places router. This avoids the previous difference between local and production API behavior. `npm run check` includes the function entry point, and `npm test` exercises its search, details, and unknown-route behavior.
 
-# Optional (for enhanced AI features)
-OPENAI_API_KEY=your_openai_api_key
-DEEPSEEK_API_KEY=your_deepseek_api_key
-```
+Enable the Google Places and Geocoding services needed by the API key. Keep the key in `GOOGLE_PLACES_API_KEY`; do not add a `VITE_` prefix to new secrets. The old server-side fallback for `VITE_GOOGLE_PLACES_API_KEY` remains for compatibility with existing deployments. Optional AI keys are needed only for the retained experimental endpoints.
 
-### Quick Deploy
+Run `npm run check`, `npm test`, and `npm run build` before deployment. Vercel's actual hosted routing and environment should be smoke-tested after deployment. No public deployment is performed by local builds.
 
-1. **Fork this repository** to your GitHub account
+## Local production server
 
-2. **Connect to Vercel:**
-   - Go to [vercel.com](https://vercel.com)
-   - Click "Import Project"
-   - Connect your GitHub repository
-   - Select this project
+Run:
 
-3. **Configure Build Settings:**
-   - Framework Preset: `Vite`
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-   - Install Command: `npm install`
-
-4. **Set Environment Variables:**
-   - Add your Google Places API key
-   - Optionally add OpenAI/DeepSeek keys for enhanced AI
-
-5. **Deploy:** Click "Deploy" and your site will be live!
-
-### Custom Domain Setup
-
-1. **Add Domain in Vercel:**
-   - Go to your project settings
-   - Navigate to "Domains"
-   - Add `spin2dine.org`
-
-2. **DNS Configuration:**
-   ```
-   Type: CNAME
-   Name: @
-   Value: cname.vercel-dns.com
-   
-   Type: CNAME  
-   Name: www
-   Value: cname.vercel-dns.com
-   ```
-
-### Build Optimization
-
-The project is already optimized for Vercel with:
-- ✅ Code splitting and chunking
-- ✅ Asset optimization
-- ✅ SEO meta tags
-- ✅ Structured data
-- ✅ Progressive Web App features
-- ✅ Security headers
-
-### SEO Features Included
-
-- **Meta Tags:** Comprehensive title, description, keywords
-- **Open Graph:** Social media sharing optimization
-- **Structured Data:** Schema.org markup for search engines
-- **Sitemap:** Auto-generated XML sitemap
-- **Robots.txt:** Search engine crawling instructions
-- **Canonical URLs:** Proper URL structure
-
-### Performance Features
-
-- **Bundle Splitting:** Separate vendor and app chunks
-- **Image Optimization:** WebP/AVIF support
-- **Lazy Loading:** Components load on demand
-- **Compression:** Gzip enabled
-- **Caching:** Static assets cached
-
-### Monitoring & Analytics
-
-To add analytics, insert tracking code in `client/index.html`:
-
-```html
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'GA_MEASUREMENT_ID');
-</script>
-```
-
-### Troubleshooting
-
-**Common Issues:**
-
-1. **API Key Errors:** Ensure `GOOGLE_PLACES_API_KEY` is set in Vercel environment variables
-2. **Build Failures:** Check Node.js version (requires 18+)
-3. **CORS Issues:** API calls are proxied through the backend to avoid CORS
-
-**Local Development:**
-```bash
-npm install
-npm run dev
-```
-
-**Production Build Test:**
-```bash
+```sh
+npm ci
 npm run build
-npm run start
+npm run build:server
+npm start
 ```
 
-### Security
+The default port is 3000 and can be changed with `PORT`. Web assets are served from `dist`, while server output lives in `build-server` so it cannot overwrite the Vercel function entry point.
 
-- All API keys are server-side only
-- CORS policies configured
-- Security headers enabled
-- No sensitive data in client-side code
+For accounts, complete [SUPABASE_SETUP.md](SUPABASE_SETUP.md), set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel before building, and add the deployed origin's auth callback and reset URLs to Supabase. These two values are public browser configuration. Never expose a Supabase service-role or secret key.
 
-### Cost Optimization
-
-The app is designed to minimize costs:
-- Uses in-memory storage (no database fees)
-- Efficient API usage patterns
-- Static asset optimization
-- Edge caching enabled
-
-Ready to launch! 🎉
+The existing in-memory preferences, favorites, history, and experimental AI endpoints are legacy compatibility routes, not the account backend. The UI uses Supabase Auth and the RLS-protected `saved_places` table for signed-in users, and browser storage for guests.

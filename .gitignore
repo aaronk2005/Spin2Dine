@@ -107,3 +107,8 @@ Thumbs.db
 .breakpoints
 replit.nix
 .vercel
+
+# Local server build output
+build-server/
+playwright-report/
+test-results/

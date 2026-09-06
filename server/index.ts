@@ -41,13 +41,13 @@ app.use((req, res, next) => {
 
 (async () => {
   const server = await registerRoutes(app);
+  app.use("/api", (_req, res) => { res.status(404).json({ error: "API endpoint not found" }); });
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
 
     res.status(status).json({ message });
-    throw err;
   });
 
   // importantly only setup vite in development and after
@@ -60,14 +60,12 @@ app.use((req, res, next) => {
   }
 
   // Use port 3000 as requested
-  const port = 3000;
+  const port = Number(process.env.PORT) || 3000;
   
   // Debug: Log environment variables
   console.log('Environment check:');
   console.log('NODE_ENV:', process.env.NODE_ENV);
-  console.log('Google API Key:', process.env.GOOGLE_PLACES_API_KEY ? 'Set' : 'Not set');
-  console.log('OpenAI API Key:', process.env.OPENAI_API_KEY ? 'Set' : 'Not set');
   server.listen(port, "localhost", () => {
-    log(`serving on port ${port}`);
+    log(`Local: http://localhost:${port}`);
   });
 })();
