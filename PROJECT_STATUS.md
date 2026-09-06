@@ -1,5 +1,7 @@
 # Spin2Dine project status
 
+Production: **https://spin2dine.vercel.app**. GitHub `main` is connected to the existing Vercel project and automatically deploys updates. Hosting configuration and the production auth redirect URLs are documented in [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## Implemented
 
 - Clean, responsive discovery UI with the original spoon-and-smile logo.
@@ -19,7 +21,7 @@ Environment files are intentionally excluded from Git. New checkouts and deploym
 ## Validation
 
 - `npm run check`: TypeScript passed.
-- `npm test`: 16 API/unit tests passed.
+- `npm test`: 17 API/unit/runtime tests passed, including the emitted Vercel API running in plain Node ESM.
 - `npm run test:e2e`: 15 browser tests passed, including 320–1280px layouts, full and reduced-motion spins, cuisine selection, respins, and account flows.
 - `npm run build`: production client build passed. It currently reports a bundle-size advisory worth revisiting as the app grows.
 - The spin-to-restaurant flow and photos were also checked with live Google restaurant data.

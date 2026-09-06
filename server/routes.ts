@@ -1,8 +1,8 @@
-import { placesRouter } from "./places-router";
+import { placesRouter } from "./places-router.js";
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./storage";
-import { insertUserPreferencesSchema, insertSpinHistorySchema, insertFavoriteRestaurantSchema } from "@shared/schema";
+import { storage } from "./storage.js";
+import { insertUserPreferencesSchema, insertSpinHistorySchema, insertFavoriteRestaurantSchema } from "../shared/schema.js";
 import OpenAI from "openai";
 
 export async function registerRoutes(app: Express): Promise<Server> {

@@ -2,6 +2,8 @@
 
 Restaurant discovery with a two-stage cuisine/restaurant wheel, direct browsing, budget and distance filters, location suggestions, and a personal shortlist.
 
+Live app: **https://spin2dine.vercel.app**. Updates to `main` deploy through the existing Vercel project.
+
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) for implemented features, validation, and remaining live-account setup.
 
 ## Develop

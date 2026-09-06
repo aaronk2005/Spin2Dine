@@ -1,6 +1,6 @@
 import express from "express";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { registerRoutes } from "../server/routes";
+import { registerRoutes } from "../server/routes.js";
 
 // Development and Vercel use the same API implementation.
 const app = express();

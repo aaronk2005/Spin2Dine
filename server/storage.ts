@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type UserPreferences, type InsertUserPreferences, type SpinHistory, type InsertSpinHistory, type FavoriteRestaurant, type InsertFavoriteRestaurant } from "@shared/schema";
+import type { User, InsertUser, UserPreferences, InsertUserPreferences, SpinHistory, InsertSpinHistory, FavoriteRestaurant, InsertFavoriteRestaurant } from "../shared/schema.js";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
